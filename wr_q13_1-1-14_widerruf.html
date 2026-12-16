@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1.1.14 Widerrufsrecht · WR Q13</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* === Primärfarbe: Teal (1.1.14) === */
+  --blue-900:#134E4A;
+  --blue-800:#115E59;
+  --blue-700:#0F766E;   /* Primärfarbe */
+  --blue-600:#0D9488;
+  --blue-400:#2DD4BF;
+  --blue-100:#CCFBF1;
+  --blue-50: #F0FDFA;
+  --blue-grad: linear-gradient(135deg,#134E4A 0%,#115E59 50%,#0F766E 100%);
+
+  /* === Akzente === */
+  --teal:    #0d9488;
+  --teal-50: #ccfbf1;
+  --purple:  #7B1FA2;
+  --purple-50:#F3E5F5;
+  --orange:  #E65100;
+  --orange-50:#FFF3E0;
+  --red:     #DC2626;
+  --red-50:  #FEE2E2;
+  --green:   #16A34A;
+  --green-50:#DCFCE7;
+  --slate:   #475569;
+  --slate-50:#F1F5F9;
+  --amber-bg:#FFFBEB;
+  --amber-bd:#FBBF24;
+  --amber-tx:#92400E;
+
+  --text:#0F172A;
+  --text-2:#475569;
+  --muted:#94A3B8;
+  --border:#E2E8F0;
+  --bg-page:#F8FAFC;
+  --bg-card:#FFFFFF;
+
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --shadow:0 2px 8px rgba(15,23,42,0.06);
+  --shadow-lg:0 8px 28px rgba(15,23,42,0.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:var(--bg-page);
+  color:var(--text);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─────────── Topbar ─────────── */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--blue-700);
+  color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;height:56px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+.topbar-logo{
+  font-weight:900;font-size:15px;color:#fff;text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+}
+.topbar-logo .ovr{color:var(--blue-100);font-weight:700;font-size:13px;}
+.topbar-chip{
+  background:rgba(255,255,255,0.18);
+  padding:4px 12px;border-radius:20px;
+  font-size:12px;font-weight:800;letter-spacing:0.5px;
+}
+.btn-teacher{
+  background:rgba(255,255,255,0.15);
+  color:#fff;border:1px solid rgba(255,255,255,0.3);
+  padding:6px 14px;border-radius:8px;font-size:12px;
+  font-family:inherit;font-weight:700;cursor:pointer;
+  transition:all 0.15s;
+}
+.btn-teacher:hover{background:rgba(255,255,255,0.25);}
+.btn-teacher.active{
+  background:#FBBF24;color:#7C2D12;border-color:#FBBF24;
+}
+
+/* ─────────── Progress ─────────── */
+.progress{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  padding:14px 18px;
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
+}
+.step-chip{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:18px;
+  background:var(--bg-page);
+  color:var(--text-2);
+  font-size:11px;font-weight:700;
+  border:1px solid var(--border);
+  cursor:pointer;text-decoration:none;
+  transition:all 0.15s;
+}
+.step-chip:hover{border-color:var(--blue-600);color:var(--blue-700);}
+.step-chip .n{
+  background:var(--blue-700);color:#fff;
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;
+}
+.step-chip.teacher-only{display:none;}
+body.version-b .step-chip.teacher-only{display:flex;}
+.step-chip.active{
+  background:var(--blue-50);
+  border-color:var(--blue-600);
+  color:var(--blue-700);
+}
+.step-chip.active .n{background:var(--blue-700);}
+
+main{
+  max-width:960px;margin:0 auto;
+  padding:24px 18px 80px;
+}
+
+/* ─────────── Hero ─────────── */
+.hero{
+  background:var(--blue-grad);
+  border-radius:var(--radius-lg);
+  padding:36px 32px;color:#fff;
+  position:relative;overflow:hidden;
+  margin-bottom:28px;
+  box-shadow:var(--shadow-lg);
+}
+.hero::before{
+  content:'§';
+  position:absolute;right:-12px;top:-40px;
+  font-size:240px;font-weight:900;
+  color:rgba(255,255,255,0.07);
+  font-family:Georgia,serif;line-height:1;
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(255,255,255,0.22);
+  padding:4px 12px;border-radius:20px;
+  font-size:12px;font-weight:800;letter-spacing:0.6px;
+  margin-bottom:14px;
+}
+.hero h1{
+  font-size:32px;font-weight:900;line-height:1.15;
+  margin-bottom:8px;
+  position:relative;z-index:1;
+}
+.hero-sub{
+  font-size:16px;font-weight:600;
+  color:rgba(255,255,255,0.95);
+  margin-bottom:22px;
+  position:relative;z-index:1;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  position:relative;z-index:1;
+}
+.hero-box{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:var(--radius-md);
+  padding:14px 16px;
+  backdrop-filter:blur(4px);
+}
+.hero-box-title{
+  font-size:11px;font-weight:800;letter-spacing:0.8px;
+  color:rgba(255,255,255,0.9);margin-bottom:5px;
+  text-transform:uppercase;
+}
+.hero-box-text{font-size:13.5px;color:rgba(255,255,255,0.95);line-height:1.5;}
+@media (max-width:640px){
+  .hero{padding:28px 22px;}
+  .hero h1{font-size:25px;}
+  .hero-grid{grid-template-columns:1fr;}
+}
+
+/* ─────────── Section / Card ─────────── */
+.section{
+  background:var(--bg-card);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--border);
+  padding:28px 26px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+  animation:fadeUp 0.4s ease both;
+}
+.section-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;padding-bottom:14px;
+  border-bottom:1.5px solid var(--border);
+}
+.section-num{
+  background:var(--blue-700);color:#fff;
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:16px;
+  flex-shrink:0;
+}
+.section-title{
+  font-size:21px;font-weight:800;color:var(--text);
+}
+.section-meta{
+  font-size:12px;font-weight:600;color:var(--muted);
+  margin-top:2px;
+}
+
+/* ─────────── Aufgaben-Box (Task) ─────────── */
+.task{
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-md);
+  margin:18px 0;
+  overflow:hidden;
+}
+.task-head{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;
+  background:var(--blue-50);
+  border-bottom:1.5px solid var(--border);
+}
+.task-icon{
+  background:#fff;
+  border:1.5px solid var(--blue-700);
+  border-radius:8px;
+  width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.task-icon.partner{border-color:var(--teal);}
+.task-icon.group{border-color:var(--purple);}
+.task-icon.plenum{border-color:var(--orange);}
+.task-icon.moderation{border-color:var(--orange);}
+.task-title{font-weight:800;font-size:15px;color:var(--text);}
+.task-form{
+  font-size:11px;font-weight:700;color:var(--text-2);
+  text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;
+}
+.task-form.partner{color:var(--teal);}
+.task-form.group{color:var(--purple);}
+.task-form.plenum{color:var(--orange);}
+.task-form.moderation{color:var(--orange);}
+.task-body{padding:16px;}
+.task-body p{margin-bottom:10px;}
+.task-body p:last-child{margin-bottom:0;}
+
+/* ─────────── Textarea ─────────── */
+.answer-area{
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-family:'Nunito',sans-serif;font-size:14px;
+  resize:vertical;min-height:80px;
+  background:#fff;color:var(--text);
+  transition:border-color 0.15s;
+}
+.answer-area:focus{outline:none;border-color:var(--blue-700);}
+
+/* ─────────── Buttons ─────────── */
+.btn{
+  font-family:inherit;font-weight:700;
+  border:none;border-radius:var(--radius-sm);
+  cursor:pointer;padding:10px 18px;font-size:13px;
+  transition:all 0.15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary{
+  background:var(--blue-700);color:#fff;
+}
+.btn-primary:hover{background:var(--blue-800);transform:translateY(-1px);}
+.btn-secondary{
+  background:#fff;color:var(--text);
+  border:1.5px solid var(--border);
+}
+.btn-secondary:hover{border-color:var(--blue-700);color:var(--blue-700);background:var(--blue-50);}
+.btn-solution{
+  background:#fff;color:var(--text-2);
+  border:1.5px solid var(--border);
+  padding:8px 14px;font-size:12px;font-weight:700;
+}
+.btn-solution:hover{border-color:var(--green);color:var(--green);background:var(--green-50);}
+
+/* ─────────── Musterlösung-Gate (NEU) ─────────── */
+.sol-gate{margin-top:12px;}
+.btn-solution.locked{
+  opacity:0.55;cursor:not-allowed;
+  border-style:dashed;
+}
+.btn-solution.locked:hover{
+  border-color:var(--border);color:var(--text-2);background:#fff;
+}
+.btn-solution .lock-ico{display:inline-flex;}
+.gate-status{
+  margin-top:8px;font-size:12px;font-weight:700;
+  color:var(--text-2);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.gate-status .bar{
+  flex:1;min-width:120px;height:6px;border-radius:3px;
+  background:var(--border);overflow:hidden;
+}
+.gate-status .bar > span{
+  display:block;height:100%;width:0%;
+  background:var(--blue-400);
+  transition:width 0.25s ease, background 0.25s ease;
+}
+.gate-status.ready{color:var(--green);}
+.gate-status.ready .bar > span{background:var(--green);}
+.gate-hint{
+  margin-top:6px;font-size:11.5px;color:var(--muted);
+  font-weight:600;font-style:italic;
+}
+
+/* ─────────── Musterlösung ─────────── */
+.solution{
+  background:var(--green-50);
+  border-left:3px solid var(--green);
+  border-radius:0 8px 8px 0;
+  padding:12px 16px;
+  color:#14532D;font-size:13.5px;
+  display:none;margin-top:10px;
+  line-height:1.6;
+}
+.solution.visible{display:block;animation:fadeUp 0.3s ease both;}
+.solution strong{color:#166534;}
+.solution ul{margin:6px 0 6px 18px;}
+.solution li{margin-bottom:4px;}
+
+/* ─────────── Buchverweis ─────────── */
+.book-ref{
+  background:#FAF5FF;
+  border:1.5px solid #D8B4FE;
+  border-radius:var(--radius-md);
+  padding:12px 16px;margin:14px 0;
+}
+.book-ref-title{
+  color:#6B21A8;font-weight:800;font-size:12px;
+  text-transform:uppercase;letter-spacing:0.5px;
+  margin-bottom:3px;
+}
+.book-ref-text{color:#581C87;font-size:13.5px;line-height:1.5;}
+
+/* ─────────── Lehrkraft-Hinweis ─────────── */
+.teacher-note{
+  background:var(--amber-bg);
+  border:1.5px solid var(--amber-bd);
+  border-radius:var(--radius-md);
+  padding:14px 16px;margin:14px 0;
+  display:none;
+}
+body.version-b .teacher-note{display:block;}
+.teacher-note-header{
+  font-weight:900;font-size:11px;color:var(--amber-tx);
+  text-transform:uppercase;letter-spacing:0.7px;
+  margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.teacher-note p{color:#78350F;font-size:13.5px;line-height:1.55;}
+.teacher-note p + p{margin-top:6px;}
+.teacher-note ul{margin:6px 0 4px 20px;color:#78350F;font-size:13.5px;line-height:1.55;}
+.teacher-note li{margin-bottom:3px;}
+.tn-time{
+  display:inline-block;background:var(--amber-bd);color:#7C2D12;
+  font-size:11px;font-weight:900;letter-spacing:0.4px;
+  padding:2px 9px;border-radius:10px;margin-bottom:8px;
+}
+
+/* ─────────── Lehrkraft-Steps ─────────── */
+.section.teacher-only{display:none;}
+body.version-b .section.teacher-only{display:block;}
+
+/* ─────────── Info-Box (neutral) ─────────── */
+.info-box{
+  background:var(--blue-50);
+  border-left:3px solid var(--blue-600);
+  border-radius:0 8px 8px 0;
+  padding:12px 16px;
+  margin:14px 0;
+  font-size:14px;line-height:1.55;
+  color:var(--text);
+}
+.info-box strong{color:var(--blue-800);}
+
+/* ─────────── Zwischencheck / Reflexion (NEU) ─────────── */
+.reflect{
+  background:linear-gradient(135deg,#F0FDFA 0%,#F5F0FF 100%);
+  border:1.5px solid var(--blue-100);
+  border-radius:var(--radius-lg);
+  padding:18px 20px;margin:4px 0 20px;
+  display:flex;gap:16px;align-items:flex-start;
+}
+.reflect-icon{
+  flex-shrink:0;
+  background:#fff;
+  border:1.5px solid var(--slate);
+  border-radius:10px;
+  width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+}
+.reflect-title{
+  font-weight:900;font-size:15px;color:var(--slate);
+  display:flex;align-items:center;gap:8px;margin-bottom:5px;
+}
+.reflect-badge{
+  background:var(--slate-50);color:var(--slate);
+  font-size:10.5px;font-weight:800;letter-spacing:0.4px;
+  text-transform:uppercase;padding:2px 8px;border-radius:8px;
+}
+.reflect-text{font-size:14px;color:var(--text-2);line-height:1.55;}
+.reflect-text strong{color:var(--slate);}
+
+/* ─────────── §-Links ─────────── */
+a.para-link{
+  color:var(--blue-700);text-decoration:none;
+  border-bottom:1px dotted var(--blue-700);
+  font-weight:700;
+}
+a.para-link:hover{color:var(--blue-800);border-bottom-style:solid;}
+
+/* ─────────── Normtext-Box ─────────── */
+.norm-box{
+  background:#0F172A;
+  border-radius:var(--radius-md);
+  padding:18px 20px;color:#E2E8F0;
+  margin:14px 0;font-size:14px;line-height:1.65;
+}
+.norm-box .norm-title{
+  font-size:12px;font-weight:800;
+  color:#99F6E4;letter-spacing:0.6px;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.norm-box .norm-text{font-style:italic;color:#F1F5F9;}
+.norm-box .norm-text strong{color:#99F6E4;font-style:normal;font-weight:800;}
+.norm-box a{color:#99F6E4;font-weight:700;text-decoration:none;border-bottom:1px dotted #99F6E4;}
+.norm-box a:hover{color:#CCFBF1;}
+
+/* ─────────── Quiz ─────────── */
+.quiz-q{margin-bottom:18px;}
+.quiz-q:last-child{margin-bottom:0;}
+.quiz-prompt{font-weight:700;font-size:14px;margin-bottom:8px;color:var(--text);}
+.quiz-opts{display:flex;flex-direction:column;gap:6px;}
+.quiz-opt{
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:11px 14px;
+  background:#fff;
+  font-size:13.5px;font-weight:600;
+  cursor:pointer;text-align:left;
+  font-family:inherit;color:var(--text);
+  transition:all 0.15s;
+}
+.quiz-opt:hover{border-color:var(--blue-600);background:var(--blue-50);}
+.quiz-opt.correct{
+  border-color:var(--green);background:var(--green-50);color:#14532D;
+  font-weight:700;
+}
+.quiz-opt.wrong{
+  border-color:var(--red);background:var(--red-50);color:#7F1D1D;
+}
+.quiz-opt:disabled{cursor:default;}
+.quiz-feedback{
+  margin-top:8px;font-size:13px;
+  padding:8px 12px;border-radius:6px;
+  display:none;line-height:1.5;
+}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-50);color:#14532D;border-left:3px solid var(--green);}
+.quiz-feedback.no{background:var(--red-50);color:#7F1D1D;border-left:3px solid var(--red);}
+.btn-retry{
+  background:#fff;color:var(--text-2);
+  border:1.5px solid var(--border);
+  padding:6px 12px;font-size:11px;font-weight:700;
+  margin-top:8px;font-family:inherit;cursor:pointer;
+  border-radius:var(--radius-sm);display:none;
+}
+.btn-retry:hover{border-color:var(--blue-600);color:var(--blue-700);}
+
+/* ─────────── Closing Box ─────────── */
+.closing{
+  background:var(--blue-grad);
+  border-radius:var(--radius-lg);
+  padding:24px 24px;color:#fff;
+  margin-top:22px;
+  box-shadow:var(--shadow-lg);
+}
+.closing-head{
+  font-weight:900;font-size:13px;
+  text-transform:uppercase;letter-spacing:0.8px;
+  margin-bottom:12px;
+  color:rgba(255,255,255,0.9);
+}
+.closing ul{list-style:none;padding:0;}
+.closing li{
+  padding:6px 0 6px 26px;position:relative;
+  font-size:14px;line-height:1.5;
+}
+.closing li::before{
+  content:'✓';position:absolute;left:0;top:6px;
+  background:rgba(255,255,255,0.25);
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:#fff;
+}
+
+/* ─────────── PIN Modal ─────────── */
+.pin-modal{
+  position:fixed;inset:0;
+  background:rgba(15,23,42,0.6);
+  display:none;align-items:center;justify-content:center;
+  z-index:100;padding:18px;
+}
+.pin-modal.show{display:flex;}
+.pin-card{
+  background:#fff;border-radius:var(--radius-lg);
+  padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+}
+.pin-title{font-weight:900;font-size:18px;margin-bottom:6px;color:var(--text);}
+.pin-sub{font-size:13px;color:var(--text-2);margin-bottom:18px;}
+.pin-dots{display:flex;gap:8px;justify-content:center;margin-bottom:18px;}
+.pin-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--border);transition:all 0.15s;
+}
+.pin-dot.filled{background:var(--blue-700);}
+.pin-modal.error .pin-dots{animation:shake 0.4s;}
+.pin-modal.error .pin-dot.filled{background:var(--red);}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.pin-key{
+  background:var(--bg-page);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px 0;
+  font-family:inherit;font-weight:800;font-size:18px;
+  color:var(--text);cursor:pointer;transition:all 0.1s;
+}
+.pin-key:hover{background:var(--blue-50);border-color:var(--blue-600);}
+.pin-key:active{transform:scale(0.96);}
+.pin-actions{display:flex;justify-content:space-between;margin-top:14px;}
+.pin-actions button{
+  background:none;border:none;
+  color:var(--text-2);font-family:inherit;
+  font-weight:700;font-size:13px;cursor:pointer;padding:6px 10px;
+}
+.pin-actions button:hover{color:var(--blue-700);}
+
+/* ─────────── Step-Mechanik ─────────── */
+.step{display:none;}
+.step.active{display:block;}
+body:not(.version-b) .step.teacher-only{display:none !important;}
+.nav-btns{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;margin-top:24px;
+}
+.nav-btns.end{justify-content:flex-end;}
+
+/* ─────────── Animations ─────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%,60%{transform:translateX(-8px);}
+  40%,80%{transform:translateX(8px);}
+}
+
+/* ─────────── Print ─────────── */
+/* (a) Standard: „Abfrage drucken“ (Step 6) – wie bisher */
+@media print{
+  body:not(.printing) .topbar, body:not(.printing) .progress, body:not(.printing) .nav-btns,
+  body:not(.printing) .btn-teacher, body:not(.printing) .pin-modal, body:not(.printing) .print-bar,
+  body:not(.printing) .section-num, body:not(.printing) .hero, body:not(.printing) .closing{display:none !important;}
+  body:not(.printing) .step{display:none !important;}
+  body:not(.printing) .step.teacher-only{display:block !important;}
+  body:not(.printing) .section:not(.teacher-only){display:none !important;}
+  body:not(.printing) .section.teacher-only{display:block !important;page-break-inside:avoid;
+    border:none;box-shadow:none;padding:0;}
+  body{background:#fff;}
+  main{max-width:none;padding:0;}
+  /* (b) Druckfassung der Stunde (Button „Drucken / PDF“) */
+  body.printing > *:not(#printRoot){display:none !important;}
+  body.printing #printRoot{display:block !important;}
+  .p-doc, .p-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{margin:15mm 14mm;}
+}
+
+/* ─────────── Zuordnungs-Widget (Klick-Matching) ─────────── */
+.assign{margin:16px 0;}
+.assign-catbar{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;
+}
+.assign-cat{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:8px 14px;background:#fff;font-family:inherit;
+  font-size:13px;font-weight:800;color:var(--text-2);cursor:pointer;
+  transition:all 0.15s;
+}
+.assign-cat:hover{border-color:var(--blue-600);color:var(--blue-700);}
+.assign-cat.active{background:var(--blue-700);color:#fff;border-color:var(--blue-700);}
+.assign-hint{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:12px;font-style:italic;}
+.assign-items{display:flex;flex-direction:column;gap:8px;}
+.assign-item{
+  display:flex;align-items:flex-start;gap:12px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:11px 14px;background:#fff;cursor:pointer;
+  transition:all 0.15s;font-size:13.5px;line-height:1.45;
+}
+.assign-item:hover{border-color:var(--blue-400);background:var(--blue-50);}
+.assign-item .ai-key{
+  flex-shrink:0;background:var(--slate-50);color:var(--slate);
+  width:24px;height:24px;border-radius:6px;font-weight:900;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+}
+.assign-item .ai-chosen{
+  margin-left:auto;flex-shrink:0;font-size:11px;font-weight:800;
+  padding:3px 9px;border-radius:8px;letter-spacing:0.3px;
+  background:var(--bg-page);color:var(--muted);white-space:nowrap;
+}
+.assign-item.has-choice .ai-chosen{background:var(--blue-50);color:var(--blue-700);}
+.assign-item.correct{border-color:var(--green);background:var(--green-50);}
+.assign-item.correct .ai-chosen{background:var(--green);color:#fff;}
+.assign-item.wrong{border-color:var(--red);background:var(--red-50);}
+.assign-item.wrong .ai-chosen{background:var(--red);color:#fff;}
+.assign-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;}
+.assign-score{font-size:13px;font-weight:800;color:var(--text-2);}
+.assign-score.done{color:var(--green);}
+
+/* ─────────── Gutachten-Schritt (Prüfungsaufbau I–IV) ─────────── */
+.gstep{
+  border:1.5px solid var(--border);border-radius:var(--radius-md);
+  margin:12px 0;overflow:hidden;background:#fff;
+}
+.gstep-head{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;background:var(--blue-50);
+  border-bottom:1.5px solid var(--border);
+}
+.gstep-num{
+  background:var(--blue-700);color:#fff;flex-shrink:0;
+  width:30px;height:30px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:13px;
+}
+.gstep-title{font-weight:800;font-size:14px;color:var(--text);}
+.gstep-title .gnorm{display:block;font-size:11.5px;font-weight:700;color:var(--blue-700);margin-top:1px;}
+.gstep-body{padding:13px 14px;font-size:13.5px;line-height:1.55;}
+.gstep-body .glabel{font-weight:800;color:var(--blue-800);font-size:12px;text-transform:uppercase;letter-spacing:0.4px;}
+.gstep-def{color:var(--text-2);margin:4px 0 10px;}
+/* Obersatz / Rechtsfolge Rahmenkarten */
+.gframe{
+  border-left:3px solid var(--blue-700);background:var(--blue-50);
+  border-radius:0 8px 8px 0;padding:12px 15px;margin:12px 0;
+  font-size:14px;line-height:1.55;color:var(--text);
+}
+.gframe .gframe-tag{
+  display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:0.5px;
+  text-transform:uppercase;color:var(--blue-700);margin-bottom:4px;
+}
+
+/* ─────────── Normtext-Marker-Zuordnung (§-Passagen → TBM) ─────────── */
+.nmark{margin:16px 0;}
+.nmark-law{
+  background:#0F172A;border-radius:var(--radius-md);
+  padding:18px 20px;color:#E2E8F0;margin-bottom:16px;
+  font-size:15px;line-height:2.1;
+}
+.nmark-law .nlaw-title{
+  font-size:12px;font-weight:800;color:#99F6E4;letter-spacing:0.6px;
+  text-transform:uppercase;margin-bottom:12px;line-height:1.4;
+}
+.nmark-law .nabs{font-style:italic;color:#F1F5F9;}
+.nmark-law .nsatz{color:#94A3B8;font-weight:800;font-style:normal;font-size:12px;margin:0 4px;}
+/* anklickbare Passage im Normtext */
+.npass{
+  font-style:normal;cursor:pointer;border-radius:6px;
+  padding:2px 7px;margin:0 1px;font-weight:700;
+  background:rgba(253,230,138,0.14);
+  border:1.5px dashed rgba(253,230,138,0.5);
+  color:#FEF3C7;transition:all 0.12s;white-space:normal;
+  display:inline;position:relative;
+}
+.npass:hover{background:rgba(253,230,138,0.28);border-style:solid;}
+.npass .npass-tag{
+  display:none;margin-left:6px;font-size:10.5px;font-weight:900;
+  letter-spacing:0.3px;padding:1px 6px;border-radius:6px;
+  background:#2563EB;color:#fff;font-style:normal;vertical-align:middle;
+}
+.npass.has-choice .npass-tag{display:inline-block;}
+.npass.has-choice{background:rgba(202,138,4,0.45);border-style:solid;border-color:#2DD4BF;}
+.npass.correct{background:rgba(22,163,74,0.30) !important;border-color:#4ADE80 !important;color:#DCFCE7 !important;}
+.npass.correct .npass-tag{background:#16A34A;}
+.npass.wrong{background:rgba(220,38,38,0.30) !important;border-color:#F87171 !important;color:#FEE2E2 !important;}
+.npass.wrong .npass-tag{background:#DC2626;}
+/* Kategorie-Leiste (wie assign-cat, hier eigene Klasse) */
+.nmark-catbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.nmark-cat{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:9px 14px;background:#fff;font-family:inherit;
+  font-size:13px;font-weight:800;color:var(--text-2);cursor:pointer;
+  transition:all 0.15s;text-align:left;line-height:1.3;
+}
+.nmark-cat:hover{border-color:var(--blue-600);color:var(--blue-700);}
+.nmark-cat.active{background:var(--blue-700);color:#fff;border-color:var(--blue-700);}
+.nmark-cat .nc-sub{display:block;font-size:10.5px;font-weight:700;opacity:0.85;margin-top:1px;}
+.nmark-hint{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:10px;font-style:italic;}
+
+/* ─────────── 1.1.6: Brief, Schema, Halbzeit, Teil-Banner ─────────── */
+.fall-card.letter{border:1.5px solid var(--border);background:#fff;border-radius:var(--radius-md);
+  padding:14px 18px;margin:0 0 16px;font-size:14px;line-height:1.6;box-shadow:var(--shadow);}
+.letter-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--text-2);border-bottom:1px dashed var(--border);
+  padding-bottom:7px;margin-bottom:9px;}
+.schema{border:1.5px solid var(--blue-100);background:var(--blue-50);border-radius:var(--radius-md);
+  padding:14px 16px;margin:16px 0;}
+.schema-title{font-size:11.5px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;
+  color:var(--blue-800);margin-bottom:10px;}
+.schema-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.schema-item{background:#fff;border:1.5px solid var(--blue-400);border-radius:8px;
+  padding:6px 10px;font-weight:800;font-size:13px;color:var(--text);text-align:center;line-height:1.2;}
+.schema-item small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);}
+.schema-plus{font-weight:900;color:var(--blue-700);font-size:16px;}
+.schema-result{background:var(--blue-700);color:#fff;border-color:var(--blue-700);}
+.pause-card{display:flex;gap:14px;align-items:center;margin:18px 0 4px;
+  border:1.5px dashed var(--slate);border-radius:var(--radius-md);padding:14px 18px;
+  color:var(--slate);background:var(--slate-50);}
+.pause-title{font-weight:900;font-size:16px;}
+.pause-text{font-size:13.5px;color:var(--text-2);}
+.step-chip.halftime{border-style:dashed;}
+.part-banner{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px 18px;
+  border-radius:var(--radius-lg);background:var(--blue-grad);color:#fff;box-shadow:var(--shadow);}
+.part-tag{background:rgba(255,255,255,0.22);padding:3px 11px;border-radius:14px;
+  font-size:12px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;}
+.part-title{font-weight:900;font-size:17px;}
+
+/* ─────────── 1.1.7: Fallkarten-Raster ─────────── */
+.fall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0 6px;}
+.fall-card{border:1.5px solid var(--border);background:#fff;border-radius:var(--radius-md);padding:14px 16px;}
+.fall-card p{font-size:13.5px;margin:0;line-height:1.55;}
+.fall-card-tag{font-weight:900;font-size:12px;color:var(--blue-700);margin-bottom:5px;
+  text-transform:uppercase;letter-spacing:0.3px;}
+
+/* ─────────── 1.1.7: Quiz-Erklärung nach richtiger Antwort ─────────── */
+.quiz-explain{display:none;margin-top:6px;font-size:13px;line-height:1.5;color:var(--text-2);
+  padding:8px 12px;border-radius:6px;background:var(--slate-50);border-left:3px solid var(--slate);}
+.quiz-explain.show{display:block;}
+
+/* ─────────── 1.1.7: Druckleiste (nur Lehrkraft) ─────────── */
+.print-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--amber-bg);border:1.5px solid var(--amber-bd);border-radius:var(--radius-md);
+  padding:10px 14px;margin:0 0 18px;}
+body.version-b .print-bar{display:flex;}
+.print-bar-title{display:flex;align-items:center;gap:6px;font-weight:900;font-size:12px;
+  color:var(--amber-tx);text-transform:uppercase;letter-spacing:0.6px;}
+.print-check{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#78350F;cursor:pointer;}
+.print-check input{width:16px;height:16px;accent-color:var(--blue-700);}
+.btn-sm{padding:7px 12px;font-size:12px;}
+.print-bar-hint{flex-basis:100%;font-size:11.5px;color:#92400E;font-weight:600;}
+
+/* ─────────── 1.1.7: Druckfassung (#printRoot) ─────────── */
+#printRoot{display:none;}
+.p-doc{font-family:'Nunito',Arial,sans-serif;color:#000;font-size:11pt;line-height:1.45;}
+.p-doc h1{font-size:17pt;margin:4px 0 4px;color:#115E59;}
+.p-doc .p-badge{font-size:9pt;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin:0;}
+.p-doc .p-hero{border:2px solid #0F766E;border-radius:10px;padding:10px 14px;margin-bottom:12px;}
+.p-doc .p-hero p{margin:4px 0;}
+.p-doc .p-step{margin:0 0 6px;}
+.p-doc .section{border:none;box-shadow:none;padding:0;margin:0 0 14px;animation:none;}
+.p-doc .section-head{border-bottom:2px solid #0F766E;margin:14px 0 8px;padding-bottom:4px;}
+.p-doc .section-num{background:#fff !important;color:#0F766E !important;border:2px solid #0F766E;}
+.p-doc .section-meta{color:#555;}
+.p-doc .task{border:1px solid #999;margin:10px 0;page-break-inside:auto;}
+.p-doc .task-head{background:#fff;border-bottom:1px solid #999;padding:6px 10px;}
+.p-doc .task-icon{width:30px;height:30px;}
+.p-doc .task-icon svg{width:16px;height:16px;}
+.p-doc .task-body{padding:8px 10px;}
+.p-doc .info-box,.p-doc .gframe{background:#fff;border:1px solid #999;border-left:4px solid #0F766E;color:#000;}
+.p-doc .reflect{background:#fff;border:1px solid #999;}
+.p-doc .reflect-icon{display:none;}
+.p-doc .book-ref{background:#fff;border:1px dashed #999;}
+.p-doc .book-ref-title,.p-doc .book-ref-text{color:#000;}
+.p-doc .fall-card,.p-doc .fall-card.letter{box-shadow:none;border:1px solid #999;}
+.p-doc .gstep{border:1px solid #999;page-break-inside:avoid;}
+.p-doc .gstep-head{background:#fff;border-bottom:1px solid #999;}
+.p-doc .gstep-num{background:#fff;color:#0F766E;border:2px solid #0F766E;}
+.p-doc .p-norm{background:#fff;color:#000;border:1px solid #333;border-radius:8px;padding:10px 14px;margin:8px 0;line-height:1.7;}
+.p-doc .p-norm .nlaw-title{color:#0F766E;font-weight:800;font-size:9.5pt;text-transform:uppercase;margin:6px 0 2px;}
+.p-doc .p-norm .nsatz{font-weight:800;color:#555;margin-right:4px;}
+.p-doc .p-norm u{text-decoration:underline;text-decoration-thickness:1.5px;}
+.p-doc .p-norm sup{font-weight:900;color:#0F766E;}
+.p-doc .schema{background:#fff;border:1px solid #999;}
+.p-doc .schema-item{border:1px solid #666;}
+.p-doc .schema-result{background:#fff;color:#0F766E;border:2px solid #0F766E;}
+.p-doc .p-closing{border:2px solid #0F766E;border-radius:10px;padding:8px 14px;margin-top:12px;}
+.p-doc .p-closing h3{font-size:11pt;color:#0F766E;text-transform:uppercase;margin:2px 0 4px;}
+.p-doc .p-cats{margin:6px 0;font-size:10.5pt;}
+.p-doc .p-list{margin:4px 0 8px 22px;}
+.p-doc .p-list li{margin:5px 0;}
+.p-doc .p-blank{display:inline-block;min-width:150px;border-bottom:1px solid #000;}
+.p-doc .p-fill{font-weight:800;color:#166534;}
+.p-doc .p-opt{margin:3px 0 3px 10px;}
+.p-doc .p-lines{margin:6px 0 8px;}
+.p-doc .p-line{border-bottom:1px solid #888;height:24px;margin:0;}
+.p-doc .p-sol{border:1px solid #16A34A;border-left:4px solid #16A34A;padding:6px 10px;margin:6px 0;
+  background:#F0FDF4;font-size:10.5pt;}
+.p-doc .p-sol-tag{font-weight:900;color:#166534;text-transform:uppercase;font-size:9pt;display:block;}
+.p-doc .p-explain{font-size:10pt;color:#333;margin:2px 0 6px 10px;font-style:italic;}
+.p-doc a{color:#000;text-decoration:none;border:none;}
+.p-doc .p-foot{margin-top:16px;font-size:8.5pt;color:#666;border-top:1px solid #ccc;padding-top:4px;}
+.p-doc .p-h2{font-size:14pt;color:#115E59;border-bottom:2px solid #0F766E;margin:18px 0 2px;padding-bottom:2px;}
+.p-doc .p-h3{font-size:11.5pt;margin:10px 0 0;}
+.p-doc .p-h4{font-size:11pt;margin:8px 0 2px;color:#115E59;}
+.p-doc .p-meta{font-size:9pt;color:#666;margin:0 0 4px;font-weight:600;}
+.p-doc .p-item{margin:4px 0 4px 6px;}
+
+.p-doc .p-h2,.p-doc .p-h3,.p-doc .p-h4,.p-doc .p-meta,.p-doc .p-cats{page-break-after:avoid;break-after:avoid;}
+.p-doc .p-item{page-break-inside:avoid;break-inside:avoid;}
+
+/* ─────────── 1.1.8: Gesetzestext-Kasten (aus 1.1.6) ─────────── */
+.norm-box{background:#0F172A;border-radius:var(--radius-md);padding:18px 20px;color:#E2E8F0;
+  margin:14px 0;font-size:14px;line-height:1.65;}
+.norm-box .norm-title{font-size:12px;font-weight:800;color:#99F6E4;letter-spacing:0.6px;
+  text-transform:uppercase;margin-bottom:8px;}
+.norm-box .norm-text{font-style:italic;color:#F1F5F9;}
+.norm-box .norm-text strong{color:#99F6E4;font-style:normal;font-weight:800;}
+
+/* ─────────── 1.1.8: Differenzmethode (Balken) ─────────── */
+.diff-chart{margin:14px 0 18px;border:1.5px solid var(--blue-100);background:var(--blue-50);
+  border-radius:var(--radius-md);padding:14px 16px;}
+.diff-title{font-size:11.5px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;
+  color:var(--blue-800);margin-bottom:8px;}
+.dc-row{display:flex;align-items:center;gap:10px;margin:7px 0;}
+.dc-label{width:170px;flex-shrink:0;font-size:12.5px;font-weight:800;color:var(--text-2);line-height:1.25;}
+.dc-track{flex:1;display:flex;gap:2px;min-width:0;}
+.dc-bar{display:flex;align-items:center;justify-content:center;height:32px;border-radius:6px;
+  color:#fff;font-size:12px;font-weight:800;padding:0 6px;text-align:center;line-height:1.1;
+  overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.dc-a{background:var(--blue-700);}
+.dc-b{background:var(--blue-400);color:#134E4A;}
+.dc-c{background:#0d9488;min-width:52px;}
+@media (max-width:560px){
+  .dc-row{flex-direction:column;align-items:stretch;gap:3px;}
+  .dc-label{width:auto;}
+}
+
+/* ─────────── 1.1.8: Druckregeln für norm-box und Balken ─────────── */
+.p-doc .norm-box{background:#fff !important;color:#000;border:1px solid #999;border-left:4px solid #0F766E;box-shadow:none;}
+.p-doc .norm-box .norm-title{color:#0F766E;}
+.p-doc .norm-box .norm-text,.p-doc .norm-box .norm-text strong{color:#000;}
+.p-doc .diff-chart{background:#fff;border:1px solid #999;page-break-inside:avoid;}
+
+
+/* ─────────── 1.1.10: Verbraucher-Kennzeichnung, Neu-Kasten, Zusatzkarte ─────────── */
+.vgk-tag{display:inline-block;background:#FEF3C7;color:#78350F;border:1px solid #F59E0B;border-radius:6px;
+  font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:1px 7px;margin-right:4px;vertical-align:1px;}
+.vgk-line{border-top:1px dashed var(--border);padding-top:8px;margin-top:8px;}
+.vgk-box{background:#FFFBEB;border:1px solid #FCD34D;border-left:4px solid #F59E0B;border-radius:var(--radius-md);
+  padding:12px 16px;margin:14px 0;font-size:15px;line-height:1.6;}
+.neu-box{border:2px dotted var(--blue-700);border-radius:var(--radius-md);padding:12px 16px;margin:18px 0;background:#fff;}
+.neu-head{font-weight:900;color:var(--blue-800);font-size:13px;letter-spacing:.3px;margin-bottom:4px;}
+.neu-box p{margin:0;}
+.zusatz-card{border:2px dashed #94A3B8;border-radius:var(--radius-lg,14px);padding:12px 14px 2px;margin:20px 0;background:#F8FAFC;}
+.zusatz-head{font-weight:900;color:#475569;font-size:13px;letter-spacing:.3px;margin-bottom:4px;}
+/* ─────────── 1.1.10: Systematik-Raster (Tafelbild) ─────────── */
+.sysgrid{border:2px solid var(--blue-700);border-radius:var(--radius-md);padding:12px;margin:20px 0;background:#fff;}
+.sys-top{background:var(--blue-700);color:#fff;font-weight:800;text-align:center;border-radius:8px;padding:8px 10px;font-size:15px;}
+.sys-label{font-size:12px;font-weight:900;color:var(--blue-800);text-transform:uppercase;letter-spacing:.5px;margin:10px 2px 6px;}
+.sys-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.sys-col{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:8px;padding:8px 10px;}
+.sys-h{font-weight:900;color:var(--blue-800);font-size:14px;}
+.sys-sub{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:4px;}
+.sys-col ul{margin:0;padding-left:16px;font-size:13px;line-height:1.45;}
+.sys-row{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:14px;text-align:center;}
+@media (max-width:700px){.sys-cols{grid-template-columns:1fr;}}
+/* ─────────── 1.1.10: Im BGB anstreichen ─────────── */
+.bgb-mark{border:1px solid var(--border);border-left:4px solid #334155;border-radius:var(--radius-md);background:#fff;
+  padding:14px 16px;margin:20px 0;box-shadow:var(--shadow);}
+.bm-head{display:flex;align-items:center;gap:8px;font-weight:900;color:#334155;font-size:15px;margin-bottom:4px;}
+.bm-intro{font-size:13px;color:var(--text-2);margin-bottom:8px;}
+.bm-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-top:1px solid #EEF2F6;}
+.bm-norm{font-weight:900;color:#334155;font-size:13px;}
+.bm-text{font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.6;color:#1F2937;}
+.bm-text u,.bm-u{text-decoration:none;border-bottom:2px solid #334155;padding-bottom:1px;}
+.bm-rule{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic;}
+@media (max-width:600px){.bm-row{grid-template-columns:1fr;gap:2px;}}
+/* Druckfassung */
+.p-doc .p-part{font-size:15pt;font-weight:900;color:#115E59;border:2px solid #0F766E;border-radius:8px;padding:6px 12px;margin:20px 0 6px;page-break-after:avoid;break-after:avoid;}
+.p-doc .vgk-box,.p-doc .neu-box,.p-doc .zusatz-card,.p-doc .bgb-mark,.p-doc .sysgrid{background:#fff;box-shadow:none;page-break-inside:avoid;break-inside:avoid;}
+.p-doc .sys-top{background:#fff;color:#000;border:1.5px solid #0F766E;}
+.p-doc .sys-col,.p-doc .sys-row{background:#fff;border:1px solid #999;}
+.p-doc .vgk-tag{background:#fff;border:1px solid #000;color:#000;}
+
+/* === 1.1.14: Chatverlauf (Einstieg) === */
+.chat-card{border:1.5px solid var(--border);border-radius:var(--radius-md);background:#fff;margin:14px 0 18px;overflow:hidden;box-shadow:var(--shadow);}
+.chat-top{background:var(--blue-700);color:#fff;font-weight:800;font-size:13px;padding:9px 14px;display:flex;align-items:center;gap:8px;}
+.chat-dot{width:9px;height:9px;border-radius:50%;background:#99F6E4;flex-shrink:0;}
+.chat-msg{max-width:82%;margin:10px 14px;padding:8px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;}
+.chat-msg.me{margin-left:auto;background:var(--blue-100);border-bottom-right-radius:4px;}
+.chat-msg.bot{background:#F1F5F9;border-bottom-left-radius:4px;}
+.chat-who{font-size:11.5px;font-weight:900;color:var(--text-2);margin-bottom:2px;}
+.chat-msg.me .chat-who{color:var(--blue-800);}
+@media (max-width:640px){ .chat-msg{max-width:92%;margin:8px 10px;} }
+.p-doc .chat-card{box-shadow:none;border:1px solid #999;border-left:4px solid #0F766E;border-radius:0;}
+.p-doc .chat-top{background:#fff;color:#000;border-bottom:1px solid #ccc;padding:4px 10px;}
+.p-doc .chat-dot{display:none;}
+.p-doc .chat-msg{display:block;max-width:none;margin:3px 10px;padding:2px 0;background:#fff;border-radius:0;font-size:10pt;}
+.p-doc .chat-who{display:inline;font-size:10pt;color:#000;margin-right:4px;}
+</style>
+<style>
+/* ─────────── 1.1.12: Hörszene, Transkript, AGB-Karte ─────────── */
+.audio-card{display:flex;gap:16px;align-items:flex-start;border:1.5px solid var(--border);border-radius:var(--radius-md);
+  background:#fff;padding:14px;margin:14px 0;}
+.audio-img{width:42%;max-width:340px;border-radius:10px;object-fit:cover;display:block;}
+.audio-body{flex:1;min-width:0;}
+.audio-player{width:100%;margin:6px 0 10px;}
+.transcript{border:1px solid var(--blue-100);background:var(--blue-50);border-radius:8px;padding:8px 12px;margin:10px 0;}
+.transcript summary{cursor:pointer;font-weight:800;color:var(--blue-800);font-size:14px;}
+.tr-line{font-size:14px;margin:6px 0;line-height:1.5;}
+.tr-who{font-weight:900;}
+.tr-k .tr-who{color:#9D174D;}
+.tr-h .tr-who{color:var(--blue-800);}
+.agb-card p{margin:0 0 6px;}
+.case-img{display:block;width:100%;max-width:560px;margin:12px auto;border-radius:10px;}
+@media (max-width:640px){ .audio-card{flex-direction:column;} .audio-img{width:100%;max-width:none;} }
+.p-doc .p-transcript{border:1px solid #999;border-left:4px solid #0F766E;padding:6px 10px;margin:6px 0;}
+.p-doc .tr-line{font-size:10pt;margin:3px 0;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<header class="topbar">
+  <a href="index.html" class="topbar-logo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M5 12h14M5 12l5-5M5 12l5 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>WR <span class="ovr">&amp; Recht</span></span>
+  </a>
+  <div class="topbar-chip">Q13 · 1.1.14</div>
+  <button id="teacherBtn" class="btn-teacher" onclick="toggleTeacher()">Lehrkraft</button>
+</header>
+
+<!-- ═══════════════ PROGRESS ═══════════════ -->
+<nav class="progress" aria-label="Stundenverlauf">
+  <div class="step-chip active" data-step="1" onclick="goStep(1)"><span class="n">1</span>Einstieg</div>
+  <div class="step-chip" data-step="2" onclick="goStep(2)"><span class="n">2</span>Fernabsatz</div>
+  <div class="step-chip" data-step="3" onclick="goStep(3)"><span class="n">3</span>Widerrufsrecht</div>
+  <div class="step-chip" data-step="4" onclick="goStep(4)"><span class="n">4</span>Rechtsfolgen</div>
+  <div class="step-chip" data-step="5" onclick="goStep(5)"><span class="n">5</span>Zusatz</div>
+  <div class="step-chip teacher-only" data-step="6" onclick="goStep(6)"><span class="n">6</span>Abfrage</div>
+</nav>
+
+<main>
+
+<!-- ═══════════════ DRUCKLEISTE (nur Lehrkraft) ═══════════════ -->
+<div class="print-bar">
+  <div class="print-bar-title">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Druckfassung der Stunde
+  </div>
+  <label class="print-check"><input type="checkbox" id="printWithSol"> mit Musterlösungen</label>
+  <button class="btn btn-secondary btn-sm" onclick="printLesson()">Drucken / PDF</button>
+  <button class="btn btn-secondary btn-sm" onclick="downloadWord()">Als Word herunterladen</button>
+  <span class="print-bar-hint">Alle Steps untereinander, Übungen als Schreib- und Ankreuzflächen. Lehrkraft-Hinweise und Abfrage sind nicht enthalten.</span>
+</div>
+
+<!-- ═══════════════ STEP 1 · EINSTIEG (CHAT · M1, M2) ═══════════════ -->
+<section class="step active" id="step-1">
+
+<div class="hero">
+  <span class="hero-badge">LB 1 Recht · 1.1 Zivilrecht · Stunde 17</span>
+  <h1>Welche weitere Möglichkeit gibt es, sich bei Fernabsatzverträgen vom Vertrag zu lösen?</h1>
+  <p class="hero-sub">Bestellt, geliefert, anprobiert – und gefällt doch nicht. Darf man online gekaufte Ware einfach zurückschicken?</p>
+
+  <div class="hero-grid">
+    <div class="hero-box">
+      <div class="hero-box-title">Das kannst du danach</div>
+      <div class="hero-box-text">
+        Du erkennst einen <strong>Fernabsatzvertrag</strong>, grenzt <strong>Umtausch, Rücktritt und Widerruf</strong>
+        voneinander ab, wendest Frist, Ausnahmen und Rechtsfolgen des <strong>Widerrufsrechts</strong> auf Fälle an und
+        erläuterst, welche <strong>Intention</strong> der Gesetzgeber damit verfolgt.
+      </div>
+    </div>
+    <div class="hero-box">
+      <div class="hero-box-title">Warum relevant?</div>
+      <div class="hero-box-text">
+        Du kaufst wahrscheinlich mehr online als im Laden. Wer seine Rechte kennt, lässt sich von Sätzen wie
+        „Sale-Ware ist vom Umtausch ausgeschlossen“ nicht abwimmeln – und weiß, wann er zum Beispiel Wertersatz zahlen muss.
+      </div>
+    </div>
+  </div>
+</div><section class="section" id="step1">
+  <header class="section-head">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title">Einstieg: Jonas will seine Laufschuhe zurückschicken</div>
+      <div class="section-meta">Plenum · Chatverlauf · dann Einzelarbeit</div>
+    </div>
+  </header>
+
+  <p>Jonas Weber hat im <strong>Onlineshop</strong> eines Sportgeschäfts Laufschuhe bestellt. Als er sie zurückschicken
+  will, landet er im Chat des Kundenservice. Lies den Verlauf.</p>
+
+  <div class="chat-card">
+    <div class="chat-top"><span class="chat-dot"></span>Kundenservice-Chat · Stadtlauf-Shop · 18.12.</div>
+      <div class="chat-msg me"><span class="chat-who">Jonas:</span> <span class="chat-text">Hallo, ich habe am 02.12. die Laufschuhe „Trailrunner X“ im Sale bestellt (129,95 € statt 159,95 €). Sie kamen am 09.12. Ich habe sie zu Hause anprobiert – sie gefallen mir nicht. Ich möchte sie zurückschicken.</span></div>
+      <div class="chat-msg bot"><span class="chat-who">Lotta (Service-Bot):</span> <span class="chat-text">Hallo Jonas! Leider sind <b>Sale-Artikel von Umtausch und Rückgabe ausgeschlossen</b>. Das steht auch in der Artikelbeschreibung.</span></div>
+      <div class="chat-msg me"><span class="chat-who">Jonas:</span> <span class="chat-text">Aber ich dachte, online kann man immer 14 Tage zurückgeben?</span></div>
+      <div class="chat-msg bot"><span class="chat-who">Lotta (Service-Bot):</span> <span class="chat-text">Für einen Widerruf brauchen wir einen <b>triftigen Grund</b>, zum Beispiel einen Defekt. „Gefällt nicht“ reicht leider nicht.</span></div>
+      <div class="chat-msg bot"><span class="chat-who">Lotta (Service-Bot):</span> <span class="chat-text">Außerdem: Sie haben vor 16 Tagen bestellt. Die <b>14-Tage-Frist ist damit abgelaufen</b>.</span></div>
+      <div class="chat-msg me"><span class="chat-who">Jonas:</span> <span class="chat-text">Die Schuhe sind aber erst seit neun Tagen bei mir!</span></div>
+      <div class="chat-msg bot"><span class="chat-who">Lotta (Service-Bot):</span> <span class="chat-text">Selbst wenn: <b>Die Rücksendekosten tragen Sie.</b> Gerne biete ich Ihnen aber einen <b>Umtausch in eine andere Größe</b> an.</span></div>
+      <div class="chat-msg me"><span class="chat-who">Jonas:</span> <span class="chat-text">Kann ich nicht einfach auf „Vertrag widerrufen“ klicken? Ich glaube, da war so ein Button …</span></div>
+  </div>
+
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon moderation"><svg width="22" height="22" viewBox="0 0 40 36" fill="none"><path d="M2 14v6c0 1.2 1 2.2 2.2 2.2h3.3l2.2 8.6h4.3l-2.2-8.6L26 29V6L12 13H4.2C3 13 2 13.9 2 15z" fill="#E65100"/><path d="M30 8c2.7 2.2 2.7 11 0 13.2" stroke="#E65100" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M34 3c4.4 4.4 4.4 17.6 0 22" stroke="#E65100" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/></svg></div>
+      <div>
+        <div class="task-title">Impuls · Wem glaubst du?</div>
+        <div class="task-form moderation">Moderation · Plenum</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p style="font-style:italic;font-size:15px;color:var(--blue-800);font-weight:700;">
+        „Der Service-Bot behauptet vier Dinge. Daumen hoch, wenn du ihm glaubst – Daumen runter, wenn nicht.“</p>
+      <div class="fall-grid">
+        <div class="fall-card"><div class="fall-card-tag">A</div><p>„Sale-Artikel sind von Umtausch und Rückgabe ausgeschlossen.“</p></div>
+        <div class="fall-card"><div class="fall-card-tag">B</div><p>„Für einen Widerruf brauchen wir einen triftigen Grund.“</p></div>
+        <div class="fall-card"><div class="fall-card-tag">C</div><p>„Die 14-Tage-Frist ist abgelaufen.“</p></div>
+        <div class="fall-card"><div class="fall-card-tag">D</div><p>„Die Rücksendekosten tragen Sie.“</p></div>
+      </div>
+      <p style="margin-top:10px;">Merk dir deine Einschätzung – am Ende der Stunde prüfst du sie.</p>
+    </div>
+  </div>
+
+  <div class="diff-chart" aria-label="E-Commerce-Umsatz weltweit">
+    <div class="diff-title">M1 · E-Commerce-Umsatz weltweit in Milliarden Euro (gerundet)</div>
+    <div class="dc-row"><span class="dc-label">2017</span><span class="dc-track"><span class="dc-bar dc-a" style="width:23%;">1.212</span></span></div>
+    <div class="dc-row"><span class="dc-label">2019</span><span class="dc-track"><span class="dc-bar dc-a" style="width:32%;">1.727</span></span></div>
+    <div class="dc-row"><span class="dc-label">2021</span><span class="dc-track"><span class="dc-bar dc-a" style="width:51%;">2.720</span></span></div>
+    <div class="dc-row"><span class="dc-label">2023</span><span class="dc-track"><span class="dc-bar dc-a" style="width:56%;">2.987</span></span></div>
+    <div class="dc-row"><span class="dc-label">2025</span><span class="dc-track"><span class="dc-bar dc-a" style="width:73%;">3.940</span></span></div>
+    <div class="dc-row"><span class="dc-label">2027 (Prognose)</span><span class="dc-track"><span class="dc-bar dc-a" style="width:90%;">4.817</span></span></div>
+    <div class="dc-row"><span class="dc-label">2029 (Prognose)</span><span class="dc-track"><span class="dc-bar dc-a" style="width:100%;">5.361</span></span></div>
+    <p style="font-size:12px;color:var(--text-2);margin-top:6px;">Zahlen nach Statista Market Insights (Datenerhebung 2024, Grafik 2025); ab 2026 Prognose. Eigene, vereinfachte Darstellung.</p>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="15" stroke="#E53935" stroke-width="2.5" fill="none"/><path d="M14 14c0-2.761 2.239-5 5-5s5 2.239 5 5c0 2-1.5 3-3 4s-2 2.5-2 3.5" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="28" r="1.8" fill="#E53935"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 1 · Was zeigen die Zahlen?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Quiz</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <div class="quiz-q">
+        <div class="quiz-prompt">Welche Auswertung passt am besten zu M1?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Der Umsatz wächst stetig und soll sich von 2017 bis 2029 ungefähr vervierfachen.</button>
+          <button class="quiz-opt" data-correct="0">Der Umsatz schwankt stark und ist heute ungefähr so hoch wie im Jahr 2017.</button>
+          <button class="quiz-opt" data-correct="0">Der Umsatz ist seit 2021 jedes Jahr gesunken und soll bis 2029 weiter sinken.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Von rund 1.200 Mrd. € (2017) auf voraussichtlich rund 5.400 Mrd. € (2029) – gut das <strong>Vierfache</strong>. Nur 2023 gab es einen kleinen Dämpfer gegenüber 2022. Für das Recht heißt das: Immer mehr Verträge werden <strong>ohne persönlichen Kontakt</strong> geschlossen – und der Schutz des Verbrauchers beim Onlinekauf wird immer wichtiger.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+    </div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">Eigener Chat in Anlehnung an M2 „Rückgaberecht nach Onlinekauf von Kleidung?“: TB S.&nbsp;52 · M1 (eigene Darstellung der Gesamtwerte): TB S.&nbsp;51 · Aufgabe 1: TB S.&nbsp;53</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Moderationshilfe Einstieg (Chat · M1)</div>
+    <span class="tn-time">Zeitrahmen: ca. 6 Min.</span>
+    <ul>
+      <li><strong>Verfremdung</strong> (Urheberrecht): Jonas Weber / Laufschuhe im Sale / Service-Bot des Stadtlauf-Shops = Maria / Kleidung im Ausverkauf / Rechtsforum (M2). Gleiche Rechtsfragen wie im Buch: „Ausverkauf ausgeschlossen?“, „gibt es 14 Tage?“, Rücksendekosten.</li>
+      <li>Ablauf: Chat still lesen lassen (oder zwei Schüler lesen mit verteilten Rollen), dann Daumen-Abstimmung zu A–D, Ergebnis an der Tafel notieren – <strong>nicht auflösen</strong>. Auflösung in Step&nbsp;4.</li>
+      <li>Tatsächlich: A falsch (Sale ist keine Ausnahme nach §&nbsp;312g II; Widerrufsrecht nicht abdingbar, §&nbsp;312m I), B falsch (§&nbsp;355 I S.&nbsp;4), C falsch (Fristbeginn mit Erhalt der Ware, §&nbsp;356 II Nr.&nbsp;1 a – Frist läuft bis 23.12.), D „kommt darauf an“ (nur wenn vorher darüber informiert, §&nbsp;357 V). Der Umtausch ist freiwillige Kulanz. Jonas’ Frage nach dem Button → ★-Kasten §&nbsp;356a in Step&nbsp;4.</li>
+      <li><strong>M1:</strong> Die Statista-Grafik wird nicht übernommen; die Seite zeigt nur die gerundeten Gesamtwerte als eigenes Balkenschema. Für Aufgabe 1 kann die Buchgrafik (TB S.&nbsp;51) gezeigt werden – AL: Zunahme in allen Warengruppen, überproportional bei Lebensmitteln; stark bei Mode, Lebensmitteln, Elektro, Heimwerken; kaum bei Augenoptik und rezeptfreien Arzneimitteln (Beratungsbedarf).</li>
+      <li><strong>Hinweis zum Forum in M2 (Buch):</strong> Rücksendekosten trägt die Verbraucherin nur, wenn sie vorher darauf hingewiesen wurde (§&nbsp;357 V) – das Forum sagt „in der Regel“. Beim Händler mit Sitz in China gilt für EU-Verbraucher in der Regel trotzdem der Verbraucherschutz ihres Wohnsitzstaats, wenn der Shop sich an sie richtet (Art.&nbsp;6 Rom-I-VO); das eigentliche Problem ist die <em>Durchsetzung</em>. Nur bei Nachfrage.</li>
+    </ul>
+  </div>
+  <div class="info-box"><strong>Heute im Blick:</strong> Bisher konnte sich der Käufer nur vom Vertrag lösen, wenn etwas schiefging – beim <strong>Rücktritt</strong>. Jonas’ Schuhe sind aber völlig in Ordnung. Gibt es trotzdem einen Weg zurück?</div>
+</section>
+<nav class="nav-btns end">
+  <button class="btn btn-primary" onclick="goStep(2)">Weiter: Was ist ein Fernabsatzvertrag? →</button>
+</nav>
+
+</section><!-- /step-1 -->
+
+<!-- ═══════════════ STEP 2 · FERNABSATZ UND ABGRENZUNG (§ 312c · AUFGABEN 2–4) ═══════════════ -->
+<section class="step" id="step-2">
+<section class="section" id="step2">
+  <header class="section-head">
+    <div class="section-num">2</div>
+    <div>
+      <div class="section-title">Fernabsatzvertrag – und was ihn vom Ladenkauf unterscheidet</div>
+      <div class="section-meta">Lehrerphase · Einzelarbeit · Partnerarbeit</div>
+    </div>
+  </header>
+
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon moderation"><svg width="22" height="22" viewBox="0 0 40 36" fill="none"><path d="M2 14v6c0 1.2 1 2.2 2.2 2.2h3.3l2.2 8.6h4.3l-2.2-8.6L26 29V6L12 13H4.2C3 13 2 13.9 2 15z" fill="#E65100"/><path d="M30 8c2.7 2.2 2.7 11 0 13.2" stroke="#E65100" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M34 3c4.4 4.4 4.4 17.6 0 22" stroke="#E65100" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/></svg></div>
+      <div>
+        <div class="task-title">Lehrerphase · Pacta sunt servanda – und zwei Auswege</div>
+        <div class="task-form moderation">Moderation · Lehrkraft erklärt, du ergänzt</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Grundsatz: <strong>Verträge sind einzuhalten</strong> („pacta sunt servanda“). Wer einen Kaufvertrag geschlossen hat,
+      kann sich nicht einfach einseitig davon lösen. Das Gesetz macht davon zwei wichtige Ausnahmen:</p>
+      <div class="fall-grid">
+        <div class="fall-card"><div class="fall-card-tag">Rücktritt</div><p>bei einer <strong>Leistungsstörung</strong> durch den Verkäufer – z.&nbsp;B. Mangel oder Verzug (1.1.8, 1.1.13).</p></div>
+        <div class="fall-card"><div class="fall-card-tag">Widerruf</div><p>zum <strong>Schutz des Verbrauchers</strong> – z.&nbsp;B. bei Fernabsatzverträgen, auch wenn alles in Ordnung ist.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="norm-box">
+    <div class="norm-title">§&nbsp;312c BGB · Fernabsatzverträge (Auszug)</div>
+    <div class="norm-text">(1) Fernabsatzverträge sind Verträge, bei denen der Unternehmer oder eine in seinem Namen oder Auftrag handelnde Person und der Verbraucher für die Vertragsverhandlungen und den Vertragsschluss <strong>ausschließlich Fernkommunikationsmittel</strong> verwenden, es sei denn, dass der Vertragsschluss nicht im Rahmen eines für den Fernabsatz <strong>organisierten Vertriebs- oder Dienstleistungssystems</strong> erfolgt.<br>(2) Fernkommunikationsmittel im Sinne dieses Gesetzes sind alle Kommunikationsmittel, die zur Anbahnung oder zum Abschluss eines Vertrags eingesetzt werden können, <strong>ohne dass die Vertragsparteien gleichzeitig körperlich anwesend sind</strong>, wie Briefe, Kataloge, Telefonanrufe, Telekopien, E-Mails, … SMS sowie Rundfunk und digitale Dienste …</div>
+  </div>
+  <div class="info-box"><strong>Drei Prüffragen:</strong> (1) Unternehmer und Verbraucher? (2) Verhandlung <em>und</em> Vertragsschluss nur über Fernkommunikationsmittel? (3) Hat der Unternehmer ein System für den Fernabsatz (z.&nbsp;B. Onlineshop, Bestellhotline)? Erst dann gibt es das Widerrufsrecht nach §&nbsp;312g I.</div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 2 · Fernabsatzvertrag – ja oder nein?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Ordne zu. Begründe dir jeweils mit den drei Prüffragen.</p>
+      <div class="assign" data-assign="a2">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="FA">Fernabsatzvertrag</button>
+          <button class="assign-cat" data-cat="NEIN">kein Fernabsatz (Laden / kein System)</button>
+          <button class="assign-cat" data-cat="PRIV">kein Verbrauchervertrag</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="FA"><span class="ai-key">a</span><span class="ai-text">Jonas bestellt Laufschuhe im Onlineshop des Stadtlauf-Shops.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="FA"><span class="ai-key">b</span><span class="ai-text">Eine Kundin bestellt telefonisch über die Bestellhotline eines Versandhändlers einen Wintermantel aus dem Katalog.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">c</span><span class="ai-text">Ein Kunde lässt sich im Fahrradladen beraten und kauft dort ein E-Bike.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="PRIV"><span class="ai-key">d</span><span class="ai-text">Lea kauft über eine Kleinanzeigen-Plattform eine gebrauchte Spielkonsole von einem Privatmann.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="FA"><span class="ai-key">e</span><span class="ai-text">Ein Kunde bestellt online einen Drucker, bezahlt im Shop und holt ihn später in der Filiale ab.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">f</span><span class="ai-text">Eine kleine Schreinerei, die nur im Laden verkauft, nimmt ausnahmsweise eine Bestellung per Telefon an.</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 3 · Umtausch, Rücktritt oder Widerruf?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Die drei Begriffe werden im Alltag oft verwechselt. Ordne die Aussagen dem passenden Begriff zu.</p>
+      <div class="assign" data-assign="a3">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="U">Umtausch</button>
+          <button class="assign-cat" data-cat="R">Rücktritt</button>
+          <button class="assign-cat" data-cat="W">Widerruf</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="U"><span class="ai-key">a</span><span class="ai-text">Freiwillige Leistung des Händlers – z. B. aus Kulanz, für sein Image oder für eine gute Bewertung.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="R"><span class="ai-key">b</span><span class="ai-text">Setzt eine Leistungsstörung voraus, z. B. einen Mangel.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="W"><span class="ai-key">c</span><span class="ai-text">Gesetzliches Recht, sich ohne Angabe von Gründen vom Vertrag zu lösen.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="U"><span class="ai-key">d</span><span class="ai-text">Gibt es nur, wenn der Händler es anbietet, z. B. „30 Tage Rückgabe“ im Laden.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="R"><span class="ai-key">e</span><span class="ai-text">Kann auch zwischen zwei Privatleuten in Betracht kommen.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="W"><span class="ai-key">f</span><span class="ai-text">Gibt es nur bei bestimmten Verträgen zwischen Unternehmer und Verbraucher, z. B. im Fernabsatz.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="W"><span class="ai-key">g</span><span class="ai-text">Die Frist beträgt beim Onlinekauf 14 Tage ab Erhalt der Ware.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="R"><span class="ai-key">h</span><span class="ai-text">Beim Mangel muss grundsätzlich zuerst die Nacherfüllung scheitern.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="U"><span class="ai-key">i</span><span class="ai-text">Der Kunde bekommt statt seines Geldes eine andere Ware oder einen Gutschein.</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sysgrid">
+    <div class="sys-top">Kauf ohne Mangel – kann ich mich lösen?</div>
+    <div class="sys-cols">
+      <div class="sys-col"><div class="sys-h">Kauf im Laden</div><div class="sys-row">Umtausch nur aus Kulanz · Rücktritt nur bei Leistungsstörung · <strong>kein gesetzliches Widerrufsrecht</strong></div></div>
+      <div class="sys-col"><div class="sys-h">Onlinekauf beim Unternehmer</div><div class="sys-row">Umtausch nur aus Kulanz · Rücktritt nur bei Leistungsstörung · <strong>gesetzliches Widerrufsrecht</strong> (§§&nbsp;312c, 312g&nbsp;I, 355)</div></div>
+      <div class="sys-col"><div class="sys-h">Onlinekauf von privat</div><div class="sys-row">Umtausch nur aus Kulanz · Rücktritt nur bei Leistungsstörung · <strong>kein Widerrufsrecht</strong> (kein Verbrauchervertrag)</div></div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon partner"><svg width="22" height="22" viewBox="0 0 44 38" fill="none"><rect x="2" y="3" width="22" height="16" rx="4" fill="#0d9488"/><path d="M6 19l-4 6 8-4" fill="#0d9488"/><rect x="20" y="18" width="22" height="16" rx="4" fill="#0d9488" opacity="0.7"/><path d="M38 34l4 4-8-2" fill="#0d9488" opacity="0.7"/><path d="M7 9h12M7 13h8" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M25 24h12M25 28h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 4 · Warum dieser Unterschied?</div>
+        <div class="task-form partner">Partnerarbeit · Erläutern</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Erläutert</strong> die mögliche Intention des Gesetzgebers: Warum bekommt der Verbraucher beim Onlinekauf
+      ein Widerrufsrecht, beim Kauf im Laden aber nicht? Denkt an die Interessen <em>beider</em> Seiten.</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="30"
+        data-keywords="pruefen, anfassen, ansehen, anprobieren, testen, laden, geschaeft, online, internet, spontan, persoenlich, verbraucher, schutz, schuetzen, entscheidung, unternehmer, haendler, vertragstreue, pacta, interessen, ausgleich, risiko, bild, foto"
+        data-required="5"
+        placeholder="Im Laden kann der Kunde … Online dagegen … Deshalb will der Gesetzgeber … Zugleich …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 30 Wörter · 0 von 5 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn ihr nicht weiterkommt, fragt eure Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Mögliche Intention des Gesetzgebers:</strong>
+        <ul>
+          <li><strong>Im Laden</strong> kann der Kunde die Ware vor dem Kauf ansehen, anfassen, anprobieren und testen und begegnet dem Verkäufer persönlich. Er weiß, was er kauft – deshalb gilt hier uneingeschränkt der Grundsatz der Vertragstreue (pacta sunt servanda).</li>
+          <li><strong>Online</strong> kennt der Verbraucher die Ware nur von Fotos und Beschreibungen; Käufer und Verkäufer begegnen sich nicht. Oft wird spontan bestellt. Das Widerrufsrecht gibt ihm die Prüfmöglichkeit, die er im Laden vor dem Kauf hätte, <em>nachträglich</em> – und stärkt seine Entscheidungsfreiheit.</li>
+          <li>Zugleich werden die Interessen des <strong>Unternehmers</strong> berücksichtigt: Das Widerrufsrecht ist befristet (14 Tage), gilt nicht für alle Waren (§&nbsp;312g II), und für übermäßige Nutzung gibt es Wertersatz (§&nbsp;357a). So entsteht ein Ausgleich zwischen Vertragstreue und Verbraucherschutz.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">§&nbsp;312c, Fachwissen „Widerruf“: TB S.&nbsp;78 · eigener Sachtext und Zuordnung statt M3 „Habe ich bei jedem Vertrag ein Widerrufsrecht?“: TB S.&nbsp;52 · Aufgaben 2–4: TB S.&nbsp;53</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Lösung &amp; Hinweise Aufgaben 2–4 (AL S. 53)</div>
+    <span class="tn-time">Zeitrahmen: ca. 12 Min.</span>
+    <ul>
+      <li><strong>Lehrerphase:</strong> pacta sunt servanda und die zwei Auswege (Fachwissen S.&nbsp;78) vorne kurz entwickeln, §&nbsp;312c gemeinsam lesen, die drei Prüffragen an die Tafel.</li>
+      <li><strong>Aufg. 2:</strong> d) kein Unternehmer → kein Verbrauchervertrag, kein Widerruf (so auch M3). e) Click &amp; Collect: Vertrag online geschlossen → Fernabsatz (h.&nbsp;M.). f) Ausnahme in §&nbsp;312c I a.&nbsp;E. – kein für den Fernabsatz organisiertes System. Weitere Beispiele nach AL: Bestellung per Brief, E-Mail, Telefon, Katalog.</li>
+      <li><strong>Aufg. 3 / Raster:</strong> Inhalt entspricht der AL-Tabelle. <strong>Korrektur AL:</strong> Die AL begründet den Widerruf beim Online-Verbrauchsgüterkauf mit einem „außerhalb von Geschäftsräumen geschlossenen Vertrag“ – einschlägig ist der <strong>Fernabsatzvertrag</strong> (beide Vertragsarten stehen in §&nbsp;312g I). Ein vertraglich vereinbartes Rücktrittsrecht ist möglich, wird hier aber nicht thematisiert. DK: Abgrenzung Widerruf/Gewährleistung soll klar werden (Mittelstufenwissen).</li>
+      <li><strong>Aufg. 4 (AL):</strong> Prüfmöglichkeit im Laden, Spontankauf ohne reale Prüfung online, Entscheidungsfreiheit in risikobehafteten Situationen, Ausgleich zwischen Vertragstreue und Verbraucherschutz.</li>
+    </ul>
+  </div>
+
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(1)">← Zurück</button>
+  <button class="btn btn-primary" onclick="goStep(3)">Weiter: Wie funktioniert der Widerruf? →</button>
+</nav>
+
+</section><!-- /step-2 -->
+
+<!-- ═══════════════ STEP 3 · WIDERRUFSRECHT (§§ 355, 356, 312g II · AUFGABEN 5–6) ═══════════════ -->
+<section class="step" id="step-3">
+<section class="section" id="step3">
+  <header class="section-head">
+    <div class="section-num">3</div>
+    <div>
+      <div class="section-title">Wie funktioniert der Widerruf – und wann gibt es ihn nicht?</div>
+      <div class="section-meta">Einzelarbeit</div>
+    </div>
+  </header>
+
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 5 · Was verlangt das Gesetz?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Normtext-Marker</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Zeige auf</strong>, wie §&nbsp;356 die allgemeine Regel aus §&nbsp;355 für den Verbrauchsgüterkauf konkretisiert:
+      Markiere im Gesetzestext, <em>wie</em> der Widerruf erklärt wird, <em>wie lange</em> die Frist ist, <em>wann</em> sie beginnt
+      und <em>wann</em> das Widerrufsrecht spätestens erlischt.</p>
+      <div class="nmark" data-nmark="n5">
+        <div class="nmark-catbar">
+          <button class="nmark-cat active" data-cat="FORM" data-short="Erklärung">Wie?<span class="nc-sub">Art des Widerrufs</span></button>
+          <button class="nmark-cat" data-cat="FRIST" data-short="Frist">Wie lange?<span class="nc-sub">Dauer · Fristwahrung</span></button>
+          <button class="nmark-cat" data-cat="BEGINN" data-short="Fristbeginn">Ab wann?<span class="nc-sub">beim Verbrauchsgüterkauf</span></button>
+          <button class="nmark-cat" data-cat="ENDE" data-short="Höchstfrist">Spätestens?<span class="nc-sub">Erlöschen</span></button>
+        </div>
+        <div class="nmark-hint">Merkmal oben wählen, dann die passende Textstelle antippen. Nochmal tippen hebt die Markierung auf.</div>
+        <div class="nmark-law">
+          <div class="nlaw-title">§&nbsp;355 I S.&nbsp;2–5, II S.&nbsp;1 · §&nbsp;356 II Nr.&nbsp;1 a, III S.&nbsp;1, IV S.&nbsp;1 BGB (Auszüge)</div>
+          <p>§&nbsp;355 (1) … Der Widerruf erfolgt durch <span class="npass" data-correct="FORM">Erklärung gegenüber dem Unternehmer<span class="npass-tag"></span></span>. Aus der Erklärung muss
+    <span class="npass" data-correct="FORM">der Entschluss des Verbrauchers zum Widerruf des Vertrags eindeutig hervorgehen<span class="npass-tag"></span></span>. Der Widerruf muss
+    <span class="npass" data-correct="FORM">keine Begründung enthalten<span class="npass-tag"></span></span>. Zur Fristwahrung genügt <span class="npass" data-correct="FRIST">die rechtzeitige Absendung des Widerrufs<span class="npass-tag"></span></span>.
+    (2) Die Widerrufsfrist beträgt <span class="npass" data-correct="FRIST">14 Tage<span class="npass-tag"></span></span>. …</p>
+    <p>§&nbsp;356 (2) Die Widerrufsfrist beginnt 1. bei einem Verbrauchsgüterkauf, a) …, <span class="npass" data-correct="BEGINN">sobald der Verbraucher oder ein vom Verbraucher benannter Dritter, der nicht Frachtführer ist, die Waren erhalten hat<span class="npass-tag"></span></span>, …
+    (3) Die Widerrufsfrist beginnt nicht, <span class="npass" data-correct="BEGINN">bevor der Unternehmer den Verbraucher … unterrichtet hat<span class="npass-tag"></span></span>. …
+    (4) Das Widerrufsrecht erlischt spätestens <span class="npass" data-correct="ENDE">zwölf Monate und 14 Tage<span class="npass-tag"></span></span> nach dem … genannten Zeitpunkt. …</p>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkNmark(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetNmark(this)">Zurücksetzen</button>
+          <span class="assign-score nmark-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-box"><strong>Kurz gesagt:</strong> Der Verbraucher muss <em>eindeutig</em> erklären, dass er widerruft – formlos (Brief, E-Mail, Formular, seit Juni 2026 auch per Button), <em>ohne Begründung</em>. Die 14 Tage laufen beim Kauf von Waren erst ab <strong>Erhalt</strong> – und gar nicht, solange der Unternehmer nicht ordnungsgemäß über das Widerrufsrecht informiert hat (dann spätestens nach 12 Monaten und 14 Tagen Schluss). Für Jonas heißt das: Lieferung am 09.12. → Frist bis 23.12.</div>
+  <div class="info-box"><strong>Achtung, Nummerierung:</strong> Seit 19.06.2026 ist §&nbsp;356 neu gegliedert. Buch und ältere Quellen nennen die Höchstfrist noch in „§&nbsp;356 III S.&nbsp;2“ und die digitalen Inhalte in „§&nbsp;356 V“ – heute stehen sie in <strong>§&nbsp;356 IV</strong> und <strong>§&nbsp;356 VI</strong>. Dein BGB (Stand 22.06.2026) sollte schon die neue Fassung enthalten – schau kurz nach.</div>
+  <div class="norm-box">
+    <div class="norm-title">§&nbsp;312g II BGB · Ausnahmen vom Widerrufsrecht (Auszug: Nr.&nbsp;1–3, 6, 7, 9)</div>
+    <div class="norm-text">Das Widerrufsrecht besteht, soweit die Parteien nichts anderes vereinbart haben, nicht bei folgenden Verträgen: 1. Verträge zur Lieferung von Waren, die nicht vorgefertigt sind und für deren Herstellung eine individuelle Auswahl oder Bestimmung durch den Verbraucher maßgeblich ist oder die eindeutig auf die <strong>persönlichen Bedürfnisse</strong> des Verbrauchers zugeschnitten sind, 2. Verträge zur Lieferung von Waren, die <strong>schnell verderben</strong> können oder deren Verfallsdatum schnell überschritten würde, 3. Verträge zur Lieferung <strong>versiegelter Waren</strong>, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet sind, wenn ihre Versiegelung nach der Lieferung entfernt wurde, … 6. Verträge zur Lieferung von Ton- oder Videoaufnahmen oder Computersoftware in einer <strong>versiegelten Packung</strong>, wenn die Versiegelung nach der Lieferung entfernt wurde, 7. Verträge zur Lieferung von <strong>Zeitungen, Zeitschriften</strong> oder Illustrierten mit Ausnahme von Abonnement-Verträgen, … 9. Verträge zur Erbringung von Dienstleistungen in den Bereichen … <strong>Freizeitbetätigungen</strong>, wenn der Vertrag für die Erbringung einen <strong>spezifischen Termin</strong> oder Zeitraum vorsieht, …</div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="15" stroke="#E53935" stroke-width="2.5" fill="none"/><path d="M14 14c0-2.761 2.239-5 5-5s5 2.239 5 5c0 2-1.5 3-3 4s-2 2.5-2 3.5" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="28" r="1.8" fill="#E53935"/></svg></div>
+      <div>
+        <div class="task-title">Widerruf möglich – oder Ausnahme?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Alle Waren wurden online bei einem Unternehmer bestellt. Ordne zu.</p>
+      <div class="assign" data-assign="a6">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="JA">Widerruf möglich</button>
+          <button class="assign-cat" data-cat="NEIN">kein Widerruf (§ 312g II)</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">a</span><span class="ai-text">Ein Esstisch, nach Wunschmaß und mit selbst gewählter Holzart angefertigt.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">b</span><span class="ai-text">Ein Strauß frischer Schnittblumen vom Lieferdienst.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">c</span><span class="ai-text">Aufsteckbürsten für die elektrische Zahnbürste – Hygienefolie nach der Lieferung geöffnet.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">d</span><span class="ai-text">Ein Konsolenspiel auf Disc – Folie nach der Lieferung aufgerissen.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">e</span><span class="ai-text">Ein T-Shirt, bedruckt mit dem eigenen Urlaubsfoto.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">f</span><span class="ai-text">Ein Einzelheft einer Computerzeitschrift.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="JA"><span class="ai-key">g</span><span class="ai-text">Ein Jahresabo derselben Computerzeitschrift.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="JA"><span class="ai-key">h</span><span class="ai-text">Eine Winterjacke in Standardgröße, zu Hause anprobiert.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="JA"><span class="ai-key">i</span><span class="ai-text">Eine Matratze, deren Schutzfolie zum Probeliegen entfernt wurde.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="NEIN"><span class="ai-key">j</span><span class="ai-text">Ein Konzertticket für einen bestimmten Abend.</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 6 · Gerechte Ausnahmen?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Erläutern</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Erläutere</strong> an zwei ausgewählten Beispielen aus der Zuordnung, inwiefern die Ausnahmen in §&nbsp;312g II zu
+      einem gerechten Interessenausgleich zwischen Verkäufer und Käufer beitragen.</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="30"
+        data-keywords="massanfertigung, wunschmass, individuell, persoenlich, personalisiert, verderben, verderblich, frisch, hygiene, gesundheit, versiegelt, versiegelung, kopieren, weiterverkaufen, verkaufen, unternehmer, verkaeufer, haendler, verbraucher, kaeufer, zumutbar, interessen, ausgleich, schaden, wert"
+        data-required="5"
+        placeholder="Beispiel 1: … Der Verkäufer könnte … Deshalb ist es gerecht, dass … Beispiel 2: …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 30 Wörter · 0 von 5 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Mögliche Lösung (zwei Beispiele genügen):</strong>
+        <ul>
+          <li><strong>Wunschmaß-Esstisch / Foto-T-Shirt</strong> (Nr.&nbsp;1): Die Ware ist auf den Käufer zugeschnitten und kaum an jemand anderen verkäuflich. Ein Widerruf würde das ganze Risiko auf den Verkäufer verlagern. Der Käufer hat sie zudem selbst bestimmt – er braucht die nachträgliche Prüfmöglichkeit weniger.</li>
+          <li><strong>Frische Blumen</strong> (Nr.&nbsp;2): Nach Rücksendung wären sie verwelkt und wertlos – der Verkäufer trüge einen Verlust, den er nicht beeinflussen kann.</li>
+          <li><strong>Geöffnete Hygieneware</strong> (Nr.&nbsp;3): Aus Gesundheitsgründen nicht mehr verkäuflich. Der Käufer verliert sein Widerrufsrecht erst, wenn <em>er</em> die Versiegelung öffnet – er hat es also selbst in der Hand.</li>
+          <li><strong>Entsiegeltes Spiel</strong> (Nr.&nbsp;6): Es könnte kopiert werden; der Verkäufer müsste fürchten, dass der Inhalt behalten und nur die Disc zurückgeschickt wird.</li>
+          <li><strong>Gegenbeispiel Matratze:</strong> Sie lässt sich reinigen und wieder verkaufen (wie Kleidung) – deshalb bleibt der Widerruf möglich. Auch das ist Interessenausgleich: Ausnahmen nur, wo der Verkäufer sonst unzumutbar belastet wäre.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">§§&nbsp;312g II, 355, 356, Fachwissen: TB S.&nbsp;78–79 · Aufgaben 5–6: TB S.&nbsp;53 · Aufgabe 7 (digitale Inhalte) → Zusatz in Step&nbsp;5</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Lösung &amp; Korrekturen Aufgaben 5–6 (AL S. 53)</div>
+    <span class="tn-time">Zeitrahmen: ca. 10 Min.</span>
+    <ul>
+      <li><strong>Aufg. 5 (AL):</strong> §&nbsp;355 gilt allgemein (Erklärung, keine Begründung, 14 Tage ab Vertragsschluss); §&nbsp;356 II Nr.&nbsp;1 a verschiebt den Beginn beim VGK auf den Erhalt der Ware; kein Fristbeginn vor ordnungsgemäßer Belehrung (Art.&nbsp;246a §&nbsp;1 II S.&nbsp;1 Nr.&nbsp;1 EGBGB). <strong>Ergänzt:</strong> Höchstfrist 12 Monate + 14 Tage – fehlt in der AL.</li>
+      <li><strong>Neue Nummerierung (geprüft 16.12.2026, buzer.de):</strong> Durch das Gesetz vom 03.02.2026 (BGBl. 2026 I Nr.&nbsp;28, in Kraft 19.06.2026) ist §&nbsp;356 neu gegliedert: III = kein Fristbeginn ohne Belehrung, <strong>IV = Höchstfrist</strong>, V = Dienstleistungen, <strong>VI = digitale Inhalte</strong>. Buch/AL/Fachwissen zitieren noch „§&nbsp;356 III S.&nbsp;2“ bzw. „§&nbsp;356 V“.</li>
+      <li><strong>Korrektur Fachwissen S.&nbsp;79:</strong> „Zeitschriften und sonstige Abonnements“ ist falsch – §&nbsp;312g II Nr.&nbsp;7 nimmt <strong>Abonnement-Verträge ausdrücklich aus</strong>; beim Abo besteht also ein Widerrufsrecht (Item g).</li>
+      <li><strong>Item i (Matratze):</strong> EuGH, Urt. v. 27.03.2019, C-681/17 (<em>slewo</em>), und im Anschluss BGH, Urt. v. 03.07.2019, VIII ZR 194/16: Eine Matratze, deren Schutzfolie entfernt wurde, fällt <strong>nicht</strong> unter Nr.&nbsp;3 – sie lässt sich reinigen und weiterverkaufen, vergleichbar mit Kleidung. Leitet zu M4 über.</li>
+      <li><strong>Aufg. 6 (AL):</strong> Maßanzug, Joghurt, Hornhautraspel/In-Ear-Kopfhörer. Die AL-Begründung beim Joghurt („ggf. bei Gefahrübergang noch genießbar“) ist missverständlich – entscheidend ist, dass verderbliche Ware nach Rücksendung nicht mehr verkäuflich ist. Bei Hygieneware greift die Ausnahme nur, wenn die Versiegelung <em>nach</em> der Lieferung entfernt wurde.</li>
+      <li>§&nbsp;312g II enthält insgesamt 13 Nummern; die Stunde zeigt nur die schülernahen.</li>
+    </ul>
+  </div>
+
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(2)">← Zurück</button>
+  <button class="btn btn-primary" onclick="goStep(4)">Weiter: Was passiert nach dem Widerruf? →</button>
+</nav>
+
+</section><!-- /step-3 -->
+
+<!-- ═══════════════ STEP 4 · RECHTSFOLGEN (M4 · AUFGABEN 8–9) ═══════════════ -->
+<section class="step" id="step-4">
+<section class="section" id="step4">
+  <header class="section-head">
+    <div class="section-num">4</div>
+    <div>
+      <div class="section-title">Was passiert nach dem Widerruf?</div>
+      <div class="section-meta">Gruppenarbeit · dann Einzelarbeit</div>
+    </div>
+  </header>
+
+  <div class="fall-card letter">
+    <div class="fall-card-tag">M4 · Probeliegen auf dem Topper</div>
+    <p>Paula Seidl bestellt im Onlineshop <strong>Schlafwerk</strong> zwei Matratzen-Topper aus Kaltschaum – einen in
+    Härtegrad H2, einen in H3, je <strong>179 €</strong>, dazu <strong>9,90 €</strong> Versand. Sie bezahlt über einen
+    Online-Bezahldienst. Auf jedem Topper schläft sie <strong>eine Nacht</strong> zur Probe. Keiner passt richtig. Sie widerruft
+    den Vertrag über den Button im Kundenkonto und schickt beide Topper zurück.</p>
+    <p>Der Shop antwortet: „Benutzte Topper können wir nur noch als B-Ware verkaufen. Wir behalten deshalb
+    <strong>Wertersatz von 50 %</strong> ein. <strong>Die Versandkosten erstatten wir nicht.</strong>“</p>
+  </div>
+  <div class="norm-box">
+    <div class="norm-title">§&nbsp;357a I BGB · Wertersatz als Rechtsfolge des Widerrufs</div>
+    <div class="norm-text">Der Verbraucher hat <strong>Wertersatz für einen Wertverlust</strong> der Ware zu leisten, wenn 1. der Wertverlust auf einen Umgang mit den Waren zurückzuführen ist, der <strong>zur Prüfung der Beschaffenheit, der Eigenschaften und der Funktionsweise der Waren nicht notwendig</strong> war, und 2. der Unternehmer den Verbraucher nach Artikel 246a §&nbsp;1 Absatz 2 Satz 1 Nummer 1 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche <strong>über sein Widerrufsrecht unterrichtet</strong> hat.</div>
+  </div>
+  <div class="info-box"><strong>So haben Gerichte entschieden:</strong> Das Amtsgericht Köln (2012) hielt bei Matratzen bis zu <strong>zwei Nächte</strong> Probeschlafen für eine angemessene Prüfung – wer <strong>fünf Nächte</strong> darauf schläft, geht darüber hinaus und muss Wertersatz leisten. Das Amtsgericht Bremen (2016) entschied: Für <strong>eine Nacht</strong> Probeschlafen ist kein Wertersatz zu zahlen.</div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon group"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="8" stroke="#7B1FA2" stroke-width="2" fill="none"/><circle cx="20" cy="5" r="4" fill="#7B1FA2"/><path d="M14 13c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="20" cy="35" r="4" fill="#7B1FA2"/><path d="M14 27c0 3.314 2.686 6 6 6s6-2.686 6-6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="5" cy="20" r="4" fill="#7B1FA2"/><path d="M13 14c-3.314 0-6 2.686-6 6s2.686 6 6 6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="35" cy="20" r="4" fill="#7B1FA2"/><path d="M27 14c3.314 0 6 2.686 6 6s-2.686 6-6 6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 8 · Muss Paula Wertersatz zahlen?</div>
+        <div class="task-form group">Gruppenarbeit · Begründen</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Begründet</strong> die beiden Gerichtsentscheidungen mit Blick auf §&nbsp;357a I und einen gerechten
+      Interessenausgleich – und wendet das Ergebnis auf Paula an.</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="35"
+        data-keywords="pruefung, pruefen, notwendig, umgang, wertverlust, wertersatz, laden, geschaeft, probeliegen, probeschlafen, nacht, naechte, testen, haertegrad, unterrichtet, belehrt, informiert, weiterverkaufen, verkaufen, interessen, ausgleich, verbraucher, unternehmer, paula, schlafwerk"
+        data-required="6"
+        placeholder="Im Laden könnte man … Eine Nacht ist … Fünf Nächte dagegen … Für Paula heißt das …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 35 Wörter · 0 von 6 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn ihr nicht weiterkommt, fragt eure Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Mögliche Lösung:</strong>
+        <ul>
+          <li><strong>Maßstab:</strong> §&nbsp;357a I – Wertersatz nur, wenn der Wertverlust auf einen Umgang zurückgeht, der zur Prüfung <em>nicht notwendig</em> war, und der Unternehmer ordnungsgemäß belehrt hat.</li>
+          <li><strong>Interessenausgleich:</strong> Der Verbraucher soll die Ware so prüfen dürfen, wie er es im Laden könnte. Ob ein Härtegrad passt, merkt man bei einer Matratze aber erst nach dem Liegen über eine gewisse Zeit – eine Nacht (nach AG Köln bis zu zwei) ist deshalb notwendige Prüfung. Fünf Nächte sind schon <em>Nutzung</em>: Dann wäre es unfair, wenn der Unternehmer den Wertverlust allein trüge.</li>
+          <li><strong>Paula:</strong> Sie hat jeden Topper nur eine Nacht getestet, um den Härtegrad zu vergleichen → notwendige Prüfung → <strong>kein Wertersatz</strong>, auch wenn Schlafwerk die Topper nur als B-Ware verkaufen kann. (Ob ordnungsgemäß belehrt wurde, kommt dann nicht mehr darauf an.)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="15" stroke="#E53935" stroke-width="2.5" fill="none"/><path d="M14 14c0-2.761 2.239-5 5-5s5 2.239 5 5c0 2-1.5 3-3 4s-2 2.5-2 3.5" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="28" r="1.8" fill="#E53935"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 9 · Was bekommt Paula zurück?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Quiz</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <div class="quiz-q">
+        <div class="quiz-prompt">Welche Rechtsfolge hat Paulas wirksamer Widerruf?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Schlafwerk muss 358 € und die 9,90 € Versand erstatten (§ 357 I, II S. 1).</button>
+          <button class="quiz-opt" data-correct="0">Schlafwerk muss nur 358 € erstatten, die Versandkosten nie (§ 357 I).</button>
+          <button class="quiz-opt" data-correct="0">Schlafwerk darf statt Geld einen Gutschein über 367,90 € schicken (§ 357 III).</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Nach dem Widerruf sind die empfangenen Leistungen <strong>zurückzugewähren</strong> (§§&nbsp;355 III, 357 I) – also auch das Geld für die <strong>Hinsendung</strong> (§&nbsp;357 II S.&nbsp;1; Ausnahme nur für Mehrkosten einer teureren Expresslieferung, S.&nbsp;2). Erstattet wird mit <strong>demselben Zahlungsmittel</strong>, hier über den Bezahldienst (§&nbsp;357 III) – ein Gutschein genügt nicht.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Schlafwerk sagt: „Wir zahlen erst, wenn die Topper bei uns angekommen sind.“ Stimmt das?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Ja – oder sobald Paula nachweist, dass sie die Topper abgeschickt hat.</button>
+          <button class="quiz-opt" data-correct="0">Nein – Schlafwerk muss sofort nach dem Widerruf zahlen, egal was passiert.</button>
+          <button class="quiz-opt" data-correct="0">Ja – und zusätzlich erst, wenn die Topper geprüft und verkauft sind.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Beim Verbrauchsgüterkauf darf der Unternehmer die Rückzahlung <strong>verweigern</strong>, bis er die Waren zurückerhalten hat oder der Verbraucher den <strong>Nachweis der Absendung</strong> erbracht hat (§&nbsp;357 IV S.&nbsp;1). Spätestens nach 14 Tagen muss erstattet sein (§&nbsp;357 I).</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Wer trägt die Kosten für die Rücksendung der Topper?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Paula – wenn Schlafwerk sie vor dem Kauf darauf hingewiesen hat.</button>
+          <button class="quiz-opt" data-correct="0">Immer Schlafwerk, weil Paula den Vertrag widerrufen hat.</button>
+          <button class="quiz-opt" data-correct="0">Immer Paula, auch wenn der Shop gar nichts dazu gesagt hat.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Die <strong>unmittelbaren Rücksendekosten</strong> trägt der Verbraucher nur, wenn der Unternehmer ihn vorher davon unterrichtet hat (§&nbsp;357 V S.&nbsp;1) – oder der Unternehmer übernimmt sie freiwillig (S.&nbsp;2). Viele Shops tun das aus Kulanz.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Jonas hat seine neuen Laufschuhe vor dem Widerruf auf einer 5-km-Runde im Park getragen. Muss er Wertersatz zahlen?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Wahrscheinlich ja – eine Runde draußen ist mehr als eine Prüfung.</button>
+          <button class="quiz-opt" data-correct="0">Nein – Laufschuhe muss man beim Laufen draußen testen dürfen.</button>
+          <button class="quiz-opt" data-correct="0">Nein – beim Widerruf gibt es nie Wertersatz, nur beim Rücktritt.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Auch im Laden würde man Laufschuhe nur anprobieren und ein paar Schritte gehen – nicht im Park laufen. Die Sohle ist danach abgenutzt, die Schuhe sind nicht mehr als neu verkäuflich. Das ist Umgang, der zur Prüfung <strong>nicht notwendig</strong> war → Wertersatz nach §&nbsp;357a I (sofern belehrt wurde). Der Widerruf selbst bleibt möglich.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="15" stroke="#E53935" stroke-width="2.5" fill="none"/><path d="M14 14c0-2.761 2.239-5 5-5s5 2.239 5 5c0 2-1.5 3-3 4s-2 2.5-2 3.5" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="28" r="1.8" fill="#E53935"/></svg></div>
+      <div>
+        <div class="task-title">Wem hättest du glauben sollen? Auflösung des Chats</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Überprüfe</strong> die Aussagen aus dem Chat – und vergleiche mit deiner Abstimmung vom Anfang.</p>
+      <div class="assign" data-assign="a9">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="RICHTIG">stimmt</button>
+          <button class="assign-cat" data-cat="FALSCH">stimmt nicht</button>
+          <button class="assign-cat" data-cat="KOMMT">kommt darauf an</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="FALSCH"><span class="ai-key">A</span><span class="ai-text">Bot: „Sale-Artikel sind von Umtausch und Rückgabe ausgeschlossen.“ (bezogen auf den Widerruf)</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="FALSCH"><span class="ai-key">B</span><span class="ai-text">Bot: „Für einen Widerruf brauchen wir einen triftigen Grund.“</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="FALSCH"><span class="ai-key">C</span><span class="ai-text">Bot: „Die 14-Tage-Frist ist abgelaufen.“</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="KOMMT"><span class="ai-key">D</span><span class="ai-text">Bot: „Die Rücksendekosten tragen Sie.“</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="RICHTIG"><span class="ai-key">E</span><span class="ai-text">Bot: „Gerne biete ich Ihnen einen Umtausch in eine andere Größe an.“ (als freiwilliges Angebot)</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="RICHTIG"><span class="ai-key">F</span><span class="ai-text">Jonas: „Kann ich nicht einfach auf ‚Vertrag widerrufen‘ klicken?“</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="neu-box">
+    <div class="neu-head">★ Neu seit 19.06.2026 · im Abitur 2027 noch nicht verlangt</div>
+    <p>Wer online über eine Website oder App einen Vertrag schließt, muss ihn dort auch genauso einfach widerrufen
+    können: Der Unternehmer muss eine gut lesbare Schaltfläche <strong>„Vertrag widerrufen“</strong> anbieten – während
+    der ganzen Widerrufsfrist ständig verfügbar, hervorgehoben und leicht zugänglich. Nach den nötigen Angaben (Name,
+    Vertrag, E-Mail) folgt ein zweiter Klick auf <strong>„Widerruf bestätigen“</strong>; danach bekommt der Verbraucher
+    sofort eine <strong>Eingangsbestätigung</strong> mit Datum und Uhrzeit (§&nbsp;356a BGB). Jonas hat also recht.
+    Das ist ein zusätzlicher Weg – ein Widerruf per E-Mail oder Brief bleibt möglich.</p>
+  </div>
+  <div class="reflect">
+    <div class="reflect-icon"><svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="15" stroke="#0F766E" stroke-width="2.4" fill="none"/>
+        <rect x="13" y="12" width="3.4" height="12" rx="1.7" fill="#0F766E"/>
+        <rect x="19.6" y="12" width="3.4" height="12" rx="1.7" fill="#0F766E"/>
+      </svg></div>
+    <div>
+      <div class="reflect-title">Zwischencheck <span class="reflect-badge">bevor du gehst</span></div>
+      <div class="reflect-text">
+        Kannst du in zwei Sätzen erklären, warum es beim Onlinekauf ein <strong>Widerrufsrecht</strong> gibt, im Laden aber nicht – und was der Unterschied zum <strong>Rücktritt</strong> ist? <strong>Jetzt ist Zeit für deine Fragen.</strong>
+      </div>
+    </div>
+  </div>
+  <div class="bgb-mark">
+    <div class="bm-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Im BGB anstreichen</span></div>
+    <div class="bm-intro">Wenn du magst, markiere dir diese Stellen in deinem BGB. <span class="bm-u">So unterstrichen</span> = anstreichen.</div>
+    <div class="bm-rows">
+      <div class="bm-row"><div class="bm-norm">§&nbsp;312c I</div><div class="bm-text">… für die Vertragsverhandlungen und den Vertragsschluss <u>ausschließlich Fernkommunikationsmittel</u> verwenden, …</div></div>
+      <div class="bm-row"><div class="bm-norm">§&nbsp;312g I</div><div class="bm-text">Dem Verbraucher steht … bei <u>Fernabsatzverträgen</u> ein <u>Widerrufsrecht</u> gemäß § 355 zu.</div></div>
+      <div class="bm-row"><div class="bm-norm">§&nbsp;355 I</div><div class="bm-text">Der Widerruf muss <u>keine Begründung</u> enthalten.</div></div>
+      <div class="bm-row"><div class="bm-norm">§&nbsp;355 II</div><div class="bm-text">Die Widerrufsfrist beträgt <u>14 Tage</u>.</div></div>
+      <div class="bm-row"><div class="bm-norm">§&nbsp;356 II Nr.&nbsp;1 a</div><div class="bm-text">… sobald der Verbraucher … <u>die Waren erhalten hat</u>, …</div></div>
+      <div class="bm-row"><div class="bm-norm">§&nbsp;357 V</div><div class="bm-text">Der Verbraucher trägt die <u>unmittelbaren Kosten der Rücksendung</u> der Waren, wenn der Unternehmer den Verbraucher … von dieser Pflicht <u>unterrichtet</u> hat.</div></div>
+      <div class="bm-row"><div class="bm-norm">§&nbsp;357a I</div><div class="bm-text">… der zur <u>Prüfung der Beschaffenheit, der Eigenschaften und der Funktionsweise</u> der Waren <u>nicht notwendig</u> war, …</div></div>
+    </div>
+    <div class="bm-rule">Eine Farbe, eine einfache Linie, nur Wörter des Gesetzestexts – keine Randnotizen, keine Verweise, kein Farbsystem.</div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">Eigener Fall in Anlehnung an M4 „Probeliegen auf der Matratze“: TB S.&nbsp;53 · Aufgaben 8–9: TB S.&nbsp;53 · Fachwissen S.&nbsp;79 · Aufgabe 10 → Zusatz in Step&nbsp;5</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Lösung &amp; Hinweise Aufgaben 8–9, Auflösung Chat (AL S. 53)</div>
+    <span class="tn-time">Zeitrahmen: ca. 15 Min. inkl. Zwischencheck</span>
+    <ul>
+      <li><strong>Verfremdung:</strong> Paula Seidl / zwei Kaltschaum-Topper H2 und H3 / Schlafwerk = Käuferin / zwei Kaltschaum-Matratzen (M4). Die beiden Urteile (AG Köln, 04.04.2012, 119 C 264/11; AG Bremen, 15.04.2016, 7 C 273/15) sind in eigenen Worten zusammengefasst, nicht nach dem Händlerbund-Text.</li>
+      <li><strong>Aufg. 8 (AL):</strong> Wertverlust wegen ggf. nur noch reduzierter Verkäuflichkeit; Probeliegen mit verschiedenen Härtegraden je eine Nacht = angemessene Prüfung; ordnungsgemäße Belehrung lag wohl vor → kein Wertersatz. Der 50-%-Abzug von Schlafwerk ist deshalb unberechtigt.</li>
+      <li><strong>Aufg. 9 (AL):</strong> Rückgewähr, Erstattung des Kaufpreises – im Quiz ergänzt um Hinsendekosten (§&nbsp;357 II), Zahlungsmittel (§&nbsp;357 III), Zurückbehaltungsrecht (§&nbsp;357 IV) und Rücksendekosten (§&nbsp;357 V). Gesamterstattung: 2 × 179 € + 9,90 € = 367,90 €.</li>
+      <li><strong>Kontrastfrage Laufschuhe:</strong> wie das Fachwissen-Beispiel (Kleid auf einer Party getragen) – Wertersatz, Widerruf aber wirksam.</li>
+      <li><strong>Auflösung Chat:</strong> A falsch – Sale ist keine Ausnahme nach §&nbsp;312g II; vom Widerrufsrecht darf nicht zum Nachteil des Verbrauchers abgewichen werden (§&nbsp;312m I, §&nbsp;361 II). B falsch (§&nbsp;355 I S.&nbsp;4). C falsch (§&nbsp;356 II Nr.&nbsp;1 a: Erhalt 09.12. → Frist bis 23.12.). D kommt darauf an (§&nbsp;357 V). E stimmt als Kulanz. F stimmt (§&nbsp;356a).</li>
+      <li><strong>★ §&nbsp;356a:</strong> Gesetz vom 03.02.2026 (BGBl. 2026 I Nr.&nbsp;28), in Kraft 19.06.2026. Wegen Georgs Vorgabe als „im Abitur 2027 noch nicht verlangt“ markiert, obwohl es im Schüler-BGB (Stand 22.06.2026) stehen sollte.</li>
+    </ul>
+  </div>
+  <div class="closing">
+    <div class="closing-head">Das nimmst du mit</div>
+    <ul>
+      <li>Verträge sind einzuhalten (<strong>pacta sunt servanda</strong>). Lösen kann man sich v.&nbsp;a. per <strong>Rücktritt</strong> (bei einer Leistungsstörung) oder per <strong>Widerruf</strong> (Verbraucherschutz) – ein <strong>Umtausch</strong> ist immer nur freiwillig.</li>
+      <li><strong>Fernabsatzvertrag</strong> (§&nbsp;312c): Unternehmer und Verbraucher verhandeln und schließen den Vertrag ausschließlich über Fernkommunikationsmittel – im Rahmen eines für den Fernabsatz organisierten Systems.</li>
+      <li>Dann hat der Verbraucher ein <strong>Widerrufsrecht</strong> (§§&nbsp;312g I, 355): Erklärung gegenüber dem Unternehmer, <strong>ohne Begründung</strong>, binnen <strong>14 Tagen</strong> – beim Warenkauf ab <strong>Erhalt der Ware</strong>, nicht vor ordnungsgemäßer Belehrung (§&nbsp;356).</li>
+      <li>Kein Widerruf bei den <strong>Ausnahmen</strong> des §&nbsp;312g II, z.&nbsp;B. Maßanfertigung, verderbliche Ware, entsiegelte Hygieneware.</li>
+      <li><strong>Rechtsfolgen</strong> (§§&nbsp;357, 357a): Rückgewähr binnen 14 Tagen inkl. Hinsendekosten; Rücksendekosten trägt der Verbraucher nur nach Hinweis; <strong>Wertersatz</strong> nur bei Umgang, der über die Prüfung hinausgeht.</li>
+      <li>Die <strong>Intention</strong> des Gesetzgebers: Der Verbraucher bekommt die Prüfmöglichkeit, die er im Laden hätte, nachträglich – ohne den Unternehmer unzumutbar zu belasten.</li>
+    </ul>
+  </div>
+
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(3)">← Zurück</button>
+  <button class="btn btn-primary" onclick="goStep(5)">Weiter: Zusatz – digitale Inhalte und Praxisprobleme →</button>
+</nav>
+
+</section><!-- /step-4 -->
+
+<!-- ═══════════════ STEP 5 · ZUSATZ / HAUSAUFGABE (AUFGABEN 7, 10) ═══════════════ -->
+<section class="step" id="step-5">
+<section class="section" id="step5">
+  <header class="section-head">
+    <div class="section-num">5</div>
+    <div>
+      <div class="section-title">Zusatz / Hausaufgabe: digitale Inhalte und Praxisprobleme</div>
+      <div class="section-meta">Einzelarbeit · zu Hause oder wenn du früher fertig bist</div>
+    </div>
+  </header>
+
+  <div class="zusatz-card">
+    <div class="zusatz-head">◇ Zusatz / Hausaufgabe · Hörbuch, E-Book, Software</div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 40" fill="none"><path d="M6 6C6 4.343 7.343 3 9 3h14l8 8v26a2 2 0 01-2 2H9a3 3 0 01-3-3V6z" stroke="#1976D2" stroke-width="2.5" fill="none"/><path d="M23 3v8h8" stroke="#1976D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#1976D2" font-family="Georgia, serif">§</text></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 7 · Kann ich digitale Inhalte widerrufen?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Quiz · Recherche</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Grundsätzlich gilt das Widerrufsrecht auch für online gekaufte digitale Inhalte wie Hörbücher, E-Books oder Software.
+      Bei Downloads und Streams kann es aber <strong>erlöschen</strong>, bevor die 14 Tage um sind. Nach §&nbsp;356 VI Nr.&nbsp;2 müssen
+      dafür <strong>alle</strong> diese Bedingungen erfüllt sein:</p>
+      <ul>
+        <li>Der Unternehmer hat mit der Vertragserfüllung begonnen (z.&nbsp;B. Download freigegeben),</li>
+        <li>der Verbraucher hat <strong>ausdrücklich zugestimmt</strong>, dass schon vor Ablauf der Widerrufsfrist begonnen wird,</li>
+        <li>er hat <strong>bestätigt</strong>, dass er weiß, dass er damit sein Widerrufsrecht verliert, und</li>
+        <li>der Unternehmer hat ihm eine <strong>Bestätigung</strong> des Vertrags (z.&nbsp;B. per E-Mail) zur Verfügung gestellt (§&nbsp;312f).</li>
+      </ul>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Mia kauft ein Hörbuch zum Download. Vor dem Kauf setzt sie ein Häkchen: „Ich stimme zu, dass der Download sofort beginnt, und weiß, dass ich dadurch mein Widerrufsrecht verliere.“ Sie erhält eine Bestätigungs-E-Mail und lädt das Hörbuch herunter. Kann sie noch widerrufen?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Nein – alle Bedingungen für das Erlöschen sind erfüllt.</button>
+          <button class="quiz-opt" data-correct="0">Ja – für digitale Inhalte gilt immer die volle 14-Tage-Frist.</button>
+          <button class="quiz-opt" data-correct="0">Ja – solange sie das Hörbuch noch nicht angehört hat.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Zustimmung, Bestätigung der Kenntnis, Vertragsbestätigung und Beginn der Leistung liegen vor – das Widerrufsrecht ist <strong>erloschen</strong>. Sonst könnte man den Inhalt herunterladen, behalten und trotzdem das Geld zurückverlangen.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Tim kauft ein E-Book. Ein Häkchen oder einen Hinweis zum Widerrufsrecht gab es beim Kauf nicht. Er lädt es sofort herunter. Kann er widerrufen?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Ja – ohne seine ausdrückliche Zustimmung ist das Widerrufsrecht nicht erloschen.</button>
+          <button class="quiz-opt" data-correct="0">Nein – mit dem Beginn des Downloads erlischt das Widerrufsrecht immer.</button>
+          <button class="quiz-opt" data-correct="0">Nein – bei E-Books gibt es von vornherein gar kein Widerrufsrecht.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Die Bedingungen müssen <strong>alle zusammen</strong> vorliegen. Der bloße Beginn des Downloads genügt nicht – Tim kann innerhalb von 14 Tagen ab Vertragsschluss widerrufen (§§&nbsp;355 II, 356 II Nr.&nbsp;2).</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Lukas bestellt eine Software auf DVD in Folie. Nach der Lieferung reißt er die Folie auf. Kann er widerrufen?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Nein – versiegelte Software ist nach dem Entsiegeln ausgenommen.</button>
+          <button class="quiz-opt" data-correct="0">Ja – bei einer DVD gilt dasselbe wie bei jeder anderen Ware.</button>
+          <button class="quiz-opt" data-correct="0">Ja – solange er die Software noch nicht installiert hat.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Für Software auf einem Datenträger gilt die Ausnahme in §&nbsp;312g II Nr.&nbsp;6: Wird die <strong>Versiegelung nach der Lieferung entfernt</strong>, entfällt das Widerrufsrecht – sonst könnte man die Software kopieren und die DVD zurückschicken.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <p style="margin-top:10px;"><strong>Recherche-Tipp:</strong> Vergleiche mit den Infos der Verbraucherzentrale zum Widerruf bei digitalen Inhalten
+      (verbraucherzentrale.de) – und schau beim nächsten App-, Hörbuch- oder Spielekauf nach, wo das Häkchen versteckt ist.</p>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 10 · Widerruf in der Praxis – wo hakt es?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung · Erklären</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Rechtlich ist der Widerruf einfach. In der Praxis kann seine <strong>Umsetzung</strong> trotzdem zum Problem werden.
+      Ordne jedem Problem die Vorschrift zu, aus der es sich ergibt.</p>
+      <div class="assign" data-assign="a10">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="V">§ 357 V (Rücksendekosten)</button>
+          <button class="assign-cat" data-cat="I">§ 357 I (14 Tage Rückgewähr)</button>
+          <button class="assign-cat" data-cat="IV">§ 357 IV (Zurückbehaltung)</button>
+          <button class="assign-cat" data-cat="A">§ 357a (Wertersatz)</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="V"><span class="ai-key">a</span><span class="ai-text">Ein Sofa per Spedition zurückzuschicken kostet fast so viel wie das Sofa selbst.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="I"><span class="ai-key">b</span><span class="ai-text">Wer verreist ist oder kein Paket aufgeben kann, schafft die Rücksendung kaum rechtzeitig.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="IV"><span class="ai-key">c</span><span class="ai-text">Der Shop behauptet, das Paket nie erhalten zu haben, und zahlt deshalb nichts zurück.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="A"><span class="ai-key">d</span><span class="ai-text">Der Shop zieht einen hohen Betrag ab, weil die Ware „benutzt“ sei – der Kunde sieht das anders.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="I"><span class="ai-key">e</span><span class="ai-text">Der Kunde wartet Wochen auf sein Geld, obwohl die Ware längst zurück ist.</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="28"
+        data-keywords="kosten, ruecksendung, sperrig, gross, frist, tage, organisation, aufwand, paket, nachweis, beleg, erstattung, geld, warten, verspaetet, wertersatz, streit, ausland, durchsetzen, anwalt, gericht, verbraucher, haendler"
+        data-required="4"
+        placeholder="Problem 1: … weil … Problem 2: …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 28 Wörter · 0 von 4 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Mögliche Lösung</strong> (die AL nennt vier Problemfelder):
+        <ul>
+          <li><strong>Rücksendekosten</strong> trägt der Verbraucher, wenn er vorher informiert wurde (§&nbsp;357 V) – bei großen, sperrigen Waren kann das teuer werden und vom Widerruf abschrecken.</li>
+          <li>Die Ware muss <strong>binnen 14 Tagen</strong> zurückgeschickt werden (§&nbsp;357 I) – das bedeutet Organisationsaufwand (Verpackung, Paketshop, Abholung).</li>
+          <li>Der Kaufpreis kommt ggf. <strong>verspätet, gar nicht oder ohne Versandkosten</strong> zurück, obwohl der Unternehmer nach §&nbsp;357 I, II erstatten muss – der Verbraucher muss seinen Anspruch dann selbst durchsetzen.</li>
+          <li>Der Unternehmer darf die Zahlung zurückhalten, bis die Ware da ist oder der Versand nachgewiesen ist (§&nbsp;357 IV) – ohne <strong>Einlieferungsbeleg</strong> hat der Verbraucher schlechte Karten.</li>
+          <li>Zusätzlich: Streit um <strong>Wertersatz</strong> (§&nbsp;357a), und bei Händlern im Ausland ist die Durchsetzung besonders schwierig (vgl. M2).</li>
+        </ul>
+      </div>
+      <p style="margin-top:10px;"><strong>Tipp für die Praxis:</strong> Rücksendung immer mit Beleg verschicken und den Widerruf so erklären, dass du ihn beweisen kannst (z.&nbsp;B. Button mit Eingangsbestätigung oder E-Mail).</p>
+    </div>
+  </div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">Aufgabe 7 (Recherche digitale Inhalte) und Aufgabe 10 (mit M1): TB S.&nbsp;53 · M2 (Händler im Ausland): TB S.&nbsp;52</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Lösung &amp; Korrekturen Aufgaben 7 und 10 (AL S. 53)</div>
+    <ul>
+      <li><strong>Korrektur AL Aufg. 7:</strong> Die AL listet das Erlöschen bei digitalen Inhalten so, als genüge schon der Beginn des Downloads. Nach §&nbsp;356 VI Nr.&nbsp;2 (alte Zählung: V) müssen <strong>kumulativ</strong> vorliegen: Beginn der Erfüllung, ausdrückliche Zustimmung, Bestätigung der Kenntnis vom Erlöschen und Bestätigung nach §&nbsp;312f. Bei Inhalten auf Datenträger: §&nbsp;312g II Nr.&nbsp;6.</li>
+      <li><strong>Korrektur AL Aufg. 10:</strong> Die AL zitiert durchgehend „§&nbsp;375“ – gemeint ist <strong>§&nbsp;357</strong> (I, II S.&nbsp;1, IV, V).</li>
+      <li>Aufg. 10 „mit M1“: Je mehr online gekauft wird, desto mehr Rücksendungen – und desto häufiger treten diese Probleme auf (auch Umweltaspekt, nur bei Nachfrage).</li>
+      <li>Laut DK sind Aufg. 7 und 9 die Kernaufgaben zur „eigenen rechtlichen Lage“ – Aufg. 7 deshalb mindestens als Hausaufgabe geben.</li>
+    </ul>
+  </div>
+
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(4)">← Zurück</button>
+</nav>
+
+</section><!-- /step-5 -->
+
+<!-- ═══════════════ STEP 6 · ABFRAGE (nur Lehrkraft) ═══════════════ -->
+<section class="step teacher-only" id="step-6">
+<section class="section teacher-only" id="step6">
+  <header class="section-head">
+    <div class="section-num" style="background:var(--amber-bd);color:var(--amber-tx);">6</div>
+    <div>
+      <div class="section-title" style="color:var(--amber-tx);">Mündliche Abfrage · 4K-Modell</div>
+      <div class="section-meta">Nur Lehrkraft · 1 Schüler · ca. 10 Min.</div>
+    </div>
+  </header>
+
+  <div class="teacher-note" style="display:block;margin-top:0;">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Hinweise zur Durchführung</div>
+    <p>Die vier Fragen decken jeweils einen 4K-Kompetenzbereich ab. Erwartungshorizonte
+    aufklappbar; Bewertung entlang der etablierten Notenskala. Empfehlung: Wissen zuerst,
+    dann zwei „mittlere“ Kompetenzen, abschließend Kreativität als offene Transferaufgabe.</p>
+    <p style="margin-top:8px;">
+      <button class="btn btn-secondary" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;">
+          <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Abfrage drucken
+      </button>
+    </p>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0F766E;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0F766E" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0F766E" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Kommunikation / Wissen</div>
+        <div class="task-form" style="color:#0F766E;">Fachwissen abrufen</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Was ist ein Fernabsatzvertrag? Nenne Voraussetzungen, Frist und Fristbeginn des Widerrufsrechts beim Onlinekauf einer Ware und grenze den Widerruf vom Rücktritt ab.</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartungshorizont</button>
+      <div class="solution">
+        <strong>Fernabsatzvertrag</strong> (§&nbsp;312c): Unternehmer und Verbraucher, Verhandlung und Vertragsschluss ausschließlich
+        über Fernkommunikationsmittel, organisiertes Fernabsatzsystem. <strong>Widerruf</strong> (§§&nbsp;312g I, 355): Erklärung gegenüber dem
+        Unternehmer, eindeutig, ohne Begründung, 14 Tage; Beginn mit Erhalt der Ware (§&nbsp;356 II Nr.&nbsp;1 a), nicht vor Belehrung,
+        spätestens 12 Monate + 14 Tage. <strong>Rücktritt</strong> setzt eine Leistungsstörung voraus, Widerruf nicht.<br>
+        <strong>Bestleistung:</strong> nennt Ausnahmen (§&nbsp;312g II), Umtausch als bloße Kulanz und die Rechtsfolgen (§§&nbsp;357, 357a).
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#DC2626;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#DC2626" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Kritisches Denken</div>
+        <div class="task-form" style="color:#DC2626;">Beurteilen und begründen</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Ein Onlinehändler sagt: „Das Widerrufsrecht lädt zum Missbrauch ein – Kunden bestellen drei Größen, tragen eine zur Party und schicken alles zurück.“ Unter welchen Bedingungen ist seine Position überzeugender, unter welchen die des Gesetzgebers?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartungshorizont</button>
+      <div class="solution">
+        <strong>Händler überzeugender</strong>, wenn Waren tatsächlich genutzt statt geprüft werden und Rücksendekosten/Wertverlust
+        allein bei ihm hängen bleiben (z.&nbsp;B. kostenlose Rücksendung aus Kulanz, keine Kontrolle). <strong>Gesetzgeber überzeugender</strong>,
+        weil das Gesetz Missbrauch bereits begrenzt: Wertersatz bei Nutzung über die Prüfung hinaus (§&nbsp;357a), Rücksendekosten beim
+        Verbraucher nach Hinweis (§&nbsp;357 V), Ausnahmen (§&nbsp;312g II), Frist. Das Bestellen mehrerer Größen ist zulässige Prüfung.<br>
+        <strong>Bestleistung:</strong> sieht den Interessenausgleich und erkennt, dass das Problem eher in der Durchsetzung liegt als in der Regel selbst.
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0d9488;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0d9488" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0d9488" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Kollaboration</div>
+        <div class="task-form" style="color:#0d9488;">Perspektivenwechsel</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Du arbeitest im Kundenservice des Stadtlauf-Shops und übernimmst den Chat mit Jonas vom Bot. Was schreibst du ihm, damit der Shop rechtlich korrekt handelt und Jonas Kunde bleibt?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartungshorizont</button>
+      <div class="solution">
+        Entschuldigung für die falschen Bot-Antworten; klarstellen: Widerruf ohne Grund möglich, Frist läuft bis 23.12., Sale ist
+        keine Ausnahme; Weg erklären (Button oder E-Mail), Rücksendung mit Beleg; Rücksendekosten nur, wenn vorher darauf hingewiesen –
+        oder aus Kulanz kostenloses Rücksendeetikett; Erstattung von Kaufpreis und Versand binnen 14 Tagen; Umtausch in andere Größe als
+        freiwilliges Zusatzangebot.<br>
+        <strong>Bestleistung:</strong> verbindet Rechtslage, Kundenbindung und Bewertungen/Image als Interesse des Shops.
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#FF9800;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#FF9800" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#FF9800" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Kreativität</div>
+        <div class="task-form" style="color:#FF9800;">Transfer / Gestaltung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Entwirf ein Skript für ein 30-Sekunden-Social-Media-Video: „Drei Mythen über den Widerruf beim Onlinekauf“.</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Bewertungskriterien</button>
+      <div class="solution">
+        Kein festes Ergebnis – bewertet werden Richtigkeit, Verständlichkeit und Zielgruppenansprache:
+        <ul>
+          <li>Mögliche Mythen: „Sale ist ausgeschlossen“, „ich brauche einen Grund“, „die Frist läuft ab Bestellung“, „Rücksendung zahlt immer der Shop“, „im Laden kann ich auch widerrufen“.</li>
+          <li>Jeder Mythus wird kurz und richtig aufgelöst.</li>
+          <li><strong>Bestleistung:</strong> eingängige Sprache, ein Praxistipp (Beleg, Button) und der Hinweis auf die Ausnahmen.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(5)">← Zurück</button>
+</nav>
+
+</section><!-- /step-6 -->
+
+
+</main>
+
+
+
+<!-- ═══════════════ PIN MODAL ═══════════════ -->
+<div class="pin-modal" id="pinModal">
+  <div class="pin-card">
+    <div class="pin-title">Lehrkraft-Modus</div>
+    <div class="pin-sub">8-stelliger PIN zum Freischalten</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinIn(1)">1</button>
+      <button class="pin-key" onclick="pinIn(2)">2</button>
+      <button class="pin-key" onclick="pinIn(3)">3</button>
+      <button class="pin-key" onclick="pinIn(4)">4</button>
+      <button class="pin-key" onclick="pinIn(5)">5</button>
+      <button class="pin-key" onclick="pinIn(6)">6</button>
+      <button class="pin-key" onclick="pinIn(7)">7</button>
+      <button class="pin-key" onclick="pinIn(8)">8</button>
+      <button class="pin-key" onclick="pinIn(9)">9</button>
+      <button class="pin-key" style="visibility:hidden;"></button>
+      <button class="pin-key" onclick="pinIn(0)">0</button>
+      <button class="pin-key" onclick="pinDel()" style="font-size:14px;">⌫</button>
+    </div>
+    <div class="pin-actions">
+      <button onclick="closePin()">Abbrechen</button>
+      <button onclick="pinReset()">Zurücksetzen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════ Step-Navigation ═══════════════
+function goStep(n){
+  const target = document.getElementById('step-'+n);
+  if(!target) return;
+  if(target.classList.contains('teacher-only') && !document.body.classList.contains('version-b')) return;
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.step-chip').forEach(p=>{
+    p.classList.toggle('active', p.dataset.step == n);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══════════════ TEACHER PIN (8-stellig) ═══════════════
+// PIN liegt nur als PBKDF2-Hash vor (kein Klartext im Quelltext)
+const PIN_SALT = '43066a513f33aca360c23f2c6d07493f';
+const PIN_ITER = 150000;
+const PIN_HASH = '28cdac74bf228153f7f8df4b70e9e3edb564d3ec76e05237f2f0e7516f42bb37';
+async function verifyPin(pin){
+  try{
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc.encode(PIN_SALT), iterations:PIN_ITER}, key, 256);
+    const hex = Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    return hex === PIN_HASH;
+  }catch(e){ return false; }
+}
+let pinBuffer = '';
+function toggleTeacher(){
+  if(document.body.classList.contains('version-b')){
+    document.body.classList.remove('version-b');
+    document.getElementById('teacherBtn').classList.remove('active');
+    document.getElementById('teacherBtn').textContent = 'Lehrkraft';
+    refreshGates();
+  } else {
+    document.getElementById('pinModal').classList.add('show');
+    pinReset();
+  }
+}
+function closePin(){
+  document.getElementById('pinModal').classList.remove('show');
+  pinReset();
+}
+function pinIn(d){
+  if(pinBuffer.length >= 8) return;
+  pinBuffer += d;
+  renderDots();
+  if(pinBuffer.length === 8) setTimeout(checkPin, 120);
+}
+function pinDel(){ pinBuffer = pinBuffer.slice(0,-1); renderDots(); }
+function pinReset(){
+  pinBuffer = '';
+  renderDots();
+  document.getElementById('pinModal').classList.remove('error');
+}
+function renderDots(){
+  document.querySelectorAll('#pinDots .pin-dot').forEach((d,i)=>{
+    d.classList.toggle('filled', i < pinBuffer.length);
+  });
+}
+async function checkPin(){
+  if(await verifyPin(pinBuffer)){
+    document.body.classList.add('version-b');
+    document.getElementById('teacherBtn').classList.add('active');
+    document.getElementById('teacherBtn').textContent = '✓ Lehrkraft';
+    document.getElementById('pinModal').classList.remove('show');
+    pinReset();
+    refreshGates();
+  } else {
+    const m = document.getElementById('pinModal');
+    m.classList.add('error');
+    setTimeout(()=>{ m.classList.remove('error'); pinReset(); }, 500);
+  }
+}
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('pinModal').classList.contains('show')) return;
+  if(e.key >= '0' && e.key <= '9') pinIn(parseInt(e.key));
+  else if(e.key === 'Backspace') pinDel();
+  else if(e.key === 'Escape') closePin();
+  else if(e.key === 'Enter' && pinBuffer.length === 8) checkPin();
+});
+
+// ═══════════════ Musterlösung Toggle ═══════════════
+function toggleSol(btn){
+  if(btn.classList.contains('locked')) return;
+  const gate = btn.closest('.sol-gate');
+  const sol = gate ? gate.nextElementSibling : btn.nextElementSibling;
+  if(!sol || !sol.classList.contains('solution')) return;
+  const open = sol.classList.toggle('visible');
+  if(open && !btn.dataset.openText){
+    btn.dataset.closedHTML = btn.innerHTML;
+    // gated Buttons (mit Schloss-Icon) → generisches Label; sonst Button-Text + " verbergen"
+    btn.textContent = btn.querySelector('.lock-ico')
+      ? 'Musterlösung verbergen'
+      : (btn.textContent.trim() + ' verbergen');
+    btn.dataset.openText = '1';
+  } else if(!open && btn.dataset.openText){
+    btn.innerHTML = btn.dataset.closedHTML;
+    delete btn.dataset.openText;
+  }
+}
+
+// ═══════════════ Keyword-Gate für Musterlösungen ═══════════════
+function levenshtein(a,b){
+  const m=a.length,n=b.length;
+  if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,i)=>i), curr=new Array(n+1);
+  for(let i=1;i<=m;i++){
+    curr[0]=i;
+    for(let j=1;j<=n;j++){
+      const cost=a[i-1]===b[j-1]?0:1;
+      curr[j]=Math.min(prev[j]+1, curr[j-1]+1, prev[j-1]+cost);
+    }
+    [prev,curr]=[curr,prev];
+  }
+  return prev[n];
+}
+function tol(len){ if(len<=4) return 0; if(len<=7) return 1; return 2; }
+function normalize(s){
+  return s.toLowerCase()
+    .replace(/[.,;:!?()"„“”»«\-\/§€]/g,' ')
+    .replace(/ß/g,'ss')
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function countWords(s){
+  const t=normalize(s);
+  return t ? t.split(' ').length : 0;
+}
+function keywordHit(keyword, tokens){
+  const kw=normalize(keyword);
+  const parts=kw.split(' ');
+  if(parts.length===1){
+    return tokens.some(tk=>{
+      // Komposita/Flexion: Token enthält das Keyword (z. B. „fahrlässigkeit“ ⊃ „fahrlässig“)
+      if(kw.length >= 4 && tk.includes(kw)) return true;
+      if(Math.abs(tk.length-kw.length)>2) return false;
+      if(kw.includes(tk) && tk.length >= 3) return true;
+      return levenshtein(tk,kw) <= tol(kw.length);
+    });
+  }
+  return parts.every(p => tokens.some(tk => tk.includes(p) || levenshtein(tk,p) <= tol(p.length)));
+}
+function evalGate(ta){
+  const minWords = parseInt(ta.dataset.minWords||'20',10);
+  const keywords = (ta.dataset.keywords||'').split(',').map(k=>k.trim()).filter(Boolean);
+  const required = parseInt(ta.dataset.required||'0',10);
+  const text = ta.value;
+  const words = countWords(text);
+  const tokens = normalize(text).split(' ').filter(Boolean);
+  let hits=0;
+  keywords.forEach(kw=>{ if(keywordHit(kw,tokens)) hits++; });
+  const wordsOk = words >= minWords;
+  const kwOk = hits >= required;
+  const teacher = document.body.classList.contains('version-b');
+  const ready = teacher || (wordsOk && kwOk);
+  const container = ta.closest('.task-body') || ta.closest('.gstep-body');
+  const gate = container ? container.querySelector('.sol-gate') : null;
+  if(!gate) return;
+  const btn = gate.querySelector('.btn-solution');
+  const status = gate.querySelector('.gate-status');
+  const label = gate.querySelector('.gate-label');
+  const bar = gate.querySelector('.bar > span');
+  const wordsLeft = Math.max(0, minWords - words);
+  const wordPart = wordsOk
+    ? '✓ Länge ausreichend'
+    : ('○ noch ' + wordsLeft + ' ' + (wordsLeft===1?'Wort':'Wörter'));
+  const kwPart = kwOk
+    ? ('✓ ' + hits + ' von ' + required + ' Kernbegriffen')
+    : ('○ ' + hits + ' von ' + required + ' Kernbegriffen');
+  label.textContent = teacher
+    ? 'Lehrkraft-Modus · Musterlösung freigeschaltet'
+    : (wordPart + '  ·  ' + kwPart);
+  const wProg = Math.min(1, words/minWords);
+  const kProg = required>0 ? Math.min(1, hits/required) : 1;
+  bar.style.width = teacher ? '100%' : (Math.round((wProg*0.5 + kProg*0.5)*100) + '%');
+  if(ready){
+    btn.classList.remove('locked');
+    btn.disabled = false;
+    status.classList.add('ready');
+    if(!btn.dataset.openText){
+      btn.querySelector('.lock-ico').innerHTML =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3h2V6a3 3 0 0 1 6 0v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5z"/></svg>';
+    }
+  } else {
+    const sol = gate.nextElementSibling;
+    if(!(sol && sol.classList.contains('visible'))){
+      btn.classList.add('locked');
+      btn.disabled = true;
+      status.classList.remove('ready');
+    }
+  }
+}
+document.querySelectorAll('.gate-input').forEach(ta=>{
+  ta.addEventListener('input', ()=>evalGate(ta));
+  evalGate(ta);
+});
+// Alle Gates neu bewerten (z. B. beim Wechsel des Lehrkraft-Modus)
+function refreshGates(){ document.querySelectorAll('.gate-input').forEach(ta=>evalGate(ta)); }
+
+// ═══════════════ Zuordnungs-Widget (Klick-Matching) ═══════════════
+document.querySelectorAll('.assign').forEach(box=>{
+  let active = box.querySelector('.assign-cat.active').dataset.cat;
+  const catLabel = {};
+  box.querySelectorAll('.assign-cat').forEach(c=>{ catLabel[c.dataset.cat]=c.textContent; });
+  box.querySelectorAll('.assign-cat').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      box.querySelectorAll('.assign-cat').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      active = c.dataset.cat;
+    });
+  });
+  box.querySelectorAll('.assign-item').forEach(it=>{
+    it.addEventListener('click', ()=>{
+      const chosen = it.querySelector('.ai-chosen');
+      it.classList.remove('correct','wrong');
+      if(it.dataset.chosen === active){
+        // gleiche Kategorie nochmal → aufheben
+        delete it.dataset.chosen;
+        it.classList.remove('has-choice');
+        chosen.textContent = '—';
+      } else {
+        it.dataset.chosen = active;
+        it.classList.add('has-choice');
+        chosen.textContent = catLabel[active];
+      }
+      const score = box.querySelector('.assign-score');
+      if(score) score.textContent = '';
+    });
+  });
+});
+function checkAssign(btn){
+  const box = btn.closest('.assign');
+  const items = box.querySelectorAll('.assign-item');
+  let correct=0, total=items.length;
+  items.forEach(it=>{
+    it.classList.remove('correct','wrong');
+    if(it.dataset.chosen === it.dataset.correct){
+      it.classList.add('correct'); correct++;
+    } else {
+      it.classList.add('wrong');
+    }
+  });
+  const score = box.querySelector('.assign-score');
+  score.textContent = correct + ' von ' + total + ' richtig';
+  score.classList.toggle('done', correct===total);
+}
+function resetAssign(btn){
+  const box = btn.closest('.assign');
+  box.querySelectorAll('.assign-item').forEach(it=>{
+    delete it.dataset.chosen;
+    it.classList.remove('has-choice','correct','wrong');
+    it.querySelector('.ai-chosen').textContent = '—';
+  });
+  const score = box.querySelector('.assign-score');
+  score.textContent = ''; score.classList.remove('done');
+}
+
+// ═══════════════ Normtext-Marker-Zuordnung (§-Passagen → TBM) ═══════════════
+document.querySelectorAll('.nmark').forEach(box=>{
+  const catBtns = box.querySelectorAll('.nmark-cat');
+  let active = catBtns.length ? catBtns[0].dataset.cat : null;
+  const catLabel = {};
+  catBtns.forEach(c=>{ catLabel[c.dataset.cat] = c.dataset.short || c.textContent.trim(); });
+  catBtns.forEach(c=>{
+    c.addEventListener('click', ()=>{
+      catBtns.forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      active = c.dataset.cat;
+    });
+  });
+  box.querySelectorAll('.npass').forEach(p=>{
+    const tag = p.querySelector('.npass-tag');
+    p.addEventListener('click', ()=>{
+      p.classList.remove('correct','wrong');
+      if(p.dataset.chosen === active){
+        delete p.dataset.chosen; p.classList.remove('has-choice'); tag.textContent='';
+      } else {
+        p.dataset.chosen = active; p.classList.add('has-choice'); tag.textContent = catLabel[active];
+      }
+      const score = box.querySelector('.nmark-score');
+      if(score){ score.textContent=''; score.classList.remove('done'); }
+    });
+  });
+});
+function checkNmark(btn){
+  const box = btn.closest('.nmark');
+  const passes = box.querySelectorAll('.npass');
+  let correct=0, total=passes.length;
+  passes.forEach(p=>{
+    p.classList.remove('correct','wrong');
+    if(p.dataset.chosen === p.dataset.correct){ p.classList.add('correct'); correct++; }
+    else { p.classList.add('wrong'); }
+  });
+  const score = box.querySelector('.nmark-score');
+  score.textContent = correct + ' von ' + total + ' Passagen richtig';
+  score.classList.toggle('done', correct===total);
+}
+function resetNmark(btn){
+  const box = btn.closest('.nmark');
+  box.querySelectorAll('.npass').forEach(p=>{
+    delete p.dataset.chosen;
+    p.classList.remove('has-choice','correct','wrong');
+    const tag=p.querySelector('.npass-tag'); if(tag) tag.textContent='';
+  });
+  const score = box.querySelector('.nmark-score');
+  score.textContent=''; score.classList.remove('done');
+}
+
+// ═══════════════ Quiz (Sofort-Rückmeldung) ═══════════════
+document.querySelectorAll('.quiz-q').forEach(q=>{
+  const opts = q.querySelectorAll('.quiz-opt');
+  const fb = q.querySelector('.quiz-feedback');
+  const retry = q.querySelector('.btn-retry');
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(opt.disabled) return;
+      opts.forEach(o=>o.disabled = true);
+      fb.classList.remove('ok','no');
+      if(opt.dataset.correct === '1'){
+        opt.classList.add('correct');
+        fb.textContent = '✓ Richtig.'; fb.classList.add('show','ok');
+      } else {
+        opt.classList.add('wrong');
+        fb.textContent = '✗ Leider falsch. Versuch es noch einmal.'; fb.classList.add('show','no');
+        if(retry) retry.style.display = 'inline-block';
+      }
+    });
+  });
+});
+function retryQuiz(btn){
+  const q = btn.closest('.quiz-q');
+  q.querySelectorAll('.quiz-opt').forEach(o=>{ o.disabled=false; o.classList.remove('correct','wrong'); });
+  const fb = q.querySelector('.quiz-feedback'); fb.classList.remove('show','ok','no'); fb.textContent='';
+  const ex = q.querySelector('.quiz-explain'); if(ex) ex.classList.remove('show');
+  btn.style.display = 'none';
+}
+
+// ═══════════════ 1.1.7: Quiz-Erklärung ═══════════════
+document.querySelectorAll('.quiz-q').forEach(q=>{
+  q.querySelectorAll('.quiz-opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      const ex = q.querySelector('.quiz-explain');
+      if(ex && opt.dataset.correct === '1') ex.classList.add('show');
+    });
+  });
+});
+
+
+// ═══════════════ 1.1.7: Druckfassung (Drucken / PDF + Word) ═══════════════
+// Eine Quelle: Beide Ausgaben werden immer frisch aus dem aktuellen <main> erzeugt.
+const LESSON_LABEL = 'WR Q13 · 1.1.14 Welche weitere Möglichkeit gibt es, sich bei Fernabsatzverträgen vom Vertrag zu lösen?';
+const BLANK = '<span class="p-blank">____________________</span>';
+function escHTML(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function buildPrintDoc(withSol){
+  const root = document.querySelector('main').cloneNode(true);
+  const rm = sel => root.querySelectorAll(sel).forEach(e=>e.remove());
+
+  // 1) Was in der Druckfassung nie vorkommt
+  rm('.step.teacher-only'); rm('.print-bar'); rm('.teacher-note'); rm('.nav-btns');
+
+  // 2) Hero → schlichter Kopf
+  const hero = root.querySelector('.hero');
+  if(hero){
+    let h = '<div class="p-hero">';
+    const badge = hero.querySelector('.hero-badge'); if(badge) h += '<p class="p-badge">'+badge.innerHTML+'</p>';
+    h += '<h1>'+hero.querySelector('h1').innerHTML+'</h1>';
+    const sub = hero.querySelector('.hero-sub'); if(sub) h += '<p><em>'+sub.innerHTML+'</em></p>';
+    hero.querySelectorAll('.hero-box').forEach(b=>{
+      h += '<p><strong>'+b.querySelector('.hero-box-title').textContent.trim()+':</strong> '+b.querySelector('.hero-box-text').innerHTML.trim()+'</p>';
+    });
+    h += '</div>';
+    hero.outerHTML = h;
+  }
+
+  // 2b) Doppelstunde: Teil-Banner → Zwischenüberschrift, Pausenkarte entfällt
+  root.querySelectorAll('.part-banner').forEach(pb=>{
+    const tag = pb.querySelector('.part-tag'), t = pb.querySelector('.part-title');
+    pb.outerHTML = '<p class="p-part">'+(tag?tag.textContent.trim()+' · ':'')+(t?t.innerHTML:'')+'</p>';
+  });
+  rm('.pause-card');
+
+  // 2c) Hörszene → Transkript (einmal), Audio und Bild entfallen (aus 1.1.12 übernommen)
+  rm('.transcript.repeat'); rm('audio'); rm('.audio-img'); rm('.case-img');
+  root.querySelectorAll('details').forEach(d=>{
+    const sm = d.querySelector('summary'); const t = sm ? sm.textContent.trim() : '';
+    if(sm) sm.remove();
+    const div = document.createElement('div'); div.className = 'p-transcript';
+    div.innerHTML = (t ? '<p><strong>'+t+'</strong></p>' : '') + d.innerHTML;
+    d.replaceWith(div);
+  });
+
+  // 3) Kopfzeilen von Sections, Aufgaben, Prüfschritten → Überschriften
+  root.querySelectorAll('.section-head').forEach(sh=>{
+    const num = sh.querySelector('.section-num'), t = sh.querySelector('.section-title'), m = sh.querySelector('.section-meta');
+    sh.outerHTML = '<h2 class="p-h2">'+(num?num.textContent.trim()+' · ':'')+t.innerHTML+'</h2>'+(m?'<p class="p-meta">'+m.innerHTML+'</p>':'');
+  });
+  root.querySelectorAll('.task-head').forEach(th=>{
+    const t = th.querySelector('.task-title'), f = th.querySelector('.task-form');
+    th.outerHTML = '<h3 class="p-h3">'+t.innerHTML+'</h3>'+(f?'<p class="p-meta">'+f.innerHTML+'</p>':'');
+  });
+  root.querySelectorAll('.gstep-head').forEach(gh=>{
+    const n = gh.querySelector('.gstep-num'), t = gh.querySelector('.gstep-title');
+    const norm = t.querySelector('.gnorm'); const normTxt = norm ? norm.innerHTML : ''; if(norm) norm.remove();
+    gh.outerHTML = '<h4 class="p-h4">'+(n?n.textContent.trim()+'. ':'')+t.innerHTML.trim()+(normTxt?' <span class="p-meta">('+normTxt+')</span>':'')+'</h4>';
+  });
+
+  // 4) Antwortfelder → linierte Schreibflächen
+  root.querySelectorAll('textarea').forEach(ta=>{
+    const n = Math.max(3, (parseInt(ta.getAttribute('rows'),10)||3) + 1);
+    const d = document.createElement('div'); d.className = 'p-lines';
+    d.innerHTML = '<p class="p-line">&nbsp;</p>'.repeat(n);
+    ta.replaceWith(d);
+  });
+
+  // 5) Klick-Zuordnung → Liste mit „→ ______“
+  root.querySelectorAll('.assign').forEach(box=>{
+    const cats = {}, names = [];
+    box.querySelectorAll('.assign-cat').forEach(c=>{ const s=c.textContent.trim(); cats[c.dataset.cat]=s; names.push(s); });
+    let h = '<p class="p-cats"><strong>Ordne zu – Kategorien:</strong> '+names.join(' · ')+'</p>';
+    box.querySelectorAll('.assign-item').forEach(it=>{
+      const key = it.querySelector('.ai-key').textContent.trim();
+      const fill = withSol ? '<span class="p-fill">'+cats[it.dataset.correct]+'</span>' : BLANK;
+      h += '<p class="p-item"><strong>'+key+')</strong> '+it.querySelector('.ai-text').innerHTML+' → '+fill+'</p>';
+    });
+    const d = document.createElement('div'); d.className = 'p-assign'; d.innerHTML = h;
+    box.replaceWith(d);
+  });
+
+  // 6) Normtext-Marker → nummerierte, unterstrichene Passagen + Zuordnungszeilen
+  root.querySelectorAll('.nmark').forEach(box=>{
+    const cats = {}, names = [];
+    box.querySelectorAll('.nmark-cat').forEach(c=>{ const s=c.dataset.short||c.textContent.trim(); cats[c.dataset.cat]=s; names.push(s); });
+    const law = box.querySelector('.nmark-law');
+    const items = [];
+    law.querySelectorAll('.npass').forEach((p,i)=>{
+      const tag = p.querySelector('.npass-tag'); if(tag) tag.remove();
+      const t = p.textContent.replace(/\s+/g,' ').trim();
+      items.push({n:i+1, t:t, c:p.dataset.correct});
+      const s = document.createElement('span');
+      s.innerHTML = '<u>'+escHTML(t)+'</u><sup>('+(i+1)+')</sup>';
+      p.replaceWith(s);
+    });
+    law.className = 'p-norm';
+    let h = '<p class="p-cats"><strong>Ordne den nummerierten Passagen ein Merkmal zu:</strong> '+names.join(' · ')+'</p>'+law.outerHTML;
+    items.forEach(it=>{
+      h += '<p class="p-item">('+it.n+') „'+escHTML(it.t)+'“ → '+(withSol ? '<span class="p-fill">'+cats[it.c]+'</span>' : BLANK)+'</p>';
+    });
+    const d = document.createElement('div'); d.className = 'p-nmark'; d.innerHTML = h;
+    box.replaceWith(d);
+  });
+
+  // 7) Quiz → Ankreuzoptionen
+  root.querySelectorAll('.quiz-q').forEach(q=>{
+    q.querySelectorAll('.quiz-opt').forEach(o=>{
+      const ok = o.dataset.correct === '1';
+      const p = document.createElement('p'); p.className = 'p-opt';
+      p.innerHTML = (withSol && ok) ? '☒ <strong>'+o.innerHTML+'</strong>' : '☐ '+o.innerHTML;
+      o.replaceWith(p);
+    });
+    const ex = q.querySelector('.quiz-explain');
+    if(ex){ if(withSol) ex.className = 'p-explain'; else ex.remove(); }
+  });
+
+  // 8) Musterlösungen: weg oder sichtbar mit Etikett
+  root.querySelectorAll('.solution').forEach(s=>{
+    if(withSol){ s.className = 'p-sol'; s.insertAdjacentHTML('afterbegin','<span class="p-sol-tag">Musterlösung</span>'); }
+    else s.remove();
+  });
+
+  // 9) Closing-Box → schlichter Kasten
+  const cl = root.querySelector('.closing');
+  if(cl){ cl.outerHTML = '<div class="p-closing"><h3>Das nimmst du mit</h3><ul>'+cl.querySelector('ul').innerHTML+'</ul></div>'; }
+
+  // 10) Interaktive Reste entfernen, Steps aufklappen
+  rm('.sol-gate'); rm('.btn-retry'); rm('.quiz-feedback'); rm('.assign-actions'); rm('.assign-hint'); rm('.nmark-hint'); rm('button');
+  root.querySelectorAll('.step').forEach(s=>{ s.className = 'p-step'; });
+  root.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  root.querySelectorAll('[onclick]').forEach(e=>e.removeAttribute('onclick'));
+
+  return '<div class="p-doc">'+root.innerHTML+
+    '<p class="p-foot">'+LESSON_LABEL+' · Druckfassung'+(withSol?' mit Musterlösungen':'')+'</p></div>';
+}
+
+function printLesson(){
+  const withSol = document.getElementById('printWithSol').checked;
+  let pr = document.getElementById('printRoot'); if(pr) pr.remove();
+  pr = document.createElement('div'); pr.id = 'printRoot';
+  pr.innerHTML = buildPrintDoc(withSol);
+  document.body.appendChild(pr);
+  document.body.classList.add('printing');
+  window.print();
+}
+window.addEventListener('afterprint', ()=>{
+  document.body.classList.remove('printing');
+  const pr = document.getElementById('printRoot'); if(pr) pr.remove();
+});
+
+const WORD_CSS =
+  'body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.4;color:#000;}'+
+  'h1{font-size:17pt;color:#115E59;margin:4pt 0;}'+
+  'h2.p-h2{font-size:14pt;color:#115E59;border-bottom:1.5pt solid #0F766E;margin:16pt 0 2pt;}'+
+  'h3.p-h3{font-size:12pt;margin:10pt 0 0;}'+
+  'h4.p-h4{font-size:11pt;margin:8pt 0 2pt;color:#115E59;}'+
+  '.p-meta{font-size:9pt;color:#666;margin:0 0 4pt;}'+
+  '.p-badge{font-size:9pt;color:#666;text-transform:uppercase;margin:0;}'+
+  '.p-hero,.p-closing{border:1.5pt solid #0F766E;padding:6pt 10pt;margin:6pt 0;}'+
+  '.p-line{border-bottom:1pt solid #888;margin:0;line-height:22pt;}'+
+  '.p-sol{border:1pt solid #16A34A;border-left:4pt solid #16A34A;padding:4pt 8pt;background:#F0FDF4;margin:4pt 0;}'+
+  '.p-sol-tag{font-weight:bold;color:#166534;font-size:9pt;text-transform:uppercase;}'+
+  '.p-fill{font-weight:bold;color:#166534;}'+
+  '.p-norm{border:1pt solid #333;padding:6pt 10pt;margin:6pt 0;}'+
+  '.nlaw-title{font-weight:bold;color:#0F766E;font-size:9.5pt;text-transform:uppercase;}'+
+  '.info-box,.gframe,.reflect,.book-ref,.fall-card,.schema,.gstep,.norm-box,.diff-chart{border:1pt solid #999;padding:4pt 8pt;margin:6pt 0;}'+
+  '.info-box,.gframe,.norm-box{border-left:4pt solid #0F766E;}'+
+  '.norm-title,.diff-title,.dc-label{font-weight:bold;}'+
+  '.dc-bar{display:inline-block;border:1pt solid #0F766E;padding:1pt 6pt;margin:1pt 2pt;}'+
+  '.reflect-title,.book-ref-title,.schema-title,.gframe-tag,.glabel,.fall-card-tag{font-weight:bold;}'+
+  '.reflect-badge{font-weight:normal;color:#666;font-size:9pt;}'+
+  '.p-part{font-size:15pt;font-weight:bold;color:#115E59;border:1.5pt solid #0F766E;padding:4pt 8pt;margin:14pt 0 4pt;}'+
+  '.vgk-box,.neu-box,.zusatz-card,.bgb-mark,.sysgrid,.sys-col,.sys-row{border:1pt solid #999;padding:4pt 8pt;margin:6pt 0;}'+
+  '.p-transcript{border-left:4pt solid #0F766E;padding:2pt 6pt;}.neu-box{border:1.5pt dotted #0F766E;}.zusatz-card{border:1.5pt dashed #666;}.bgb-mark{border-left:4pt solid #334155;}'+
+  '.vgk-tag{font-weight:bold;border:1pt solid #000;padding:0 3pt;font-size:8pt;text-transform:uppercase;}'+
+  '.sys-top,.sys-h,.neu-head,.zusatz-head,.bm-head,.bm-norm{font-weight:bold;}'+
+  '.bm-text u{text-decoration:underline;}'+
+  '.chat-card{border:1pt solid #999;border-left:4pt solid #0F766E;padding:4pt 8pt;margin:6pt 0;}.chat-top,.chat-who{font-weight:bold;}.chat-msg{display:block;margin:2pt 0;}'+
+  '.p-foot{font-size:8pt;color:#666;border-top:1pt solid #ccc;margin-top:14pt;}';
+
+function downloadWord(){
+  const withSol = document.getElementById('printWithSol').checked;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = buildPrintDoc(withSol);
+  tmp.querySelectorAll('svg, .task-icon, .reflect-icon').forEach(e=>e.remove());
+  const html =
+    '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+    '<head><meta charset="utf-8"><title>'+LESSON_LABEL+'</title>'+
+    '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'+
+    '<style>'+WORD_CSS+'</style></head><body>'+tmp.innerHTML+'</body></html>';
+  const blob = new Blob(['﻿', html], {type:'application/msword'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wr_q13_1-1-14_druckfassung'+(withSol?'_mit_loesungen':'')+'.doc';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+</script>
+
+</body>
+</html>

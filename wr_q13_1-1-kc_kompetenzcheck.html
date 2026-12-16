@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kompetenzcheck LB 1.1 · WR Q13</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* === Primärfarbe: Himmelblau (Kompetenzcheck 1.1) === */
+  --blue-900:#0C4A6E;
+  --blue-800:#075985;
+  --blue-700:#0369A1;   /* Primärfarbe */
+  --blue-600:#0284C7;
+  --blue-400:#38BDF8;
+  --blue-100:#E0F2FE;
+  --blue-50: #F0F9FF;
+  --blue-grad: linear-gradient(135deg,#0C4A6E 0%,#075985 50%,#0369A1 100%);
+
+  /* === Akzente === */
+  --teal:    #0d9488;
+  --teal-50: #ccfbf1;
+  --purple:  #7B1FA2;
+  --purple-50:#F3E5F5;
+  --orange:  #E65100;
+  --orange-50:#FFF3E0;
+  --red:     #DC2626;
+  --red-50:  #FEE2E2;
+  --green:   #16A34A;
+  --green-50:#DCFCE7;
+  --slate:   #475569;
+  --slate-50:#F1F5F9;
+  --amber-bg:#FFFBEB;
+  --amber-bd:#FBBF24;
+  --amber-tx:#92400E;
+
+  --text:#0F172A;
+  --text-2:#475569;
+  --muted:#94A3B8;
+  --border:#E2E8F0;
+  --bg-page:#F8FAFC;
+  --bg-card:#FFFFFF;
+
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --shadow:0 2px 8px rgba(15,23,42,0.06);
+  --shadow-lg:0 8px 28px rgba(15,23,42,0.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:var(--bg-page);
+  color:var(--text);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─────────── Topbar ─────────── */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--blue-700);
+  color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;height:56px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+.topbar-logo{
+  font-weight:900;font-size:15px;color:#fff;text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+}
+.topbar-logo .ovr{color:var(--blue-100);font-weight:700;font-size:13px;}
+.topbar-chip{
+  background:rgba(255,255,255,0.18);
+  padding:4px 12px;border-radius:20px;
+  font-size:12px;font-weight:800;letter-spacing:0.5px;
+}
+.btn-teacher{
+  background:rgba(255,255,255,0.15);
+  color:#fff;border:1px solid rgba(255,255,255,0.3);
+  padding:6px 14px;border-radius:8px;font-size:12px;
+  font-family:inherit;font-weight:700;cursor:pointer;
+  transition:all 0.15s;
+}
+.btn-teacher:hover{background:rgba(255,255,255,0.25);}
+.btn-teacher.active{
+  background:#FBBF24;color:#7C2D12;border-color:#FBBF24;
+}
+
+/* ─────────── Progress ─────────── */
+.progress{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  padding:14px 18px;
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
+}
+.step-chip{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:18px;
+  background:var(--bg-page);
+  color:var(--text-2);
+  font-size:11px;font-weight:700;
+  border:1px solid var(--border);
+  cursor:pointer;text-decoration:none;
+  transition:all 0.15s;
+}
+.step-chip:hover{border-color:var(--blue-600);color:var(--blue-700);}
+.step-chip .n{
+  background:var(--blue-700);color:#fff;
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;
+}
+.step-chip.teacher-only{display:none;}
+body.version-b .step-chip.teacher-only{display:flex;}
+.step-chip.active{
+  background:var(--blue-50);
+  border-color:var(--blue-600);
+  color:var(--blue-700);
+}
+.step-chip.active .n{background:var(--blue-700);}
+
+main{
+  max-width:960px;margin:0 auto;
+  padding:24px 18px 80px;
+}
+
+/* ─────────── Hero ─────────── */
+.hero{
+  background:var(--blue-grad);
+  border-radius:var(--radius-lg);
+  padding:36px 32px;color:#fff;
+  position:relative;overflow:hidden;
+  margin-bottom:28px;
+  box-shadow:var(--shadow-lg);
+}
+.hero::before{
+  content:'§';
+  position:absolute;right:-12px;top:-40px;
+  font-size:240px;font-weight:900;
+  color:rgba(255,255,255,0.07);
+  font-family:Georgia,serif;line-height:1;
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(255,255,255,0.22);
+  padding:4px 12px;border-radius:20px;
+  font-size:12px;font-weight:800;letter-spacing:0.6px;
+  margin-bottom:14px;
+}
+.hero h1{
+  font-size:32px;font-weight:900;line-height:1.15;
+  margin-bottom:8px;
+  position:relative;z-index:1;
+}
+.hero-sub{
+  font-size:16px;font-weight:600;
+  color:rgba(255,255,255,0.95);
+  margin-bottom:22px;
+  position:relative;z-index:1;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  position:relative;z-index:1;
+}
+.hero-box{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:var(--radius-md);
+  padding:14px 16px;
+  backdrop-filter:blur(4px);
+}
+.hero-box-title{
+  font-size:11px;font-weight:800;letter-spacing:0.8px;
+  color:rgba(255,255,255,0.9);margin-bottom:5px;
+  text-transform:uppercase;
+}
+.hero-box-text{font-size:13.5px;color:rgba(255,255,255,0.95);line-height:1.5;}
+@media (max-width:640px){
+  .hero{padding:28px 22px;}
+  .hero h1{font-size:25px;}
+  .hero-grid{grid-template-columns:1fr;}
+}
+
+/* ─────────── Section / Card ─────────── */
+.section{
+  background:var(--bg-card);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--border);
+  padding:28px 26px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+  animation:fadeUp 0.4s ease both;
+}
+.section-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;padding-bottom:14px;
+  border-bottom:1.5px solid var(--border);
+}
+.section-num{
+  background:var(--blue-700);color:#fff;
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:16px;
+  flex-shrink:0;
+}
+.section-title{
+  font-size:21px;font-weight:800;color:var(--text);
+}
+.section-meta{
+  font-size:12px;font-weight:600;color:var(--muted);
+  margin-top:2px;
+}
+
+/* ─────────── Aufgaben-Box (Task) ─────────── */
+.task{
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-md);
+  margin:18px 0;
+  overflow:hidden;
+}
+.task-head{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;
+  background:var(--blue-50);
+  border-bottom:1.5px solid var(--border);
+}
+.task-icon{
+  background:#fff;
+  border:1.5px solid var(--blue-700);
+  border-radius:8px;
+  width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.task-icon.partner{border-color:var(--teal);}
+.task-icon.group{border-color:var(--purple);}
+.task-icon.plenum{border-color:var(--orange);}
+.task-icon.moderation{border-color:var(--orange);}
+.task-title{font-weight:800;font-size:15px;color:var(--text);}
+.task-form{
+  font-size:11px;font-weight:700;color:var(--text-2);
+  text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;
+}
+.task-form.partner{color:var(--teal);}
+.task-form.group{color:var(--purple);}
+.task-form.plenum{color:var(--orange);}
+.task-form.moderation{color:var(--orange);}
+.task-body{padding:16px;}
+.task-body p{margin-bottom:10px;}
+.task-body p:last-child{margin-bottom:0;}
+
+/* ─────────── Textarea ─────────── */
+.answer-area{
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-family:'Nunito',sans-serif;font-size:14px;
+  resize:vertical;min-height:80px;
+  background:#fff;color:var(--text);
+  transition:border-color 0.15s;
+}
+.answer-area:focus{outline:none;border-color:var(--blue-700);}
+
+/* ─────────── Buttons ─────────── */
+.btn{
+  font-family:inherit;font-weight:700;
+  border:none;border-radius:var(--radius-sm);
+  cursor:pointer;padding:10px 18px;font-size:13px;
+  transition:all 0.15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary{
+  background:var(--blue-700);color:#fff;
+}
+.btn-primary:hover{background:var(--blue-800);transform:translateY(-1px);}
+.btn-secondary{
+  background:#fff;color:var(--text);
+  border:1.5px solid var(--border);
+}
+.btn-secondary:hover{border-color:var(--blue-700);color:var(--blue-700);background:var(--blue-50);}
+.btn-solution{
+  background:#fff;color:var(--text-2);
+  border:1.5px solid var(--border);
+  padding:8px 14px;font-size:12px;font-weight:700;
+}
+.btn-solution:hover{border-color:var(--green);color:var(--green);background:var(--green-50);}
+
+/* ─────────── Musterlösung-Gate (NEU) ─────────── */
+.sol-gate{margin-top:12px;}
+.btn-solution.locked{
+  opacity:0.55;cursor:not-allowed;
+  border-style:dashed;
+}
+.btn-solution.locked:hover{
+  border-color:var(--border);color:var(--text-2);background:#fff;
+}
+.btn-solution .lock-ico{display:inline-flex;}
+.gate-status{
+  margin-top:8px;font-size:12px;font-weight:700;
+  color:var(--text-2);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.gate-status .bar{
+  flex:1;min-width:120px;height:6px;border-radius:3px;
+  background:var(--border);overflow:hidden;
+}
+.gate-status .bar > span{
+  display:block;height:100%;width:0%;
+  background:var(--blue-400);
+  transition:width 0.25s ease, background 0.25s ease;
+}
+.gate-status.ready{color:var(--green);}
+.gate-status.ready .bar > span{background:var(--green);}
+.gate-hint{
+  margin-top:6px;font-size:11.5px;color:var(--muted);
+  font-weight:600;font-style:italic;
+}
+
+/* ─────────── Musterlösung ─────────── */
+.solution{
+  background:var(--green-50);
+  border-left:3px solid var(--green);
+  border-radius:0 8px 8px 0;
+  padding:12px 16px;
+  color:#14532D;font-size:13.5px;
+  display:none;margin-top:10px;
+  line-height:1.6;
+}
+.solution.visible{display:block;animation:fadeUp 0.3s ease both;}
+.solution strong{color:#166534;}
+.solution ul{margin:6px 0 6px 18px;}
+.solution li{margin-bottom:4px;}
+
+/* ─────────── Buchverweis ─────────── */
+.book-ref{
+  background:#FAF5FF;
+  border:1.5px solid #D8B4FE;
+  border-radius:var(--radius-md);
+  padding:12px 16px;margin:14px 0;
+}
+.book-ref-title{
+  color:#6B21A8;font-weight:800;font-size:12px;
+  text-transform:uppercase;letter-spacing:0.5px;
+  margin-bottom:3px;
+}
+.book-ref-text{color:#581C87;font-size:13.5px;line-height:1.5;}
+
+/* ─────────── Lehrkraft-Hinweis ─────────── */
+.teacher-note{
+  background:var(--amber-bg);
+  border:1.5px solid var(--amber-bd);
+  border-radius:var(--radius-md);
+  padding:14px 16px;margin:14px 0;
+  display:none;
+}
+body.version-b .teacher-note{display:block;}
+.teacher-note-header{
+  font-weight:900;font-size:11px;color:var(--amber-tx);
+  text-transform:uppercase;letter-spacing:0.7px;
+  margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.teacher-note p{color:#78350F;font-size:13.5px;line-height:1.55;}
+.teacher-note p + p{margin-top:6px;}
+.teacher-note ul{margin:6px 0 4px 20px;color:#78350F;font-size:13.5px;line-height:1.55;}
+.teacher-note li{margin-bottom:3px;}
+.tn-time{
+  display:inline-block;background:var(--amber-bd);color:#7C2D12;
+  font-size:11px;font-weight:900;letter-spacing:0.4px;
+  padding:2px 9px;border-radius:10px;margin-bottom:8px;
+}
+
+/* ─────────── Lehrkraft-Steps ─────────── */
+.section.teacher-only{display:none;}
+body.version-b .section.teacher-only{display:block;}
+
+/* ─────────── Info-Box (neutral) ─────────── */
+.info-box{
+  background:var(--blue-50);
+  border-left:3px solid var(--blue-600);
+  border-radius:0 8px 8px 0;
+  padding:12px 16px;
+  margin:14px 0;
+  font-size:14px;line-height:1.55;
+  color:var(--text);
+}
+.info-box strong{color:var(--blue-800);}
+
+/* ─────────── Zwischencheck / Reflexion (NEU) ─────────── */
+.reflect{
+  background:linear-gradient(135deg,#F0F9FF 0%,#F5F0FF 100%);
+  border:1.5px solid var(--blue-100);
+  border-radius:var(--radius-lg);
+  padding:18px 20px;margin:4px 0 20px;
+  display:flex;gap:16px;align-items:flex-start;
+}
+.reflect-icon{
+  flex-shrink:0;
+  background:#fff;
+  border:1.5px solid var(--slate);
+  border-radius:10px;
+  width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+}
+.reflect-title{
+  font-weight:900;font-size:15px;color:var(--slate);
+  display:flex;align-items:center;gap:8px;margin-bottom:5px;
+}
+.reflect-badge{
+  background:var(--slate-50);color:var(--slate);
+  font-size:10.5px;font-weight:800;letter-spacing:0.4px;
+  text-transform:uppercase;padding:2px 8px;border-radius:8px;
+}
+.reflect-text{font-size:14px;color:var(--text-2);line-height:1.55;}
+.reflect-text strong{color:var(--slate);}
+
+/* ─────────── §-Links ─────────── */
+a.para-link{
+  color:var(--blue-700);text-decoration:none;
+  border-bottom:1px dotted var(--blue-700);
+  font-weight:700;
+}
+a.para-link:hover{color:var(--blue-800);border-bottom-style:solid;}
+
+/* ─────────── Normtext-Box ─────────── */
+.norm-box{
+  background:#0F172A;
+  border-radius:var(--radius-md);
+  padding:18px 20px;color:#E2E8F0;
+  margin:14px 0;font-size:14px;line-height:1.65;
+}
+.norm-box .norm-title{
+  font-size:12px;font-weight:800;
+  color:#BAE6FD;letter-spacing:0.6px;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.norm-box .norm-text{font-style:italic;color:#F1F5F9;}
+.norm-box .norm-text strong{color:#BAE6FD;font-style:normal;font-weight:800;}
+.norm-box a{color:#BAE6FD;font-weight:700;text-decoration:none;border-bottom:1px dotted #BAE6FD;}
+.norm-box a:hover{color:#E0F2FE;}
+
+/* ─────────── Quiz ─────────── */
+.quiz-q{margin-bottom:18px;}
+.quiz-q:last-child{margin-bottom:0;}
+.quiz-prompt{font-weight:700;font-size:14px;margin-bottom:8px;color:var(--text);}
+.quiz-opts{display:flex;flex-direction:column;gap:6px;}
+.quiz-opt{
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:11px 14px;
+  background:#fff;
+  font-size:13.5px;font-weight:600;
+  cursor:pointer;text-align:left;
+  font-family:inherit;color:var(--text);
+  transition:all 0.15s;
+}
+.quiz-opt:hover{border-color:var(--blue-600);background:var(--blue-50);}
+.quiz-opt.correct{
+  border-color:var(--green);background:var(--green-50);color:#14532D;
+  font-weight:700;
+}
+.quiz-opt.wrong{
+  border-color:var(--red);background:var(--red-50);color:#7F1D1D;
+}
+.quiz-opt:disabled{cursor:default;}
+.quiz-feedback{
+  margin-top:8px;font-size:13px;
+  padding:8px 12px;border-radius:6px;
+  display:none;line-height:1.5;
+}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-50);color:#14532D;border-left:3px solid var(--green);}
+.quiz-feedback.no{background:var(--red-50);color:#7F1D1D;border-left:3px solid var(--red);}
+.btn-retry{
+  background:#fff;color:var(--text-2);
+  border:1.5px solid var(--border);
+  padding:6px 12px;font-size:11px;font-weight:700;
+  margin-top:8px;font-family:inherit;cursor:pointer;
+  border-radius:var(--radius-sm);display:none;
+}
+.btn-retry:hover{border-color:var(--blue-600);color:var(--blue-700);}
+
+/* ─────────── Closing Box ─────────── */
+.closing{
+  background:var(--blue-grad);
+  border-radius:var(--radius-lg);
+  padding:24px 24px;color:#fff;
+  margin-top:22px;
+  box-shadow:var(--shadow-lg);
+}
+.closing-head{
+  font-weight:900;font-size:13px;
+  text-transform:uppercase;letter-spacing:0.8px;
+  margin-bottom:12px;
+  color:rgba(255,255,255,0.9);
+}
+.closing ul{list-style:none;padding:0;}
+.closing li{
+  padding:6px 0 6px 26px;position:relative;
+  font-size:14px;line-height:1.5;
+}
+.closing li::before{
+  content:'✓';position:absolute;left:0;top:6px;
+  background:rgba(255,255,255,0.25);
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:#fff;
+}
+
+/* ─────────── PIN Modal ─────────── */
+.pin-modal{
+  position:fixed;inset:0;
+  background:rgba(15,23,42,0.6);
+  display:none;align-items:center;justify-content:center;
+  z-index:100;padding:18px;
+}
+.pin-modal.show{display:flex;}
+.pin-card{
+  background:#fff;border-radius:var(--radius-lg);
+  padding:28px 26px;width:100%;max-width:340px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+}
+.pin-title{font-weight:900;font-size:18px;margin-bottom:6px;color:var(--text);}
+.pin-sub{font-size:13px;color:var(--text-2);margin-bottom:18px;}
+.pin-dots{display:flex;gap:8px;justify-content:center;margin-bottom:18px;}
+.pin-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--border);transition:all 0.15s;
+}
+.pin-dot.filled{background:var(--blue-700);}
+.pin-modal.error .pin-dots{animation:shake 0.4s;}
+.pin-modal.error .pin-dot.filled{background:var(--red);}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.pin-key{
+  background:var(--bg-page);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px 0;
+  font-family:inherit;font-weight:800;font-size:18px;
+  color:var(--text);cursor:pointer;transition:all 0.1s;
+}
+.pin-key:hover{background:var(--blue-50);border-color:var(--blue-600);}
+.pin-key:active{transform:scale(0.96);}
+.pin-actions{display:flex;justify-content:space-between;margin-top:14px;}
+.pin-actions button{
+  background:none;border:none;
+  color:var(--text-2);font-family:inherit;
+  font-weight:700;font-size:13px;cursor:pointer;padding:6px 10px;
+}
+.pin-actions button:hover{color:var(--blue-700);}
+
+/* ─────────── Step-Mechanik ─────────── */
+.step{display:none;}
+.step.active{display:block;}
+body:not(.version-b) .step.teacher-only{display:none !important;}
+.nav-btns{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;margin-top:24px;
+}
+.nav-btns.end{justify-content:flex-end;}
+
+/* ─────────── Animations ─────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%,60%{transform:translateX(-8px);}
+  40%,80%{transform:translateX(8px);}
+}
+
+/* ─────────── Print ─────────── */
+/* (a) Standard: „Abfrage drucken“ (Step 6) – wie bisher */
+@media print{
+  body:not(.printing) .topbar, body:not(.printing) .progress, body:not(.printing) .nav-btns,
+  body:not(.printing) .btn-teacher, body:not(.printing) .pin-modal, body:not(.printing) .print-bar,
+  body:not(.printing) .section-num, body:not(.printing) .hero, body:not(.printing) .closing{display:none !important;}
+  body:not(.printing) .step{display:none !important;}
+  body:not(.printing) .step.teacher-only{display:block !important;}
+  body:not(.printing) .section:not(.teacher-only){display:none !important;}
+  body:not(.printing) .section.teacher-only{display:block !important;page-break-inside:avoid;
+    border:none;box-shadow:none;padding:0;}
+  body{background:#fff;}
+  main{max-width:none;padding:0;}
+  /* (b) Druckfassung der Stunde (Button „Drucken / PDF“) */
+  body.printing > *:not(#printRoot){display:none !important;}
+  body.printing #printRoot{display:block !important;}
+  .p-doc, .p-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{margin:15mm 14mm;}
+}
+
+/* ─────────── Zuordnungs-Widget (Klick-Matching) ─────────── */
+.assign{margin:16px 0;}
+.assign-catbar{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;
+}
+.assign-cat{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:8px 14px;background:#fff;font-family:inherit;
+  font-size:13px;font-weight:800;color:var(--text-2);cursor:pointer;
+  transition:all 0.15s;
+}
+.assign-cat:hover{border-color:var(--blue-600);color:var(--blue-700);}
+.assign-cat.active{background:var(--blue-700);color:#fff;border-color:var(--blue-700);}
+.assign-hint{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:12px;font-style:italic;}
+.assign-items{display:flex;flex-direction:column;gap:8px;}
+.assign-item{
+  display:flex;align-items:flex-start;gap:12px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:11px 14px;background:#fff;cursor:pointer;
+  transition:all 0.15s;font-size:13.5px;line-height:1.45;
+}
+.assign-item:hover{border-color:var(--blue-400);background:var(--blue-50);}
+.assign-item .ai-key{
+  flex-shrink:0;background:var(--slate-50);color:var(--slate);
+  width:24px;height:24px;border-radius:6px;font-weight:900;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+}
+.assign-item .ai-chosen{
+  margin-left:auto;flex-shrink:0;font-size:11px;font-weight:800;
+  padding:3px 9px;border-radius:8px;letter-spacing:0.3px;
+  background:var(--bg-page);color:var(--muted);white-space:nowrap;
+}
+.assign-item.has-choice .ai-chosen{background:var(--blue-50);color:var(--blue-700);}
+.assign-item.correct{border-color:var(--green);background:var(--green-50);}
+.assign-item.correct .ai-chosen{background:var(--green);color:#fff;}
+.assign-item.wrong{border-color:var(--red);background:var(--red-50);}
+.assign-item.wrong .ai-chosen{background:var(--red);color:#fff;}
+.assign-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;}
+.assign-score{font-size:13px;font-weight:800;color:var(--text-2);}
+.assign-score.done{color:var(--green);}
+
+/* ─────────── Gutachten-Schritt (Prüfungsaufbau I–IV) ─────────── */
+.gstep{
+  border:1.5px solid var(--border);border-radius:var(--radius-md);
+  margin:12px 0;overflow:hidden;background:#fff;
+}
+.gstep-head{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;background:var(--blue-50);
+  border-bottom:1.5px solid var(--border);
+}
+.gstep-num{
+  background:var(--blue-700);color:#fff;flex-shrink:0;
+  width:30px;height:30px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:13px;
+}
+.gstep-title{font-weight:800;font-size:14px;color:var(--text);}
+.gstep-title .gnorm{display:block;font-size:11.5px;font-weight:700;color:var(--blue-700);margin-top:1px;}
+.gstep-body{padding:13px 14px;font-size:13.5px;line-height:1.55;}
+.gstep-body .glabel{font-weight:800;color:var(--blue-800);font-size:12px;text-transform:uppercase;letter-spacing:0.4px;}
+.gstep-def{color:var(--text-2);margin:4px 0 10px;}
+/* Obersatz / Rechtsfolge Rahmenkarten */
+.gframe{
+  border-left:3px solid var(--blue-700);background:var(--blue-50);
+  border-radius:0 8px 8px 0;padding:12px 15px;margin:12px 0;
+  font-size:14px;line-height:1.55;color:var(--text);
+}
+.gframe .gframe-tag{
+  display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:0.5px;
+  text-transform:uppercase;color:var(--blue-700);margin-bottom:4px;
+}
+
+/* ─────────── Normtext-Marker-Zuordnung (§-Passagen → TBM) ─────────── */
+.nmark{margin:16px 0;}
+.nmark-law{
+  background:#0F172A;border-radius:var(--radius-md);
+  padding:18px 20px;color:#E2E8F0;margin-bottom:16px;
+  font-size:15px;line-height:2.1;
+}
+.nmark-law .nlaw-title{
+  font-size:12px;font-weight:800;color:#BAE6FD;letter-spacing:0.6px;
+  text-transform:uppercase;margin-bottom:12px;line-height:1.4;
+}
+.nmark-law .nabs{font-style:italic;color:#F1F5F9;}
+.nmark-law .nsatz{color:#94A3B8;font-weight:800;font-style:normal;font-size:12px;margin:0 4px;}
+/* anklickbare Passage im Normtext */
+.npass{
+  font-style:normal;cursor:pointer;border-radius:6px;
+  padding:2px 7px;margin:0 1px;font-weight:700;
+  background:rgba(253,230,138,0.14);
+  border:1.5px dashed rgba(253,230,138,0.5);
+  color:#FEF3C7;transition:all 0.12s;white-space:normal;
+  display:inline;position:relative;
+}
+.npass:hover{background:rgba(253,230,138,0.28);border-style:solid;}
+.npass .npass-tag{
+  display:none;margin-left:6px;font-size:10.5px;font-weight:900;
+  letter-spacing:0.3px;padding:1px 6px;border-radius:6px;
+  background:#2563EB;color:#fff;font-style:normal;vertical-align:middle;
+}
+.npass.has-choice .npass-tag{display:inline-block;}
+.npass.has-choice{background:rgba(202,138,4,0.45);border-style:solid;border-color:#38BDF8;}
+.npass.correct{background:rgba(22,163,74,0.30) !important;border-color:#4ADE80 !important;color:#DCFCE7 !important;}
+.npass.correct .npass-tag{background:#16A34A;}
+.npass.wrong{background:rgba(220,38,38,0.30) !important;border-color:#F87171 !important;color:#FEE2E2 !important;}
+.npass.wrong .npass-tag{background:#DC2626;}
+/* Kategorie-Leiste (wie assign-cat, hier eigene Klasse) */
+.nmark-catbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.nmark-cat{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:9px 14px;background:#fff;font-family:inherit;
+  font-size:13px;font-weight:800;color:var(--text-2);cursor:pointer;
+  transition:all 0.15s;text-align:left;line-height:1.3;
+}
+.nmark-cat:hover{border-color:var(--blue-600);color:var(--blue-700);}
+.nmark-cat.active{background:var(--blue-700);color:#fff;border-color:var(--blue-700);}
+.nmark-cat .nc-sub{display:block;font-size:10.5px;font-weight:700;opacity:0.85;margin-top:1px;}
+.nmark-hint{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:10px;font-style:italic;}
+
+/* ─────────── 1.1.6: Brief, Schema, Halbzeit, Teil-Banner ─────────── */
+.fall-card.letter{border:1.5px solid var(--border);background:#fff;border-radius:var(--radius-md);
+  padding:14px 18px;margin:0 0 16px;font-size:14px;line-height:1.6;box-shadow:var(--shadow);}
+.letter-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--text-2);border-bottom:1px dashed var(--border);
+  padding-bottom:7px;margin-bottom:9px;}
+.schema{border:1.5px solid var(--blue-100);background:var(--blue-50);border-radius:var(--radius-md);
+  padding:14px 16px;margin:16px 0;}
+.schema-title{font-size:11.5px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;
+  color:var(--blue-800);margin-bottom:10px;}
+.schema-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.schema-item{background:#fff;border:1.5px solid var(--blue-400);border-radius:8px;
+  padding:6px 10px;font-weight:800;font-size:13px;color:var(--text);text-align:center;line-height:1.2;}
+.schema-item small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);}
+.schema-plus{font-weight:900;color:var(--blue-700);font-size:16px;}
+.schema-result{background:var(--blue-700);color:#fff;border-color:var(--blue-700);}
+.pause-card{display:flex;gap:14px;align-items:center;margin:18px 0 4px;
+  border:1.5px dashed var(--slate);border-radius:var(--radius-md);padding:14px 18px;
+  color:var(--slate);background:var(--slate-50);}
+.pause-title{font-weight:900;font-size:16px;}
+.pause-text{font-size:13.5px;color:var(--text-2);}
+.step-chip.halftime{border-style:dashed;}
+.part-banner{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px 18px;
+  border-radius:var(--radius-lg);background:var(--blue-grad);color:#fff;box-shadow:var(--shadow);}
+.part-tag{background:rgba(255,255,255,0.22);padding:3px 11px;border-radius:14px;
+  font-size:12px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;}
+.part-title{font-weight:900;font-size:17px;}
+
+/* ─────────── 1.1.7: Fallkarten-Raster ─────────── */
+.fall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0 6px;}
+.fall-card{border:1.5px solid var(--border);background:#fff;border-radius:var(--radius-md);padding:14px 16px;}
+.fall-card p{font-size:13.5px;margin:0;line-height:1.55;}
+.fall-card-tag{font-weight:900;font-size:12px;color:var(--blue-700);margin-bottom:5px;
+  text-transform:uppercase;letter-spacing:0.3px;}
+
+/* ─────────── 1.1.7: Quiz-Erklärung nach richtiger Antwort ─────────── */
+.quiz-explain{display:none;margin-top:6px;font-size:13px;line-height:1.5;color:var(--text-2);
+  padding:8px 12px;border-radius:6px;background:var(--slate-50);border-left:3px solid var(--slate);}
+.quiz-explain.show{display:block;}
+
+/* ─────────── 1.1.7: Druckleiste (nur Lehrkraft) ─────────── */
+.print-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--amber-bg);border:1.5px solid var(--amber-bd);border-radius:var(--radius-md);
+  padding:10px 14px;margin:0 0 18px;}
+body.version-b .print-bar{display:flex;}
+.print-bar-title{display:flex;align-items:center;gap:6px;font-weight:900;font-size:12px;
+  color:var(--amber-tx);text-transform:uppercase;letter-spacing:0.6px;}
+.print-check{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#78350F;cursor:pointer;}
+.print-check input{width:16px;height:16px;accent-color:var(--blue-700);}
+.btn-sm{padding:7px 12px;font-size:12px;}
+.print-bar-hint{flex-basis:100%;font-size:11.5px;color:#92400E;font-weight:600;}
+
+/* ─────────── 1.1.7: Druckfassung (#printRoot) ─────────── */
+#printRoot{display:none;}
+.p-doc{font-family:'Nunito',Arial,sans-serif;color:#000;font-size:11pt;line-height:1.45;}
+.p-doc h1{font-size:17pt;margin:4px 0 4px;color:#075985;}
+.p-doc .p-badge{font-size:9pt;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin:0;}
+.p-doc .p-hero{border:2px solid #0369A1;border-radius:10px;padding:10px 14px;margin-bottom:12px;}
+.p-doc .p-hero p{margin:4px 0;}
+.p-doc .p-step{margin:0 0 6px;}
+.p-doc .section{border:none;box-shadow:none;padding:0;margin:0 0 14px;animation:none;}
+.p-doc .section-head{border-bottom:2px solid #0369A1;margin:14px 0 8px;padding-bottom:4px;}
+.p-doc .section-num{background:#fff !important;color:#0369A1 !important;border:2px solid #0369A1;}
+.p-doc .section-meta{color:#555;}
+.p-doc .task{border:1px solid #999;margin:10px 0;page-break-inside:auto;}
+.p-doc .task-head{background:#fff;border-bottom:1px solid #999;padding:6px 10px;}
+.p-doc .task-icon{width:30px;height:30px;}
+.p-doc .task-icon svg{width:16px;height:16px;}
+.p-doc .task-body{padding:8px 10px;}
+.p-doc .info-box,.p-doc .gframe{background:#fff;border:1px solid #999;border-left:4px solid #0369A1;color:#000;}
+.p-doc .reflect{background:#fff;border:1px solid #999;}
+.p-doc .reflect-icon{display:none;}
+.p-doc .book-ref{background:#fff;border:1px dashed #999;}
+.p-doc .book-ref-title,.p-doc .book-ref-text{color:#000;}
+.p-doc .fall-card,.p-doc .fall-card.letter{box-shadow:none;border:1px solid #999;}
+.p-doc .gstep{border:1px solid #999;page-break-inside:avoid;}
+.p-doc .gstep-head{background:#fff;border-bottom:1px solid #999;}
+.p-doc .gstep-num{background:#fff;color:#0369A1;border:2px solid #0369A1;}
+.p-doc .p-norm{background:#fff;color:#000;border:1px solid #333;border-radius:8px;padding:10px 14px;margin:8px 0;line-height:1.7;}
+.p-doc .p-norm .nlaw-title{color:#0369A1;font-weight:800;font-size:9.5pt;text-transform:uppercase;margin:6px 0 2px;}
+.p-doc .p-norm .nsatz{font-weight:800;color:#555;margin-right:4px;}
+.p-doc .p-norm u{text-decoration:underline;text-decoration-thickness:1.5px;}
+.p-doc .p-norm sup{font-weight:900;color:#0369A1;}
+.p-doc .schema{background:#fff;border:1px solid #999;}
+.p-doc .schema-item{border:1px solid #666;}
+.p-doc .schema-result{background:#fff;color:#0369A1;border:2px solid #0369A1;}
+.p-doc .p-closing{border:2px solid #0369A1;border-radius:10px;padding:8px 14px;margin-top:12px;}
+.p-doc .p-closing h3{font-size:11pt;color:#0369A1;text-transform:uppercase;margin:2px 0 4px;}
+.p-doc .p-cats{margin:6px 0;font-size:10.5pt;}
+.p-doc .p-list{margin:4px 0 8px 22px;}
+.p-doc .p-list li{margin:5px 0;}
+.p-doc .p-blank{display:inline-block;min-width:150px;border-bottom:1px solid #000;}
+.p-doc .p-fill{font-weight:800;color:#166534;}
+.p-doc .p-opt{margin:3px 0 3px 10px;}
+.p-doc .p-lines{margin:6px 0 8px;}
+.p-doc .p-line{border-bottom:1px solid #888;height:24px;margin:0;}
+.p-doc .p-sol{border:1px solid #16A34A;border-left:4px solid #16A34A;padding:6px 10px;margin:6px 0;
+  background:#F0FDF4;font-size:10.5pt;}
+.p-doc .p-sol-tag{font-weight:900;color:#166534;text-transform:uppercase;font-size:9pt;display:block;}
+.p-doc .p-explain{font-size:10pt;color:#333;margin:2px 0 6px 10px;font-style:italic;}
+.p-doc a{color:#000;text-decoration:none;border:none;}
+.p-doc .p-foot{margin-top:16px;font-size:8.5pt;color:#666;border-top:1px solid #ccc;padding-top:4px;}
+.p-doc .p-h2{font-size:14pt;color:#075985;border-bottom:2px solid #0369A1;margin:18px 0 2px;padding-bottom:2px;}
+.p-doc .p-h3{font-size:11.5pt;margin:10px 0 0;}
+.p-doc .p-h4{font-size:11pt;margin:8px 0 2px;color:#075985;}
+.p-doc .p-meta{font-size:9pt;color:#666;margin:0 0 4px;font-weight:600;}
+.p-doc .p-item{margin:4px 0 4px 6px;}
+
+.p-doc .p-h2,.p-doc .p-h3,.p-doc .p-h4,.p-doc .p-meta,.p-doc .p-cats{page-break-after:avoid;break-after:avoid;}
+.p-doc .p-item{page-break-inside:avoid;break-inside:avoid;}
+
+/* ─────────── 1.1.8: Gesetzestext-Kasten (aus 1.1.6) ─────────── */
+.norm-box{background:#0F172A;border-radius:var(--radius-md);padding:18px 20px;color:#E2E8F0;
+  margin:14px 0;font-size:14px;line-height:1.65;}
+.norm-box .norm-title{font-size:12px;font-weight:800;color:#BAE6FD;letter-spacing:0.6px;
+  text-transform:uppercase;margin-bottom:8px;}
+.norm-box .norm-text{font-style:italic;color:#F1F5F9;}
+.norm-box .norm-text strong{color:#BAE6FD;font-style:normal;font-weight:800;}
+
+/* ─────────── 1.1.8: Differenzmethode (Balken) ─────────── */
+.diff-chart{margin:14px 0 18px;border:1.5px solid var(--blue-100);background:var(--blue-50);
+  border-radius:var(--radius-md);padding:14px 16px;}
+.diff-title{font-size:11.5px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;
+  color:var(--blue-800);margin-bottom:8px;}
+.dc-row{display:flex;align-items:center;gap:10px;margin:7px 0;}
+.dc-label{width:170px;flex-shrink:0;font-size:12.5px;font-weight:800;color:var(--text-2);line-height:1.25;}
+.dc-track{flex:1;display:flex;gap:2px;min-width:0;}
+.dc-bar{display:flex;align-items:center;justify-content:center;height:32px;border-radius:6px;
+  color:#fff;font-size:12px;font-weight:800;padding:0 6px;text-align:center;line-height:1.1;
+  overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.dc-a{background:var(--blue-700);}
+.dc-b{background:var(--blue-400);color:#0C4A6E;}
+.dc-c{background:#0d9488;min-width:52px;}
+@media (max-width:560px){
+  .dc-row{flex-direction:column;align-items:stretch;gap:3px;}
+  .dc-label{width:auto;}
+}
+
+/* ─────────── 1.1.8: Druckregeln für norm-box und Balken ─────────── */
+.p-doc .norm-box{background:#fff !important;color:#000;border:1px solid #999;border-left:4px solid #0369A1;box-shadow:none;}
+.p-doc .norm-box .norm-title{color:#0369A1;}
+.p-doc .norm-box .norm-text,.p-doc .norm-box .norm-text strong{color:#000;}
+.p-doc .diff-chart{background:#fff;border:1px solid #999;page-break-inside:avoid;}
+
+
+/* ─────────── 1.1.10: Verbraucher-Kennzeichnung, Neu-Kasten, Zusatzkarte ─────────── */
+.vgk-tag{display:inline-block;background:#FEF3C7;color:#78350F;border:1px solid #F59E0B;border-radius:6px;
+  font-size:11px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:1px 7px;margin-right:4px;vertical-align:1px;}
+.vgk-line{border-top:1px dashed var(--border);padding-top:8px;margin-top:8px;}
+.vgk-box{background:#FFFBEB;border:1px solid #FCD34D;border-left:4px solid #F59E0B;border-radius:var(--radius-md);
+  padding:12px 16px;margin:14px 0;font-size:15px;line-height:1.6;}
+.neu-box{border:2px dotted var(--blue-700);border-radius:var(--radius-md);padding:12px 16px;margin:18px 0;background:#fff;}
+.neu-head{font-weight:900;color:var(--blue-800);font-size:13px;letter-spacing:.3px;margin-bottom:4px;}
+.neu-box p{margin:0;}
+.zusatz-card{border:2px dashed #94A3B8;border-radius:var(--radius-lg,14px);padding:12px 14px 2px;margin:20px 0;background:#F8FAFC;}
+.zusatz-head{font-weight:900;color:#475569;font-size:13px;letter-spacing:.3px;margin-bottom:4px;}
+/* ─────────── 1.1.10: Systematik-Raster (Tafelbild) ─────────── */
+.sysgrid{border:2px solid var(--blue-700);border-radius:var(--radius-md);padding:12px;margin:20px 0;background:#fff;}
+.sys-top{background:var(--blue-700);color:#fff;font-weight:800;text-align:center;border-radius:8px;padding:8px 10px;font-size:15px;}
+.sys-label{font-size:12px;font-weight:900;color:var(--blue-800);text-transform:uppercase;letter-spacing:.5px;margin:10px 2px 6px;}
+.sys-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.sys-col{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:8px;padding:8px 10px;}
+.sys-h{font-weight:900;color:var(--blue-800);font-size:14px;}
+.sys-sub{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:4px;}
+.sys-col ul{margin:0;padding-left:16px;font-size:13px;line-height:1.45;}
+.sys-row{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:14px;text-align:center;}
+@media (max-width:700px){.sys-cols{grid-template-columns:1fr;}}
+/* ─────────── 1.1.10: Im BGB anstreichen ─────────── */
+.bgb-mark{border:1px solid var(--border);border-left:4px solid #334155;border-radius:var(--radius-md);background:#fff;
+  padding:14px 16px;margin:20px 0;box-shadow:var(--shadow);}
+.bm-head{display:flex;align-items:center;gap:8px;font-weight:900;color:#334155;font-size:15px;margin-bottom:4px;}
+.bm-intro{font-size:13px;color:var(--text-2);margin-bottom:8px;}
+.bm-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-top:1px solid #EEF2F6;}
+.bm-norm{font-weight:900;color:#334155;font-size:13px;}
+.bm-text{font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.6;color:#1F2937;}
+.bm-text u,.bm-u{text-decoration:none;border-bottom:2px solid #334155;padding-bottom:1px;}
+.bm-rule{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic;}
+@media (max-width:600px){.bm-row{grid-template-columns:1fr;gap:2px;}}
+/* Druckfassung */
+.p-doc .p-part{font-size:15pt;font-weight:900;color:#075985;border:2px solid #0369A1;border-radius:8px;padding:6px 12px;margin:20px 0 6px;page-break-after:avoid;break-after:avoid;}
+.p-doc .vgk-box,.p-doc .neu-box,.p-doc .zusatz-card,.p-doc .bgb-mark,.p-doc .sysgrid{background:#fff;box-shadow:none;page-break-inside:avoid;break-inside:avoid;}
+.p-doc .sys-top{background:#fff;color:#000;border:1.5px solid #0369A1;}
+.p-doc .sys-col,.p-doc .sys-row{background:#fff;border:1px solid #999;}
+.p-doc .vgk-tag{background:#fff;border:1px solid #000;color:#000;}
+
+/* === 1.1.14: Chatverlauf (Einstieg) === */
+.chat-card{border:1.5px solid var(--border);border-radius:var(--radius-md);background:#fff;margin:14px 0 18px;overflow:hidden;box-shadow:var(--shadow);}
+.chat-top{background:var(--blue-700);color:#fff;font-weight:800;font-size:13px;padding:9px 14px;display:flex;align-items:center;gap:8px;}
+.chat-dot{width:9px;height:9px;border-radius:50%;background:#BAE6FD;flex-shrink:0;}
+.chat-msg{max-width:82%;margin:10px 14px;padding:8px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;}
+.chat-msg.me{margin-left:auto;background:var(--blue-100);border-bottom-right-radius:4px;}
+.chat-msg.bot{background:#F1F5F9;border-bottom-left-radius:4px;}
+.chat-who{font-size:11.5px;font-weight:900;color:var(--text-2);margin-bottom:2px;}
+.chat-msg.me .chat-who{color:var(--blue-800);}
+@media (max-width:640px){ .chat-msg{max-width:92%;margin:8px 10px;} }
+.p-doc .chat-card{box-shadow:none;border:1px solid #999;border-left:4px solid #0369A1;border-radius:0;}
+.p-doc .chat-top{background:#fff;color:#000;border-bottom:1px solid #ccc;padding:4px 10px;}
+.p-doc .chat-dot{display:none;}
+.p-doc .chat-msg{display:block;max-width:none;margin:3px 10px;padding:2px 0;background:#fff;border-radius:0;font-size:10pt;}
+.p-doc .chat-who{display:inline;font-size:10pt;color:#000;margin-right:4px;}
+
+/* === Kompetenzcheck: Aufgabe im Prüfungsformat + Überblickstabelle (aus SA-Übung) === */
+.sa-task{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--blue-700);
+  border-radius:var(--radius-md);padding:12px 16px;margin:12px 0;font-size:14.5px;line-height:1.5;}
+.sa-nr{flex-shrink:0;font-weight:900;color:#fff;background:var(--blue-700);border-radius:6px;padding:1px 9px;font-size:13px;margin-top:1px;}
+.sa-text{flex:1;font-weight:700;}
+.ov-wrap{margin:18px 0;overflow-x:auto;}
+.be-title{font-weight:900;color:var(--blue-800);font-size:14px;margin-bottom:6px;}
+.be-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;}
+.be-table th,.be-table td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top;}
+.be-table th{background:var(--blue-50);color:var(--blue-800);font-weight:800;}
+.be-table td:first-child{font-weight:800;color:var(--blue-800);}
+@media(max-width:600px){ .sa-task{flex-wrap:wrap;} .be-table{font-size:12px;} }
+.p-doc .sa-task{border:1.5px solid #0369A1;break-inside:avoid;page-break-inside:avoid;}
+.p-doc .sa-nr{background:#fff;color:#0369A1;border:1.5px solid #0369A1;}
+.p-doc .be-table th{background:#fff;}
+.p-doc .be-table th,.p-doc .be-table td{border:1px solid #999;font-size:9.5pt;}
+.p-doc .ov-wrap{break-inside:avoid;page-break-inside:avoid;}
+</style>
+<style>
+/* ─────────── 1.1.12: Hörszene, Transkript, AGB-Karte ─────────── */
+.audio-card{display:flex;gap:16px;align-items:flex-start;border:1.5px solid var(--border);border-radius:var(--radius-md);
+  background:#fff;padding:14px;margin:14px 0;}
+.audio-img{width:42%;max-width:340px;border-radius:10px;object-fit:cover;display:block;}
+.audio-body{flex:1;min-width:0;}
+.audio-player{width:100%;margin:6px 0 10px;}
+.transcript{border:1px solid var(--blue-100);background:var(--blue-50);border-radius:8px;padding:8px 12px;margin:10px 0;}
+.transcript summary{cursor:pointer;font-weight:800;color:var(--blue-800);font-size:14px;}
+.tr-line{font-size:14px;margin:6px 0;line-height:1.5;}
+.tr-who{font-weight:900;}
+.tr-k .tr-who{color:#9D174D;}
+.tr-h .tr-who{color:var(--blue-800);}
+.agb-card p{margin:0 0 6px;}
+.case-img{display:block;width:100%;max-width:560px;margin:12px auto;border-radius:10px;}
+@media (max-width:640px){ .audio-card{flex-direction:column;} .audio-img{width:100%;max-width:none;} }
+.p-doc .p-transcript{border:1px solid #999;border-left:4px solid #0369A1;padding:6px 10px;margin:6px 0;}
+.p-doc .tr-line{font-size:10pt;margin:3px 0;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<header class="topbar">
+  <a href="index.html" class="topbar-logo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M5 12h14M5 12l5-5M5 12l5 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>WR <span class="ovr">&amp; Recht</span></span>
+  </a>
+  <div class="topbar-chip">Q13 · KC 1.1</div>
+  <button id="teacherBtn" class="btn-teacher" onclick="toggleTeacher()">Lehrkraft</button>
+</header>
+
+<!-- ═══════════════ PROGRESS ═══════════════ -->
+<nav class="progress" aria-label="Stundenverlauf">
+  <div class="step-chip active" data-step="1" onclick="goStep(1)"><span class="n">1</span>Warm-up</div>
+  <div class="step-chip" data-step="2" onclick="goStep(2)"><span class="n">2</span>Gutachten</div>
+  <div class="step-chip" data-step="3" onclick="goStep(3)"><span class="n">3</span>Beratungsfälle</div>
+  <div class="step-chip" data-step="4" onclick="goStep(4)"><span class="n">4</span>Austausch</div>
+  <div class="step-chip" data-step="5" onclick="goStep(5)"><span class="n">5</span>Zusatz</div>
+  <div class="step-chip teacher-only" data-step="6" onclick="goStep(6)"><span class="n">6</span>Erklärfragen</div>
+</nav>
+
+<main>
+
+<!-- ═══════════════ DRUCKLEISTE (nur Lehrkraft) ═══════════════ -->
+<div class="print-bar">
+  <div class="print-bar-title">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Druckfassung der Stunde
+  </div>
+  <label class="print-check"><input type="checkbox" id="printWithSol"> mit Musterlösungen</label>
+  <button class="btn btn-secondary btn-sm" onclick="printLesson()">Drucken / PDF</button>
+  <button class="btn btn-secondary btn-sm" onclick="downloadWord()">Als Word herunterladen</button>
+  <span class="print-bar-hint">Alle Steps untereinander, Übungen als Schreib- und Ankreuzflächen. Lehrkraft-Hinweise und Abfrage sind nicht enthalten.</span>
+</div>
+
+<!-- ═══════════════ STEP 1 · WARM-UP (S. 83 AUFGABE 1) ═══════════════ -->
+<section class="step active" id="step-1">
+
+<div class="hero">
+  <span class="hero-badge">LB 1 Recht · 1.1 Zivilrecht · Stunde 18 · Kompetenzcheck</span>
+  <h1>Kompetenzcheck: Leistungsstörungen beim Kauf prüfen und beraten</h1>
+  <p class="hero-sub">Ein Gutachten von vorne bis hinten, zwei Beratungsfälle – und am Ende der Überblick über alles, was du in diesem Lernbereich gelernt hast.</p>
+
+  <div class="hero-grid">
+    <div class="hero-box">
+      <div class="hero-box-title">Das kannst du danach</div>
+      <div class="hero-box-text">
+        Du ordnest Probleme beim Kauf der richtigen <strong>Leistungsstörung</strong> zu, prüfst einen
+        <strong>Schadensersatzanspruch im Gutachtenstil</strong> und berätst Käufer <strong>rechtlich fundiert</strong>
+        in einer E-Mail oder einem Beschwerdebrief.
+      </div>
+    </div>
+    <div class="hero-box">
+      <div class="hero-box-title">Warum relevant?</div>
+      <div class="hero-box-text">
+        Genau diese Aufgabenformate – Gutachten, Beratung, Beurteilung – kommen im Abitur. Heute siehst du, wo du
+        sicher bist und wo du noch üben solltest.
+      </div>
+    </div>
+  </div>
+</div><section class="section" id="step1">
+  <header class="section-head">
+    <div class="section-num">1</div>
+    <div>
+      <div class="section-title">Warm-up: Was kann beim Kauf alles schiefgehen?</div>
+      <div class="section-meta">Einzelarbeit</div>
+    </div>
+  </header>
+
+  <div class="fall-card">
+    <div class="fall-card-tag">Ein Tablet – sieben Situationen</div>
+    <p>Lara kauft bei einem Elektronikhändler ein Tablet. Was alles schiefgehen kann – oder auch nicht:</p>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 1 · Welche Leistungsstörung liegt vor?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Gib einen Überblick:</strong> Ordne jede Situation zu.</p>
+      <div class="assign" data-assign="a1">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="V">verspätete Leistung</button>
+          <button class="assign-cat" data-cat="M">mangelhafte Leistung</button>
+          <button class="assign-cat" data-cat="U">Unmöglichkeit</button>
+          <button class="assign-cat" data-cat="N">Nebenpflichtverletzung</button>
+          <button class="assign-cat" data-cat="Z">Zahlungsverzug</button>
+          <button class="assign-cat" data-cat="K">keine Leistungsstörung</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="V"><span class="ai-key">a</span><span class="ai-text">Das Tablet kommt erst zehn Tage nach dem fest vereinbarten Liefertermin.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="M"><span class="ai-key">b</span><span class="ai-text">Zwei Wochen nach der Lieferung lädt der Akku nicht mehr.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="U"><span class="ai-key">c</span><span class="ai-text">Lara hat ein Einzelstück aus der Ausstellung gekauft; es wird vor der Übergabe im Laden gestohlen.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="Z"><span class="ai-key">d</span><span class="ai-text">Das Tablet ist einwandfrei, aber Lara überweist den Kaufpreis trotz Mahnung nicht.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="N"><span class="ai-key">e</span><span class="ai-text">Der Lieferant des Händlers stößt beim Hereintragen eine Vase in Laras Flur um.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="K"><span class="ai-key">f</span><span class="ai-text">Lara hat online bestellt; das Tablet ist einwandfrei, aber die Farbe gefällt ihr nicht.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="M"><span class="ai-key">g</span><span class="ai-text">Statt des bestellten Modells mit 256 GB wird eines mit 128 GB geliefert.</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="15" stroke="#E53935" stroke-width="2.5" fill="none"/><path d="M14 14c0-2.761 2.239-5 5-5s5 2.239 5 5c0 2-1.5 3-3 4s-2 2.5-2 3.5" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="28" r="1.8" fill="#E53935"/></svg></div>
+      <div>
+        <div class="task-title">Kurz gefragt</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Quiz</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <div class="quiz-q">
+        <div class="quiz-prompt">Für welche Rechte muss der Verkäufer die Pflichtverletzung zu vertreten haben?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Nur für Schadensersatz – Rücktritt und Minderung gibt es auch ohne Verschulden.</button>
+          <button class="quiz-opt" data-correct="0">Für alle Rechte – ohne Verschulden des Verkäufers hat der Käufer keine Rechte.</button>
+          <button class="quiz-opt" data-correct="0">Nur für den Rücktritt – Schadensersatz gibt es auch ohne Verschulden.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Vertretenmüssen (Vorsatz oder Fahrlässigkeit, §&nbsp;276) ist nur Voraussetzung für <strong>Schadensersatz</strong> und Aufwendungsersatz – es wird vermutet (§&nbsp;280 I S.&nbsp;2). Nacherfüllung, Rücktritt und Minderung setzen kein Verschulden voraus. Und bei f) hilft Lara kein Gewährleistungsrecht, sondern der <strong>Widerruf</strong> (1.1.14).</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+    </div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">Eigene Situationen zu Aufgabe 1 „Überblick über mögliche Leistungsstörungen am Beispiel eines Tablet-Kaufs“: TB S.&nbsp;83</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Hinweise Warm-up (AL S. 83, Aufg. 1)</div>
+    <span class="tn-time">Zeitrahmen: ca. 5 Min.</span>
+    <ul>
+      <li>AL nennt vier Fälle (verspätet, Akku, nicht mehr lieferbar, Zahlung). <strong>Ergänzt:</strong> Nebenpflichtverletzung (1.1.5) und Widerruf als „keine Leistungsstörung“ (1.1.14); g) Abweichung von der vereinbarten Beschaffenheit (§&nbsp;434 II) bzw. Falschlieferung (§&nbsp;434 V) – jedenfalls Mangel (1.1.10).</li>
+      <li>c) bewusst als Einzelstück: Das AL-Beispiel „Modell endgültig nicht mehr lieferbar“ ist bei einer Gattungsschuld nicht ohne Weiteres Unmöglichkeit (Beschaffungsrisiko, §&nbsp;276 I).</li>
+      <li>Schnell im Plenum auflösen, Unsicherheiten notieren – sie zeigen, was vor dem Abitur noch wiederholt werden muss.</li>
+    </ul>
+  </div>
+</section>
+<nav class="nav-btns end">
+  <button class="btn btn-primary" onclick="goStep(2)">Weiter: Das Gutachten →</button>
+</nav>
+
+</section><!-- /step-1 -->
+
+<!-- ═══════════════ STEP 2 · GUTACHTEN (M1 · S. 82 AUFGABE 1) ═══════════════ -->
+<section class="step" id="step-2">
+<section class="section" id="step2">
+  <header class="section-head">
+    <div class="section-num">2</div>
+    <div>
+      <div class="section-title">Das Gutachten: Muss Frau Hahn die Mietkosten zahlen?</div>
+      <div class="section-meta">Einzelarbeit · Gutachtenstil</div>
+    </div>
+  </header>
+
+  <div class="fall-card letter">
+    <div class="fall-card-tag">M1 · Gespann mit Hindernissen</div>
+    <p>Moritz Kern plant mit seinem Bruder eine zweiwöchige <strong>Alpentour mit einem Motorrad-Gespann</strong>
+    (Motorrad mit Beiwagen). Auf einer Kleinanzeigen-Plattform entdeckt er das Angebot von <strong>Ingrid Hahn</strong>: ein
+    liebevoll restauriertes Oldtimer-Gespann, Baujahr 1971, für <strong>14.500&nbsp;€</strong>. Frau Hahn verkauft privat; vergleichbare
+    Gespanne kosten rund 16.000&nbsp;€. Moritz ist sofort überzeugt.</p>
+    <p>Die beiden vereinbaren: Frau Hahn stellt das Gespann am <strong>Samstag, 01.08.2026, um 9&nbsp;Uhr</strong> vor ihrer Garage zur
+    Abholung bereit. Moritz will von dort direkt losfahren. Den Kaufpreis überweist er vorab.</p>
+    <p>Am 01.08. steht Moritz vor einer leeren Garage. Niemand öffnet, Frau Hahn ist telefonisch nicht zu erreichen. Nach zwei
+    Stunden gibt Moritz auf und mietet bei einem Verleih ein <strong>vergleichbares Gespann</strong> für 14 Tage – Kosten:
+    <strong>1.400&nbsp;€</strong>.</p>
+    <p>Was Moritz nicht weiß: Frau Hahn hatte das Gespann am Vorabend in der <strong>Feuerwehrzufahrt</strong> vor ihrem Haus
+    abgestellt. In der Nacht wurde es <strong>abgeschleppt</strong>. Drei Wochen später übergibt sie es. Moritz verlangt von ihr
+    die <strong>1.400&nbsp;€</strong> Mietkosten.</p>
+  </div>
+  <div class="sa-task"><span class="sa-nr">1</span><span class="sa-text">Prüfen Sie im Gutachtenstil, ob Moritz von Frau Hahn Ersatz der Mietkosten in Höhe von 1.400&nbsp;€ verlangen kann!</span></div>
+  <div class="schema">
+    <div class="schema-title">Prüfschema · Schadensersatz neben der Leistung wegen Verzugs (§§&nbsp;280 I, II, 286 BGB)</div>
+    <div class="schema-row">
+      <span class="schema-item">I. Schuldverhältnis<small>§&nbsp;433</small></span><span class="schema-plus">+</span>
+      <span class="schema-item">II. Pflichtverletzung<small>Nichtleistung trotz Möglichkeit und Fälligkeit</small></span><span class="schema-plus">+</span>
+      <span class="schema-item">III. Mahnung<small>oder entbehrlich §&nbsp;286 II</small></span><span class="schema-plus">+</span>
+      <span class="schema-item">IV. Vertretenmüssen<small>vermutet §§&nbsp;280 I S.&nbsp;2, 286 IV</small></span><span class="schema-plus">+</span>
+      <span class="schema-item">V. kausaler Schaden<small>§§&nbsp;249 ff.</small></span><span class="schema-plus">=</span>
+      <span class="schema-item schema-result">Anspruch</span>
+    </div>
+  </div>
+  <div class="info-box"><strong>Gutachtenstil in vier Schritten:</strong> <strong>Obersatz</strong> (Konjunktiv: „könnte … haben“) →
+  <strong>Definition</strong> (was verlangt das Merkmal?) → <strong>Subsumtion</strong> (Sachverhalt unter die Definition) →
+  <strong>Zwischenergebnis</strong> („… liegt vor“). Am Ende das <strong>Ergebnis</strong> im Indikativ.</div>
+  <p style="margin-top:14px;">Schreib das Gutachten Schritt für Schritt. Erst wenn dein Text lang genug ist und die
+  Kernbegriffe enthält, kannst du die Musterlösung öffnen und vergleichen.</p>
+  <div class="gstep">
+    <div class="gstep-head">
+      <div class="gstep-num">OS</div>
+      <div class="gstep-title">Obersatz<span class="gnorm">Wer will was von wem woraus?</span></div>
+    </div>
+    <div class="gstep-body">
+      <span class="glabel">Obersatz – <em>jetzt du!</em></span>
+      <p style="font-size:13.5px;margin:4px 0 8px;">Konjunktiv! Anspruchsteller, Anspruchsgegner, Ziel, Anspruchsgrundlage.</p>
+      <textarea class="answer-area gate-input" rows="2"
+        data-min-words="15"
+        data-keywords="moritz, hahn, koennte, anspruch, schadensersatz, neben der leistung, mietkosten, 1 400, 280, 286"
+        data-required="5"
+        placeholder="Moritz könnte gegen … einen Anspruch auf … in Höhe von … aus §§ … haben."></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 15 Wörter · 0 von 5 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Moritz</strong> <strong>könnte</strong> gegen Ingrid <strong>Hahn</strong> einen <strong>Anspruch</strong> auf Ersatz der
+        <strong>Mietkosten</strong> in Höhe von <strong>1.400</strong>&nbsp;€ als <strong>Schadensersatz neben der Leistung</strong>
+        (Verzögerungsschaden) aus §§&nbsp;<strong>280</strong> I, II, <strong>286</strong> BGB haben.
+      </div>
+    </div>
+  </div>
+  <div class="gstep">
+    <div class="gstep-head">
+      <div class="gstep-num">I</div>
+      <div class="gstep-title">Schuldverhältnis<span class="gnorm">§&nbsp;280 I S.&nbsp;1 BGB → wirksamer Kaufvertrag (§&nbsp;433 BGB)</span></div>
+    </div>
+    <div class="gstep-body">
+      <span class="glabel">Muster</span>
+      <div class="gstep-def" style="margin-bottom:0;">Es müsste ein Schuldverhältnis bestehen. Dieses könnte durch einen Kaufvertrag begründet sein, der durch zwei übereinstimmende Willenserklärungen (Antrag und Annahme) zustande kommt. Moritz und Frau Hahn haben sich über den Kauf des Gespanns für 14.500&nbsp;€ geeinigt. Ein wirksamer Kaufvertrag liegt vor. ✔ Schuldverhältnis (+)</div>
+    </div>
+  </div>
+  <div class="gstep">
+    <div class="gstep-head">
+      <div class="gstep-num">II</div>
+      <div class="gstep-title">Pflichtverletzung<span class="gnorm">Nichtleistung trotz Möglichkeit und Fälligkeit (§§&nbsp;286 I S.&nbsp;1, 271 BGB)</span></div>
+    </div>
+    <div class="gstep-body">
+      <span class="glabel">Definition</span>
+      <div class="gstep-def">Darüber hinaus müsste eine Pflichtverletzung vorliegen. Diese könnte in der Verzögerung der Leistung liegen, d.&nbsp;h. in der Nichtleistung trotz Möglichkeit und Fälligkeit.</div>
+      <span class="glabel">Subsumtion – <em>jetzt du!</em></span>
+      <p style="font-size:13.5px;margin:4px 0 8px;">Wozu ist Frau Hahn verpflichtet? Hat sie am 01.08. geleistet? War die Leistung noch möglich – und wann war sie fällig?</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="30"
+        data-keywords="433, uebergeben, uebereignen, nicht, moeglich, faellig, 01 08, vereinbart, vereinbarung, 271, verzoegerung, pflichtverletzung"
+        data-required="5"
+        placeholder="Frau Hahn ist verpflichtet, … Am 01.08. hat sie … Die Leistung war noch möglich, weil … Fällig war sie …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 30 Wörter · 0 von 5 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        Frau Hahn ist aus dem Kaufvertrag (§&nbsp;<strong>433</strong> I S.&nbsp;1 BGB) verpflichtet, Moritz das Gespann zu
+        <strong>übergeben</strong> und zu <strong>übereignen</strong>. Laut <strong>Vereinbarung</strong> sollte das am
+        <strong>01.08.</strong> um 9&nbsp;Uhr geschehen; damit war die Leistung zu diesem Zeitpunkt <strong>fällig</strong>
+        (§&nbsp;<strong>271</strong> BGB). Frau Hahn hat <strong>nicht</strong> geleistet. Die Leistung war weiterhin
+        <strong>möglich</strong> – das Gespann stand nur beim Abschleppdienst und wurde später übergeben. Es liegt eine
+        <strong>Verzögerung</strong> der Leistung und damit eine Pflichtverletzung vor. ✔ <strong>Pflichtverletzung</strong> (+)
+      </div>
+    </div>
+  </div>
+  <div class="gstep">
+    <div class="gstep-head">
+      <div class="gstep-num">III</div>
+      <div class="gstep-title">Mahnung<span class="gnorm">§&nbsp;286 I S.&nbsp;1 BGB oder Entbehrlichkeit (§&nbsp;286 II BGB)</span></div>
+    </div>
+    <div class="gstep-body">
+      <span class="glabel">Definition</span>
+      <div class="gstep-def">Als zusätzliche Voraussetzung des Verzugs müsste eine Mahnung vorliegen oder entbehrlich sein. Eine Mahnung ist die eindeutige und bestimmte Aufforderung an den Schuldner, die geschuldete Leistung zu erbringen.</div>
+      <span class="glabel">Subsumtion – <em>jetzt du!</em></span>
+      <p style="font-size:13.5px;margin:4px 0 8px;">Hat Moritz gemahnt? Wenn nicht: Brauchte er das überhaupt?</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="25"
+        data-keywords="mahnung, gemahnt, nicht, erreicht, entbehrlich, 286, kalender, datum, 01 08, nr 1, bestimmt"
+        data-required="4"
+        placeholder="Moritz hat Frau Hahn nicht … Die Mahnung könnte aber entbehrlich sein, weil …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 25 Wörter · 0 von 4 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        Moritz hat Frau Hahn <strong>nicht gemahnt</strong> – er hat sie gar nicht <strong>erreicht</strong>. Die Mahnung
+        könnte aber <strong>entbehrlich</strong> sein. Nach §&nbsp;<strong>286</strong> II <strong>Nr.&nbsp;1</strong> BGB bedarf es keiner
+        Mahnung, wenn für die Leistung eine Zeit nach dem <strong>Kalender bestimmt</strong> ist. Die Übergabe war für den
+        <strong>01.08.</strong> vereinbart. Die Mahnung war daher entbehrlich; Frau Hahn befand sich ab dem 01.08. im Verzug.
+        ✔ Mahnung entbehrlich (+)
+      </div>
+    </div>
+  </div>
+  <div class="gstep">
+    <div class="gstep-head">
+      <div class="gstep-num">IV</div>
+      <div class="gstep-title">Vertretenmüssen<span class="gnorm">§§&nbsp;280 I S.&nbsp;2, 286 IV, 276 BGB</span></div>
+    </div>
+    <div class="gstep-body">
+      <span class="glabel">Definition</span>
+      <div class="gstep-def">Außerdem müsste Frau Hahn die Verzögerung zu vertreten haben. Das wird vermutet (§§&nbsp;280 I S.&nbsp;2, 286 IV BGB). Der Schuldner hat Vorsatz und Fahrlässigkeit zu vertreten (§&nbsp;276 I S.&nbsp;1 BGB). Fahrlässig handelt, wer die im Verkehr erforderliche Sorgfalt außer Acht lässt (§&nbsp;276 II BGB).</div>
+      <span class="glabel">Subsumtion – <em>jetzt du!</em></span>
+      <p style="font-size:13.5px;margin:4px 0 8px;">Wollte Frau Hahn verspätet leisten? Wenn nicht: Hätte sie das Problem vorhersehen und vermeiden können?</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="30"
+        data-keywords="vorsatz, ausgeschlossen, fahrlaessig, fahrlaessigkeit, sorgfalt, feuerwehrzufahrt, abgeschleppt, vorhersehbar, vermeiden, 276, vermutet, vertreten"
+        data-required="5"
+        placeholder="Vorsatz ist …, weil … Frau Hahn könnte aber fahrlässig gehandelt haben: …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 30 Wörter · 0 von 5 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Vorsatz</strong> ist <strong>ausgeschlossen</strong>: Frau Hahn wollte das Gespann rechtzeitig bereitstellen.
+        Sie könnte aber <strong>fahrlässig</strong> gehandelt haben. Wer ein Fahrzeug in einer <strong>Feuerwehrzufahrt</strong>
+        abstellt, muss damit rechnen, dass es <strong>abgeschleppt</strong> wird – das war <strong>vorhersehbar</strong> und leicht zu
+        <strong>vermeiden</strong>. Gerade am Abend vor der vereinbarten Übergabe hat sie damit die im Verkehr erforderliche
+        <strong>Sorgfalt</strong> außer Acht gelassen (§&nbsp;<strong>276</strong> II BGB). Die <strong>vermutet</strong>e Verantwortlichkeit
+        kann sie nicht widerlegen. ✔ Vertretenmüssen (+)
+      </div>
+    </div>
+  </div>
+  <div class="gstep">
+    <div class="gstep-head">
+      <div class="gstep-num">V</div>
+      <div class="gstep-title">Kausaler Schaden<span class="gnorm">§§&nbsp;280 I S.&nbsp;1, 249 I BGB</span></div>
+    </div>
+    <div class="gstep-body">
+      <span class="glabel">Definition</span>
+      <div class="gstep-def">Schließlich müsste Moritz durch den Verzug ein ersatzfähiger Schaden entstanden sein. Er ist so zu stellen, wie er ohne den Verzug stünde (§&nbsp;249 I BGB, Differenzhypothese).</div>
+      <span class="glabel">Subsumtion – <em>jetzt du!</em></span>
+      <p style="font-size:13.5px;margin:4px 0 8px;">Wäre der Schaden auch bei rechtzeitiger Leistung entstanden? Muss sich Moritz etwas anrechnen lassen?</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="25"
+        data-keywords="schaden, mietkosten, 1 400, kausal, rechtzeitig, geleistet, haette, 249, vorteil, erspart, abnutzung, vergleichbar"
+        data-required="4"
+        placeholder="Hätte Frau Hahn rechtzeitig …, dann … Moritz muss sich aber …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 25 Wörter · 0 von 4 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        Hätte Frau Hahn <strong>rechtzeitig</strong> <strong>geleistet</strong>, wäre Moritz mit dem eigenen Gespann losgefahren und
+        <strong>hätte</strong> keine <strong>Mietkosten</strong> gehabt. Die <strong>1.400</strong>&nbsp;€ sind also <strong>kausal</strong>
+        durch den Verzug entstanden (§&nbsp;<strong>249</strong> I BGB). Das Mietgespann war <strong>vergleichbar</strong>, die Kosten sind
+        angemessen. Nach dem Gedanken der <strong>Vorteil</strong>sanrechnung muss sich Moritz aber anrechnen lassen, was er sich
+        <strong>erspart</strong> hat – etwa die <strong>Abnutzung</strong> seines eigenen Gespanns auf der Tour. Ein solcher Abzug
+        wäre gering. ✔ Schaden (+)
+      </div>
+    </div>
+  </div>
+  <div class="gstep">
+    <div class="gstep-head">
+      <div class="gstep-num">E</div>
+      <div class="gstep-title">Ergebnis<span class="gnorm">im Indikativ</span></div>
+    </div>
+    <div class="gstep-body">
+      <span class="glabel">Ergebnis – <em>jetzt du!</em></span>
+      <textarea class="answer-area gate-input" rows="2"
+        data-min-words="12"
+        data-keywords="moritz, hahn, kann, verlangen, anspruch, 1 400, 280, 286"
+        data-required="4"
+        placeholder="Moritz kann von …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 12 Wörter · 0 von 4 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Moritz</strong> <strong>kann</strong> von Frau <strong>Hahn</strong> Ersatz der Mietkosten in Höhe von
+        <strong>1.400</strong>&nbsp;€ (abzüglich ersparter Aufwendungen) aus §§&nbsp;<strong>280</strong> I, II, <strong>286</strong> BGB
+        <strong>verlangen</strong>. Sein Anspruch auf das Gespann selbst bleibt daneben bestehen.
+      </div>
+    </div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">Eigener Fall in Anlehnung an M1 „Cabriokauf mit Hindernissen“: TB S.&nbsp;80 · Aufgabe 1: TB S.&nbsp;82 · Tafelbild Kompetenzcheck · M2 (Lösung im Jurastudium) und Aufgabe 2 → Zusatz in Step&nbsp;5</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Lösung &amp; Korrekturen Gutachten (Tafelbild Kompetenzcheck, AL S. 82)</div>
+    <span class="tn-time">Zeitrahmen: ca. 20 Min.</span>
+    <ul>
+      <li><strong>Verfremdung:</strong> Moritz Kern / Oldtimer-Gespann 14.500&nbsp;€ / Ingrid Hahn (privat) / Feuerwehrzufahrt / Mietgespann 1.400&nbsp;€ = K / Oldtimer-Cabrio 180.000&nbsp;€ / V / absolutes Halteverbot / Mietwagen 4.000&nbsp;€ (M1). Gleiche Struktur: kalendermäßig bestimmte Leistungszeit, Vorauszahlung, Abschleppen, Ersatzmiete.</li>
+      <li><strong>Korrektur Tafelbild II:</strong> Fälligkeit über „§§&nbsp;286 I S.&nbsp;1, 271, <strong>475 I</strong>“ – §&nbsp;475 I gilt nur beim Verbrauchsgüterkauf. V (bzw. Frau Hahn) verkauft privat (Inserat, Privathaus) → kein VGK; die Fälligkeit ergibt sich aus der Vereinbarung (§&nbsp;271). In unserem Fall ausdrücklich „verkauft privat“.</li>
+      <li><strong>Ergänzung Tafelbild V:</strong> Vorteilsanrechnung (ersparte Eigenaufwendungen, so auch M2 im Buch, Punkt 6) und Angemessenheit/Vergleichbarkeit des Ersatzfahrzeugs (Schadensminderung, §&nbsp;254) fehlen im Tafelbild. In der Musterlösung ergänzt, für die volle Punktzahl nicht zwingend.</li>
+      <li><strong>Hinweis M2 (Buch) Punkt 4:</strong> „Für die Kosten der <em>Ersatzbeschaffung</em> kommt SE neben der Leistung in Betracht“ ist begrifflich unglücklich – Ersatzbeschaffung (Deckungskauf) wäre SE <em>statt</em> der Leistung; gemeint ist die Ersatz<em>miete</em>.</li>
+      <li>Reihenfolge wie Tafelbild/SA-Übung (Pflichtverletzung → Mahnung → Vertretenmüssen → Schaden). Wenn die Zeit knapp wird: OS + II + III in der Stunde, IV + V + Ergebnis als Hausaufgabe.</li>
+    </ul>
+  </div>
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(1)">← Zurück</button>
+  <button class="btn btn-primary" onclick="goStep(3)">Weiter: Zwei Beratungsfälle →</button>
+</nav>
+
+</section><!-- /step-2 -->
+
+<!-- ═══════════════ STEP 3 · FALLVERTIEFUNG ARBEITSTEILIG (S. 83 · AUFGABEN 2–5) ═══════════════ -->
+<section class="step" id="step-3">
+<section class="section" id="step3">
+  <header class="section-head">
+    <div class="section-num">3</div>
+    <div>
+      <div class="section-title">Zwei Beratungsfälle – arbeitsteilig</div>
+      <div class="section-meta">Gruppe A: Einzel- und Partnerarbeit · Gruppe B: Gruppen- und Einzelarbeit</div>
+    </div>
+  </header>
+
+  <div class="info-box"><strong>Arbeitsteilig:</strong> Die eine Hälfte der Klasse bearbeitet <strong>Fall A (Emily)</strong>, die
+  andere <strong>Fall B (Noah)</strong>. In Step&nbsp;4 erklärt ihr euch die Fälle gegenseitig.</div>
+  <div class="fall-grid">
+    <div class="fall-card">
+      <div class="fall-card-tag">Fall A · Emilys Smartphone</div>
+      <p>Emily Novak hat am <strong>10.08.2026</strong> im <strong>Technikhaus Weiß</strong> ein Smartphone gekauft. Seit ein paar
+      Wochen erkennt der <strong>Fingerabdrucksensor</strong> sie nur noch bei etwa jedem fünften Versuch. Sie hat ihre Finger neu
+      eingelesen und alle Updates installiert – ohne Erfolg. Sie fragt in einem Forum: <em>„Ist das ein Mangel? Oder ist das ein
+      Fall für die Garantie?“</em></p>
+    </div>
+    <div class="fall-card">
+      <div class="fall-card-tag">Fall B · Noahs Gratis-Controller</div>
+      <p>Noah Schreiber kauft am <strong>Black Friday</strong> (27.11.2026) im Onlineshop von <strong>Spielwelt Direkt</strong> eine
+      Spielkonsole für 449&nbsp;€. Im Angebot steht: <em>„Gratis dazu: ein zweiter Controller (Wert 69&nbsp;€)“</em>. Die Konsole kommt am
+      30.11., der Controller nicht – „Lieferschwierigkeiten“. Noah wartet drei Wochen und fragt mehrmals im Chat nach, ohne
+      Ergebnis. Auf der Website des Herstellers ist der Controller längst wieder lieferbar.</p>
+    </div>
+  </div>
+  <div class="part-banner"><span class="part-tag">Fall A</span><span class="part-title">Emily · Aufgaben 2 und 3</span></div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="15" stroke="#E53935" stroke-width="2.5" fill="none"/><path d="M14 14c0-2.761 2.239-5 5-5s5 2.239 5 5c0 2-1.5 3-3 4s-2 2.5-2 3.5" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="28" r="1.8" fill="#E53935"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 2 · Beantworte Emilys Fragen rechtlich fundiert</div>
+        <div class="task-form" style="color:var(--blue-700);">Gruppe A · Einzelarbeit · Quiz</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <div class="quiz-q">
+        <div class="quiz-prompt">Ist der unzuverlässige Fingerabdrucksensor ein Mangel?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Ja – er weicht von der Beschaffenheit ab, die bei Smartphones dieser Art üblich ist.</button>
+          <button class="quiz-opt" data-correct="0">Nein – ein Mangel liegt nur vor, wenn das Handy gar nicht mehr funktioniert.</button>
+          <button class="quiz-opt" data-correct="0">Nein – Emily hätte den Sensor beim Kauf ausdrücklich vereinbaren müssen.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Die Ware muss auch den <strong>objektiven Anforderungen</strong> entsprechen: der Beschaffenheit, die bei Waren gleicher Art üblich ist und die der Käufer erwarten kann (§&nbsp;434 III). Ein Sensor, der nur jedes fünfte Mal reagiert, erfüllt das nicht. Weil die Funktion von der Software abhängt, gelten für das Smartphone als <strong>Ware mit digitalen Elementen</strong> zusätzlich §§&nbsp;475b, 475c (z.&nbsp;B. Aktualisierungen).</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Muss Emily beweisen, dass der Fehler schon beim Kauf da war?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Nein – zeigt sich der Mangel innerhalb eines Jahres, wird das vermutet.</button>
+          <button class="quiz-opt" data-correct="0">Ja – der Käufer muss immer beweisen, dass der Mangel schon da war.</button>
+          <button class="quiz-opt" data-correct="0">Nein – beim Verbrauchsgüterkauf muss das nie bewiesen werden.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Beim Verbrauchsgüterkauf gilt die <strong>Beweislastumkehr</strong> des §&nbsp;477 I: Zeigt sich ein Mangel innerhalb eines Jahres nach Gefahrübergang, wird vermutet, dass er schon bei Übergabe vorlag. Emily hat das Handy vor gut vier Monaten gekauft.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Und die Garantie?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Sie ist ein freiwilliges Zusatzversprechen – Emilys Rechte gegen den Verkäufer bestehen unabhängig davon.</button>
+          <button class="quiz-opt" data-correct="0">Sie ersetzt die Gewährleistung – Emily muss sich zuerst an den Hersteller wenden.</button>
+          <button class="quiz-opt" data-correct="0">Sie gilt immer zwei Jahre und genau so wie die gesetzliche Gewährleistung.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain"><strong>Gewährleistung</strong> = gesetzliche Rechte gegen den <strong>Verkäufer</strong> (§&nbsp;437). <strong>Garantie</strong> = freiwilliges Versprechen, meist des Herstellers; ob und wie lange es gilt, steht in den Garantiebedingungen (§&nbsp;443). Emily kann wählen – der Verkäufer darf sie nicht an den Hersteller verweisen.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon partner"><svg width="22" height="22" viewBox="0 0 44 38" fill="none"><rect x="2" y="3" width="22" height="16" rx="4" fill="#0d9488"/><path d="M6 19l-4 6 8-4" fill="#0d9488"/><rect x="20" y="18" width="22" height="16" rx="4" fill="#0d9488" opacity="0.7"/><path d="M38 34l4 4-8-2" fill="#0d9488" opacity="0.7"/><path d="M7 9h12M7 13h8" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M25 24h12M25 28h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 3 · Berate Emily</div>
+        <div class="task-form partner">Gruppe A · Partnerarbeit · Beratungsnachricht</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Berate</strong> Emily in einer kurzen Antwort im Forum: Welche Rechte und Ansprüche hat sie, in welcher
+      Reihenfolge – und wie setzt sie sie am geschicktesten durch? Schreib verständlich, aber rechtlich korrekt.</p>
+      <textarea class="answer-area gate-input" rows="8"
+        data-min-words="50"
+        data-keywords="nacherfuellung, reparatur, nachbesserung, ersatz, neues, waehlen, wahl, 439, verkaeufer, technikhaus, frist, scheitern, minderung, mindern, ruecktritt, zuruecktreten, unerheblich, schadensersatz, vertreten, schriftlich, beweis, datum, 477, garantie, hersteller"
+        data-required="7"
+        placeholder="Hallo Emily, … Zuerst kannst du … Wenn das nicht klappt, … Mein Tipp: …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 50 Wörter · 0 von 7 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn ihr nicht weiterkommt, fragt eure Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Beispiel einer Beratungsnachricht:</strong><br>
+        Hallo Emily, das musst du nicht hinnehmen! Ein Sensor, der nur jedes fünfte Mal funktioniert, ist ein <strong>Mangel</strong>. Weil er sich innerhalb eines Jahres zeigt, wird vermutet, dass er schon beim Kauf da war (§&nbsp;477) – du musst das nicht beweisen.<br>
+        <strong>1. Nacherfüllung:</strong> Wende dich an das <strong>Technikhaus Weiß</strong> (nicht an den Hersteller). Du kannst <strong>wählen</strong>: Reparatur oder ein neues Gerät (§&nbsp;439 I). Der Händler darf die gewählte Art nur ablehnen, wenn sie unverhältnismäßig teuer ist (§&nbsp;439 IV). Kosten für Versand oder Arbeit trägt er (§&nbsp;439 II).<br>
+        <strong>2. Wenn das scheitert</strong> – der Händler reagiert nicht in angemessener Zeit, verweigert oder der Fehler ist nach einem Versuch immer noch da –, brauchst du als Verbraucherin keine ausdrückliche Frist (§&nbsp;475d I). Dann kannst du den <strong>Preis mindern</strong> oder, weil der Mangel nicht unerheblich ist, <strong>zurücktreten</strong> und bekommst dein Geld zurück. Hat der Händler den Mangel zu vertreten (wird vermutet), kommt auch <strong>Schadensersatz</strong> in Betracht, z.&nbsp;B. Mehrkosten für ein Ersatzgerät.<br>
+        <strong>Garantie:</strong> Gibt der Hersteller eine Garantie, ist das ein Extra – du kannst sie zusätzlich nutzen, musst aber nicht.<br>
+        <strong>Tipp:</strong> Melde den Mangel <strong>schriftlich</strong> (E-Mail) mit <strong>Datum</strong>, beschreib den Fehler genau, heb Kaufbeleg und Antworten auf. Bleib freundlich und sachlich – und sag klar, was du willst.<br>
+        <em>★ Weil Emily nach dem 31.07.2026 gekauft hat, muss der Händler sie vor der Nacherfüllung über ihr Wahlrecht informieren; bei einer Reparatur verlängert sich die Verjährung einmalig um zwölf Monate (§§&nbsp;475 IV, 475e V n.&nbsp;F. – im Abitur 2027 noch nicht verlangt).</em>
+      </div>
+    </div>
+  </div>
+  <div class="part-banner"><span class="part-tag">Fall B</span><span class="part-title">Noah · Aufgaben 4 und 5</span></div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon group"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="8" stroke="#7B1FA2" stroke-width="2" fill="none"/><circle cx="20" cy="5" r="4" fill="#7B1FA2"/><path d="M14 13c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="20" cy="35" r="4" fill="#7B1FA2"/><path d="M14 27c0 3.314 2.686 6 6 6s6-2.686 6-6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="5" cy="20" r="4" fill="#7B1FA2"/><path d="M13 14c-3.314 0-6 2.686-6 6s2.686 6 6 6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="35" cy="20" r="4" fill="#7B1FA2"/><path d="M27 14c3.314 0 6 2.686 6 6s-2.686 6-6 6" stroke="#7B1FA2" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 4 · Beschwerdebrief für Noah</div>
+        <div class="task-form group">Gruppe B · Gruppenarbeit · juristisch fundierter Text</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Formuliere</strong> für Noah einen juristisch fundierten Brief (oder eine E-Mail) an Spielwelt Direkt, mit dem
+      er seine Rechte und Ansprüche wegen des fehlenden Controllers durchsetzt. Nenne die passenden Paragrafen.</p>
+      <textarea class="answer-area gate-input" rows="9"
+        data-min-words="50"
+        data-keywords="kaufvertrag, bestandteil, controller, gratis, zugabe, geschuldet, 433, faellig, moeglich, lieferbar, frist, datum, 281, 323, schadensersatz, statt der leistung, besorgen, kosten, ruecktritt, vertreten, verzug, 286"
+        data-required="7"
+        placeholder="Sehr geehrte Damen und Herren, am 27.11.2026 habe ich … Der Controller ist Teil … Ich setze Ihnen eine Frist bis … Sollten Sie …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 50 Wörter · 0 von 7 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn ihr nicht weiterkommt, fragt eure Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        <strong>Beispiel eines Beschwerdebriefs:</strong><br>
+        Sehr geehrte Damen und Herren,<br>
+        am 27.11.2026 habe ich bei Ihnen eine Spielkonsole bestellt. Laut Angebot gehörte ein zweiter Controller <strong>gratis</strong> dazu. Diese <strong>Zugabe</strong> ist <strong>Bestandteil</strong> unseres <strong>Kaufvertrags</strong>; Sie schulden mir also auch den Controller (§&nbsp;<strong>433</strong> I BGB). Die Konsole habe ich am 30.11. erhalten, den Controller bis heute nicht – obwohl er beim Hersteller wieder <strong>lieferbar</strong> ist. Die Lieferung ist also <strong>möglich</strong> und längst <strong>fällig</strong>; meine wiederholten Nachfragen im Chat blieben ohne Ergebnis.<br>
+        Ich setze Ihnen hiermit eine letzte <strong>Frist</strong> bis zum <strong>[Datum, z.&nbsp;B. 10 Tage]</strong>, den Controller zu liefern.<br>
+        Sollte der Controller bis dahin nicht bei mir sein, werde ich ihn mir anderweitig <strong>besorgen</strong> und Ihnen die <strong>Kosten</strong> als <strong>Schadensersatz statt der Leistung</strong> in Rechnung stellen (§§&nbsp;280 I, III, <strong>281</strong> BGB). Dass Sie die Verzögerung zu <strong>vertreten</strong> haben, wird vermutet (§&nbsp;280 I S.&nbsp;2 BGB). Alternativ behalte ich mir den <strong>Rücktritt</strong> vom Vertrag vor (§&nbsp;<strong>323</strong> I BGB).<br>
+        Mit freundlichen Grüßen<br>Noah Schreiber
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 5 · Was darf der Shop vertraglich gestalten?</div>
+        <div class="task-form" style="color:var(--blue-700);">Gruppe B · Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Zeige</strong> am Fall Noah Möglichkeiten und Grenzen der Gestaltung von Kaufverträgen auf.</p>
+      <div class="assign" data-assign="a5">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="MOEG">Möglichkeit (Vertragsfreiheit)</button>
+          <button class="assign-cat" data-cat="GRENZE">Grenze (Käuferschutz)</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="MOEG"><span class="ai-key">a</span><span class="ai-text">Der Shop darf Gratiszugaben, Rabatte und Aktionen anbieten, um mehr zu verkaufen.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="MOEG"><span class="ai-key">b</span><span class="ai-text">Shop und Kunde dürfen individuell vereinbaren, dass der Controller später geliefert wird.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="MOEG"><span class="ai-key">c</span><span class="ai-text">In AGB darf der Shop eine Zugabe auf „solange der Vorrat reicht“ beschränken – wenn die Klausel klar ist und wirksam einbezogen wurde.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="GRENZE"><span class="ai-key">d</span><span class="ai-text">Eine solche Klausel hilft dem Shop nur, wenn der Vorrat wirklich aufgebraucht ist.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="GRENZE"><span class="ai-key">e</span><span class="ai-text">AGB dürfen den Käufer nicht unangemessen benachteiligen (§ 307).</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="GRENZE"><span class="ai-key">f</span><span class="ai-text">Werbung mit einer Zugabe, die gar nicht geliefert werden soll, ist unzulässig.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="GRENZE"><span class="ai-key">g</span><span class="ai-text">Die Rechte des Verbrauchers bei Leistungsstörungen kann der Shop nicht einfach ausschließen.</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="zusatz-card">
+    <div class="zusatz-head">◇ Zusatz · Und wenn Noah die ganze Konsole loswerden will?</div>
+    <p style="margin:0 0 10px;">Noah hat online gekauft – also einen <strong>Fernabsatzvertrag</strong> geschlossen (1.1.14). Bei mehreren
+    Waren, die getrennt geliefert werden, beginnt die Widerrufsfrist erst mit Erhalt der <strong>letzten</strong> Ware
+    (§&nbsp;356 II Nr.&nbsp;1 b). Kommt der Controller nie, hat die Frist noch gar nicht begonnen – Noah könnte dann wohl den
+    <strong>ganzen Vertrag widerrufen</strong>, ohne Begründung. Ob eine Gratiszugabe als „Ware“ in diesem Sinn zählt, ist nicht
+    abschließend geklärt; vertretbar ist es.</p>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">Eigene Fälle in Anlehnung an M1 „Smartphone: Gesichtserkennung mangelhaft?“ und M2 „Probleme beim Tablet-Kauf“: TB S.&nbsp;83 · Aufgaben 2–5: TB S.&nbsp;83</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Lösung &amp; Korrekturen Aufgaben 2–5 (AL S. 83)</div>
+    <span class="tn-time">Zeitrahmen: ca. 12 Min.</span>
+    <ul>
+      <li><strong>Verfremdung:</strong> Emily / Fingerabdrucksensor / Technikhaus Weiß = Julius / Gesichtserkennung (M1); Noah / Konsole + Gratis-Controller / Spielwelt Direkt / Black Friday = Peter Karl / Tablet + Stift / Cyber Monday (M2). Kaufdatum bei Emily bewusst nach dem 31.07.2026 (neues Recht).</li>
+      <li><strong>Aufg. 2 (AL):</strong> objektive Anforderungen, §&nbsp;477, Garantie hängt von der Garantieerklärung ab. <strong>Ergänzt:</strong> Smartphone = Ware mit digitalen Elementen (§&nbsp;475b) – bei Software-Ursache auch Aktualisierungspflicht (§&nbsp;475b IV).</li>
+      <li><strong>Korrektur AL Aufg. 3:</strong> „Wenn der Mangel zudem als <em>erheblich</em> eingestuft wird, kannst du zurücktreten“ → richtig: Rücktritt ist nur bei <strong>unerheblichem</strong> Mangel ausgeschlossen (§&nbsp;323 V S.&nbsp;2). Beim VGK fehlt in der AL §&nbsp;475d (keine Fristsetzung, ein gescheiterter Versuch genügt). Die Vermutung der AL, der Händler werde sich auf unverhältnismäßige Kosten der Ersatzlieferung berufen, ist Spekulation – nicht übernommen.</li>
+      <li><strong>Korrektur Buch M2:</strong> Dort hat der „Elektronik<em>hersteller</em>“ den Stift im Kaufvertrag zugesichert – Vertragspartner ist aber der <strong>Händler</strong>, bei dem online gekauft wurde. In Fall B ist das sauber getrennt.</li>
+      <li><strong>Aufg. 4 (AL):</strong> Fristsetzung + SE statt der Leistung (§§&nbsp;280 I, III, 281) wie AL. Ergänzt: Rücktritt (§&nbsp;323 I). Verzug (§§&nbsp;280 I, II, 286) läge nach Noahs Nachfragen ebenfalls vor, bringt aber nur Ersatz eines Verzögerungsschadens – den hat Noah nicht. §&nbsp;475d gilt nur bei Mängeln, nicht bei Verzögerung → hier ist eine Frist nötig.</li>
+      <li><strong>Aufg. 5 (AL):</strong> Möglichkeiten (Zusatzleistungen, Individualabrede, AGB „solange der Vorrat reicht“) vs. Grenzen (keine Irreführung, Inhaltskontrolle, keine unangemessene Benachteiligung). Hinweis bei Nachfrage: Vorbehalt der Nichtverfügbarkeit in AGB nur in den Grenzen von §&nbsp;308 Nr.&nbsp;8; Irreführung → UWG (nicht Lehrplan).</li>
+      <li><strong>Zusatz Widerruf:</strong> §&nbsp;356 II Nr.&nbsp;1 b – eigene, vertretbare Überlegung (Transfer zu 1.1.14), keine gesicherte Lösung.</li>
+    </ul>
+  </div>
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(2)">← Zurück</button>
+  <button class="btn btn-primary" onclick="goStep(4)">Weiter: Austausch und Überblick →</button>
+</nav>
+
+</section><!-- /step-3 -->
+
+<!-- ═══════════════ STEP 4 · AUSTAUSCH UND ÜBERBLICK ═══════════════ -->
+<section class="step" id="step-4">
+<section class="section" id="step4">
+  <header class="section-head">
+    <div class="section-num">4</div>
+    <div>
+      <div class="section-title">Austausch und Überblick über LB 1.1</div>
+      <div class="section-meta">Partnerarbeit</div>
+    </div>
+  </header>
+
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon partner"><svg width="22" height="22" viewBox="0 0 44 38" fill="none"><rect x="2" y="3" width="22" height="16" rx="4" fill="#0d9488"/><path d="M6 19l-4 6 8-4" fill="#0d9488"/><rect x="20" y="18" width="22" height="16" rx="4" fill="#0d9488" opacity="0.7"/><path d="M38 34l4 4-8-2" fill="#0d9488" opacity="0.7"/><path d="M7 9h12M7 13h8" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M25 24h12M25 28h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div>
+        <div class="task-title">Erklärt euch eure Fälle</div>
+        <div class="task-form partner">Partnerarbeit · je eine Person aus Gruppe A und B</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Erklärt euch gegenseitig in je zwei Minuten euren Fall: <strong>Was ist das Problem? Welche Rechte gibt es – und in welcher
+      Reihenfolge?</strong> Dann beantwortet jeder die Fragen zum <em>anderen</em> Fall.</p>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Fall A: Emily will sofort ihr Geld zurück. Geht das?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Nein – zuerst bekommt der Händler die Chance zur Nacherfüllung.</button>
+          <button class="quiz-opt" data-correct="0">Ja – bei einem Mangel kann man immer sofort zurücktreten.</button>
+          <button class="quiz-opt" data-correct="0">Ja – aber nur, wenn der Hersteller keine Garantie gibt.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Die <strong>Nacherfüllung hat Vorrang</strong> (1.1.13). Erst wenn sie scheitert, verweigert wird oder nach angemessener Zeit ausbleibt (§&nbsp;475d I), kommen Rücktritt, Minderung und Schadensersatz statt der Leistung.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Fall B: Warum muss Noah eine Frist setzen, Emily aber nicht unbedingt?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Weil § 475d nur bei Mängeln gilt – bei der Verzögerung bleibt es bei §§ 281, 323.</button>
+          <button class="quiz-opt" data-correct="0">Weil Noah online gekauft hat und Emily im Laden.</button>
+          <button class="quiz-opt" data-correct="0">Weil eine Gratiszugabe nie ohne Frist eingefordert werden kann.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Die Erleichterung des §&nbsp;475d (keine ausdrückliche Fristsetzung beim VGK) betrifft <strong>Rücktritt und Schadensersatz wegen eines Mangels</strong>. Bei einer <strong>verspäteten</strong> Leistung braucht Noah für SE statt der Leistung und Rücktritt grundsätzlich eine erfolglose Frist (§§&nbsp;281 I, 323 I).</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Fall B: Spielwelt Direkt antwortet: „Laut AGB gibt es Gratiszugaben nur, solange der Vorrat reicht.“ Hilft das dem Shop?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Eher nicht – der Controller ist wieder lieferbar, der Vorrat also nicht erschöpft.</button>
+          <button class="quiz-opt" data-correct="0">Ja – mit dieser Klausel muss der Shop Zugaben nie liefern.</button>
+          <button class="quiz-opt" data-correct="0">Ja – AGB-Klauseln gehen dem Gesetz immer vor.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">Selbst eine wirksam einbezogene Klausel greift nur, wenn der Vorrat tatsächlich <strong>aufgebraucht</strong> ist – hier ist der Controller beim Hersteller verfügbar. Außerdem unterliegen AGB der <strong>Inhaltskontrolle</strong> (§§&nbsp;307 ff.).</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+    </div>
+  </div>
+  <div class="ov-wrap">
+    <div class="be-title">Überblick LB 1.1 · Welche Rechte hat der Käufer?</div>
+    <table class="be-table ov-table">
+      <tr><th>Leistungsstörung</th><th>Recht / Anspruch</th><th>Anspruchsgrundlage</th><th>besondere Voraussetzungen</th></tr>
+      <tr><td>verspätete Leistung</td><td>Ersatz des Verzögerungsschadens (neben der Leistung)</td><td>§§&nbsp;280 I, II, 286</td><td>Verzug: fällig, Mahnung oder entbehrlich; Vertretenmüssen</td></tr>
+      <tr><td></td><td>Rücktritt / SE statt der Leistung</td><td>§&nbsp;323 / §§&nbsp;280 I, III, 281</td><td>erfolglose Frist (oder entbehrlich); SE: Vertretenmüssen</td></tr>
+      <tr><td>Nebenpflichtverletzung</td><td>SE neben der Leistung</td><td>§§&nbsp;280 I, 241 II</td><td>Vertretenmüssen, Schaden an anderen Rechtsgütern</td></tr>
+      <tr><td>Mangel (vorrangig)</td><td>Nacherfüllung: Nachbesserung oder Nachlieferung</td><td>§§&nbsp;437 Nr.&nbsp;1, 439</td><td>Mangel bei Gefahrübergang (§&nbsp;434; VGK: §&nbsp;477)</td></tr>
+      <tr><td>Mangel (nachrangig)</td><td>Rücktritt · Minderung · SE statt der Leistung</td><td>§§&nbsp;437 Nr.&nbsp;2, 3 mit 323, 441, 281</td><td>Frist erfolglos / entbehrlich (VGK: §&nbsp;475d); Rücktritt: nicht unerheblich; SE: Vertretenmüssen</td></tr>
+      <tr><td>Mangelfolgeschaden</td><td>SE neben der Leistung</td><td>§§&nbsp;437 Nr.&nbsp;3, 280 I</td><td>Vertretenmüssen, keine Frist</td></tr>
+      <tr><td>keine Leistungsstörung</td><td>Widerruf (Fernabsatz)</td><td>§§&nbsp;312g I, 355</td><td>Verbrauchervertrag, 14 Tage, keine Begründung</td></tr>
+    </table>
+  </div>
+  <div class="reflect">
+    <div class="reflect-icon"><svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="15" stroke="#0369A1" stroke-width="2.4" fill="none"/>
+        <rect x="13" y="12" width="3.4" height="12" rx="1.7" fill="#0369A1"/>
+        <rect x="19.6" y="12" width="3.4" height="12" rx="1.7" fill="#0369A1"/>
+      </svg></div>
+    <div>
+      <div class="reflect-title">Zwischencheck <span class="reflect-badge">bevor du gehst</span></div>
+      <div class="reflect-text">
+        Welcher Schritt im Gutachten fällt dir noch schwer – Definition, Subsumtion oder die richtige Anspruchsgrundlage? Notier ihn dir und schau dafür ins Handout „Prüfschemata“. <strong>Jetzt ist Zeit für deine Fragen.</strong>
+      </div>
+    </div>
+  </div>
+  <div class="closing">
+    <div class="closing-head">Checkliste für das Abitur</div>
+    <ul>
+      <li>Ich erkenne, <strong>welche Leistungsstörung</strong> vorliegt – und dass ein Widerruf keine voraussetzt.</li>
+      <li>Ich finde die richtige <strong>Anspruchsgrundlage</strong> und formuliere einen sauberen <strong>Obersatz</strong> im Konjunktiv.</li>
+      <li>Ich prüfe jedes Merkmal mit <strong>Definition – Subsumtion – Zwischenergebnis</strong> und schließe mit einem Ergebnis im Indikativ.</li>
+      <li>Ich weiß, wann eine <strong>Mahnung</strong> oder <strong>Frist</strong> nötig ist und wann sie entbehrlich ist (§§&nbsp;286 II, 323 II, 281 II, VGK: §&nbsp;475d).</li>
+      <li>Ich denke an den <strong>Vorrang der Nacherfüllung</strong> und an die Sonderregeln beim <strong>Verbrauchsgüterkauf</strong>.</li>
+      <li>Ich kann jemanden <strong>beraten</strong>: Rechte in der richtigen Reihenfolge, verständlich, mit Strategie (schriftlich, Frist, Beweise).</li>
+    </ul>
+  </div>
+
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Hinweise Austausch und Abschluss</div>
+    <span class="tn-time">Zeitrahmen: ca. 8 Min.</span>
+    <ul>
+      <li>Paare A+B bilden; je zwei Minuten Erklären, dann die Quizfragen zum anderen Fall. Die Erklärfragen in Step 6 (nur Lehrkraft) eignen sich, um im Plenum einzelne Schüler Teile ihrer Lösung erklären zu lassen.</li>
+      <li>Der Überblick ersetzt „Das nimmst du mit“ und entspricht dem Handout „Prüfschemata LB 1.1“.</li>
+    </ul>
+  </div>
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(3)">← Zurück</button>
+  <button class="btn btn-primary" onclick="goStep(5)">Weiter: Zusatz →</button>
+</nav>
+
+</section><!-- /step-4 -->
+
+<!-- ═══════════════ STEP 5 · ZUSATZ (UNI-SKIZZE · WOHNMOBIL) ═══════════════ -->
+<section class="step" id="step-5">
+<section class="section" id="step5">
+  <header class="section-head">
+    <div class="section-num">5</div>
+    <div>
+      <div class="section-title">Zusatz: Uni-Lösung und das rückwärtsscheue Wohnmobil</div>
+      <div class="section-meta">Einzelarbeit · zu Hause oder wenn du früher fertig bist</div>
+    </div>
+  </header>
+
+  <div class="zusatz-card">
+    <div class="zusatz-head">◇ Zusatz A · So sieht eine Lösung im Jurastudium aus</div>
+  <div class="fall-card">
+    <div class="fall-card-tag">Lösungsskizze im Uni-Stil (Fall Moritz)</div>
+    <p><strong>Anspruch des M gegen H auf Ersatz der Mietkosten aus §§&nbsp;280 I, II, 286 BGB</strong></p>
+    <p><strong>A. Anspruch entstanden</strong><br>
+    I. Schuldverhältnis: Kaufvertrag, §&nbsp;433 (+).<br>
+    II. Pflichtverletzung in Form des Schuldnerverzugs, §&nbsp;286:<br>
+    &nbsp;&nbsp;1. fälliger, durchsetzbarer Anspruch auf Übergabe und Übereignung, §§&nbsp;433 I, 271 – fällig am 01.08. (+);<br>
+    &nbsp;&nbsp;2. Nichtleistung trotz Möglichkeit (+);<br>
+    &nbsp;&nbsp;3. Mahnung entbehrlich, §&nbsp;286 II Nr.&nbsp;1 (+);<br>
+    &nbsp;&nbsp;4. Vertretenmüssen, §§&nbsp;286 IV, 276: Fahrlässigkeit durch Parken in der Feuerwehrzufahrt (+).<br>
+    III. Schaden: Mietkosten 1.400&nbsp;€, Differenzhypothese §&nbsp;249 I; Vorteilsausgleich für ersparte Eigenaufwendungen; kein Mitverschulden, §&nbsp;254 (+).<br>
+    <strong>B. Anspruch nicht untergegangen</strong> (keine Erfüllung, kein Erlass) (+).<br>
+    <strong>C. Anspruch durchsetzbar</strong> (keine Einreden, z.&nbsp;B. Verjährung) (+).<br>
+    <strong>Ergebnis:</strong> M hat gegen H einen Anspruch auf 1.400&nbsp;€ abzüglich ersparter Aufwendungen.</p>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Aufgabe 2 (S. 82) · Vergleiche mit deinem Gutachten</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Vergleiche</strong> die Skizze mit deinem Gutachten aus Step 2.</p>
+      <div class="assign" data-assign="a2z">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="GLEICH">Gemeinsamkeit</button>
+          <button class="assign-cat" data-cat="ANDERS">Unterschied</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="GLEICH"><span class="ai-key">a</span><span class="ai-text">Dieselbe Anspruchsgrundlage: §§ 280 I, II, 286 BGB.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="GLEICH"><span class="ai-key">b</span><span class="ai-text">Dieselben Prüfungspunkte: Schuldverhältnis, Pflichtverletzung, Mahnung, Vertretenmüssen, Schaden.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="GLEICH"><span class="ai-key">c</span><span class="ai-text">Dasselbe Ergebnis: Moritz kann die Mietkosten verlangen.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="ANDERS"><span class="ai-key">d</span><span class="ai-text">Die Uni-Skizze fasst Fälligkeit, Mahnung und Vertretenmüssen unter dem Oberbegriff „Schuldnerverzug“ zusammen.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="ANDERS"><span class="ai-key">e</span><span class="ai-text">Sie prüft zusätzlich, ob der Anspruch untergegangen oder durchsetzbar ist.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="ANDERS"><span class="ai-key">f</span><span class="ai-text">Sie verwendet weitere Fachbegriffe wie „Vorteilsausgleich“, „Mitverschulden“ oder „Einrede“.</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="GLEICH"><span class="ai-key">g</span><span class="ai-text">Beide arbeiten mit Fachsprache wie „Vertretenmüssen“ und „Differenzhypothese“.</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="zusatz-card">
+    <div class="zusatz-head">◇ Zusatz B · Das rückwärtsscheue Wohnmobil – drei Schäden, drei Ansprüche</div>
+  <div class="fall-card letter">
+    <div class="fall-card-tag">Fall</div>
+    <p>Die <strong>Freizeitmobile Schwaben GmbH</strong> (F) handelt gewerblich mit gebrauchten Wohnmobilen. Am 2. Mai kauft der Student
+    <strong>Ben</strong> (B) dort für private Urlaubsreisen ein gebrauchtes Wohnmobil für 38.000&nbsp;€. Als Übergabetermin wird der
+    <strong>31. Mai</strong> vereinbart.</p>
+    <p>Weil ein Mitarbeiter von F den Termin schlicht vergisst, erhält B das Fahrzeug erst am <strong>14. Juni</strong>. Für seinen
+    bereits gebuchten Campingurlaub mietet B deshalb vom 1. bis 14. Juni ein anderes Wohnmobil für <strong>1.200&nbsp;€</strong>.</p>
+    <p>Bei der Übergabeinspektion hatte ein Mitarbeiter von F aus Zeitdruck die Prüfung der Automatik ausgelassen. Dabei wäre ihm
+    aufgefallen, dass das Getriebe wegen eines Defekts gelegentlich vorwärts statt rückwärts schaltet. Am 20. Juni will B ausparken.
+    Das Wohnmobil fährt nach vorne und überrollt Bs <strong>Fahrrad</strong> (Wert: <strong>600&nbsp;€</strong>).</p>
+    <p>Noch am selben Tag schildert B der F den Defekt per E-Mail und bittet um Reparatur. F reagiert nicht. Nach fünf Wochen lässt B
+    die Automatik in einer Fachwerkstatt reparieren: <strong>2.300&nbsp;€</strong>.</p>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Wohnmobil · Aufgabe 1: Welche Art von Schadensersatz?</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Klick-Zuordnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Ordne die drei Schadenspositionen zu. Abgrenzungsfrage: <em>Wäre der Schaden durch eine ordnungsgemäße Nacherfüllung verschwunden?</em></p>
+      <div class="assign" data-assign="aw1">
+        <div class="assign-catbar">
+          <button class="assign-cat active" data-cat="VERZ">neben der Leistung – Verzögerungsschaden</button>
+          <button class="assign-cat" data-cat="FOLGE">neben der Leistung – Mangelfolgeschaden</button>
+          <button class="assign-cat" data-cat="STATT">statt der Leistung</button>
+        </div>
+        <div class="assign-hint">Kategorie oben wählen, dann den passenden Eintrag antippen. Nochmal tippen hebt die Zuordnung auf.</div>
+        <div class="assign-items">
+          <div class="assign-item" data-correct="VERZ"><span class="ai-key">a</span><span class="ai-text">Mietkosten für das Ersatz-Wohnmobil (1.200 €)</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="FOLGE"><span class="ai-key">b</span><span class="ai-text">überrolltes Fahrrad (600 €)</span><span class="ai-chosen">—</span></div>
+          <div class="assign-item" data-correct="STATT"><span class="ai-key">c</span><span class="ai-text">Kosten der Reparatur in der Fachwerkstatt (2.300 €)</span><span class="ai-chosen">—</span></div>
+        </div>
+        <div class="assign-actions">
+          <button class="btn btn-primary" onclick="checkAssign(this)">Prüfen</button>
+          <button class="btn btn-secondary" onclick="resetAssign(this)">Zurücksetzen</button>
+          <span class="assign-score"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="15" stroke="#E53935" stroke-width="2.5" fill="none"/><path d="M14 14c0-2.761 2.239-5 5-5s5 2.239 5 5c0 2-1.5 3-3 4s-2 2.5-2 3.5" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="19" cy="28" r="1.8" fill="#E53935"/></svg></div>
+      <div>
+        <div class="task-title">Wohnmobil · Aufgaben 2–4</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Quiz</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <div class="quiz-q">
+        <div class="quiz-prompt">Aufgabe 2: Warum kann B für das Fahrrad Ersatz verlangen, ohne vorher eine Frist zu setzen?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Weil eine Reparatur der Automatik das Fahrrad nicht wieder ganz macht – SE neben der Leistung braucht keine Frist.</button>
+          <button class="quiz-opt" data-correct="0">Weil F den Mangel arglistig verschwiegen hat und deshalb immer ohne Frist haftet.</button>
+          <button class="quiz-opt" data-correct="0">Weil bei Fahrzeugen eine Frist zur Nacherfüllung nie verlangt werden kann.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">§§&nbsp;437 Nr.&nbsp;3, 280 I: Mangel (Getriebe, vermutet bei Übergabe, §&nbsp;477), Vertretenmüssen (vermutet; zudem fahrlässig ausgelassene Prüfung, dem Unternehmen zuzurechnen, §&nbsp;278), Schaden an einem anderen Rechtsgut. Kein Vorrang der Nacherfüllung, weil sie diesen Schaden nicht beseitigen kann.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Aufgabe 3: Musste B die F mahnen, bevor er das Ersatz-Wohnmobil mietete?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Nein – die Übergabe war für den 31. Mai kalendermäßig bestimmt (§ 286 II Nr. 1).</button>
+          <button class="quiz-opt" data-correct="0">Ja – ohne Mahnung kommt ein Verkäufer nie in Verzug.</button>
+          <button class="quiz-opt" data-correct="0">Nein – bei einem Verbrauchsgüterkauf ist eine Mahnung nie erforderlich.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">§§&nbsp;280 I, II, 286: fällig am 31. Mai, nicht geleistet, Mahnung entbehrlich nach §&nbsp;286 II Nr.&nbsp;1, vergessener Termin = Fahrlässigkeit, Schaden 1.200&nbsp;€.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-prompt">Aufgabe 4: F sagt: „B hat mir nie eine Frist gesetzt!“ Bekommt B die 2.300 € trotzdem?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" data-correct="1">Ja – beim Verbrauchsgüterkauf genügt die Mitteilung des Mangels und der Ablauf einer angemessenen Frist.</button>
+          <button class="quiz-opt" data-correct="0">Nein – ohne ausdrücklich gesetzte Frist gibt es nie Schadensersatz statt der Leistung.</button>
+          <button class="quiz-opt" data-correct="0">Ja – aber nur, weil die Reparatur in einer Fachwerkstatt erfolgt ist.</button>
+        </div>
+        <div class="quiz-feedback"></div>
+        <div class="quiz-explain">§§&nbsp;437 Nr.&nbsp;3, 280 I, III, 281 i.&nbsp;V.&nbsp;m. §&nbsp;475d II: F ist Unternehmerin, B Verbraucher – ein VGK. B hat den Mangel am 20. Juni mitgeteilt; fünf Wochen ohne Reaktion sind angemessen. Eine ausdrückliche Fristsetzung ist nicht nötig.</div>
+        <button class="btn-retry" onclick="retryQuiz(this)">↩ Nochmal versuchen</button>
+      </div>
+    </div>
+  </div>
+  <div class="task">
+    <div class="task-head">
+      <div class="task-icon"><svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="7" fill="#1976D2"/><path d="M4 34c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1976D2" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <div class="task-title">Wohnmobil · Aufgabe 5: Transfer</div>
+        <div class="task-form" style="color:var(--blue-700);">Einzelarbeit · Erläutern</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p>Angenommen, B hätte das Wohnmobil nicht bei F, sondern <strong>privat von seinem Nachbarn</strong> gekauft, dem der Defekt nie
+      aufgefallen war. Sonst bleibt alles gleich. <strong>Erläutere</strong>, wie Aufgabe 4 dann zu entscheiden wäre, und welche
+      Absicht des Gesetzgebers hinter dem Unterschied steht.</p>
+      <textarea class="answer-area gate-input" rows="5"
+        data-min-words="30"
+        data-keywords="privat, nachbar, kein, verbrauchsgueterkauf, 475d, frist, setzen, gesetzt, bitte, reparatur, keine fristsetzung, 281, nacherfuellung, vorrang, verbraucher, unerfahren, schutz, formalie, 477, beweislast"
+        data-required="5"
+        placeholder="Beim Privatkauf gilt … nicht. Deshalb hätte B … Die bloße Bitte um Reparatur … Der Gesetzgeber will …"></textarea>
+      <div class="sol-gate">
+        <button class="btn-solution locked" onclick="toggleSol(this)" disabled>
+          <span class="lock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"/></svg></span>
+          Musterlösung freischalten
+        </button>
+        <div class="gate-status">
+          <span class="gate-label">Noch 30 Wörter · 0 von 5 Kernbegriffen erkannt</span>
+          <span class="bar"><span></span></span>
+        </div>
+        <div class="gate-hint">Wenn du nicht weiterkommst, frag deine Lehrkraft.</div>
+      </div>
+      <div class="solution">
+        Beim Kauf vom Nachbarn liegt <strong>kein Verbrauchsgüterkauf</strong> vor (zwei Privatleute) – §&nbsp;<strong>475d</strong> gilt nicht.
+        Dann bleibt es bei §&nbsp;<strong>281</strong> I: B hätte dem Nachbarn eine <strong>Frist</strong> zur Nacherfüllung <strong>setzen</strong> müssen.
+        Die bloße <strong>Bitte</strong> um Reparatur ohne Zeitangabe ist keine Fristsetzung, Schweigen keine ernsthafte und endgültige
+        Verweigerung. B hat den <strong>Vorrang</strong> der <strong>Nacherfüllung</strong> übergangen → kein Ersatz der 2.300&nbsp;€. (Außerdem gälte
+        die Beweislastumkehr des §&nbsp;477 nicht, und der Nachbar müsste den Mangel zu vertreten haben – er kannte ihn nicht.)<br>
+        <strong>Intention:</strong> <strong>Verbraucher</strong> sind gegenüber Unternehmern meist rechtlich <strong>unerfahren</strong>. Sie sollen ihre Rechte
+        nicht an einer <strong>Formalie</strong> wie der fehlenden ausdrücklichen Fristsetzung verlieren – zwischen Privatleuten ist dieser
+        besondere <strong>Schutz</strong> nicht nötig.
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="book-ref">
+    <div class="book-ref-title">Buchverweis</div>
+    <div class="book-ref-text">Zusatz A: eigene Skizze statt M2 „Mögliche Lösung im Jurastudium zu Fall M1“, Aufgabe 2: TB S.&nbsp;80–82 · Zusatz B: eigener Fall aus dem früheren Handout 1.1.2 (nicht aus dem Buch)</div>
+  </div>
+  <div class="teacher-note">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Lösung &amp; Hinweise Zusatz</div>
+    <ul>
+      <li><strong>Zusatz A (AL Aufg. 2):</strong> AL-Tabelle – Gemeinsamkeiten: Anspruchsgrundlage, Tatbestandsmerkmale, Ergebnis, Fachsprache; Unterschiede: Aufbau/Prüfungsreihenfolge, umfangreichere Argumentation, weitere Fachsprache („Anspruch untergegangen“). Die Buch-M2 ist urheberrechtlich geschützt und wird nicht übernommen; die Skizze hier ist eigen (klassischer Dreischritt entstanden – untergegangen – durchsetzbar).</li>
+      <li><strong>Zusatz B (Wohnmobil):</strong> eigener Fall aus dem Handout 1.1.2 (Sept. 2026), deckt alle drei Arten des Schadensersatzes ab. <strong>Konstruktion:</strong> F kannte den Mangel nicht (nur fahrlässige Unkenntnis). Bei Arglist wäre die Fristsetzung schon nach §&nbsp;440 bzw. BGH-Rechtsprechung entbehrlich, und der Unterschied zu §&nbsp;475d würde verwischen. Gewährleistungsausschluss beim Privatkauf (Transfer) bleibt zur didaktischen Reduktion außen vor. §&nbsp;278 kann man streichen – die Vermutung des Vertretenmüssens genügt.</li>
+      <li>Datum ohne Jahr (Fall vor 2026 geschrieben); rechtlich spielt der Kaufzeitpunkt hier keine Rolle.</li>
+    </ul>
+  </div>
+
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(4)">← Zurück</button>
+</nav>
+
+</section><!-- /step-5 -->
+
+<!-- ═══════════════ STEP 6 · ERKLÄRFRAGEN (nur Lehrkraft) ═══════════════ -->
+<section class="step teacher-only" id="step-6">
+<section class="section teacher-only" id="step6">
+  <header class="section-head">
+    <div class="section-num" style="background:var(--amber-bd);color:var(--amber-tx);">6</div>
+    <div>
+      <div class="section-title" style="color:var(--amber-tx);">Erklärfragen für die Besprechung</div>
+      <div class="section-meta">Nur Lehrkraft · Schüler erklären Teile ihrer Lösung</div>
+    </div>
+  </header>
+
+  <div class="teacher-note" style="display:block;margin-top:0;">
+    <div class="teacher-note-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 4l8 14H4L12 6zm-1 5v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg> Erklärfragen statt Abfrage</div>
+    <p>Fragen, mit denen du einzelne Schüler Teile ihrer Lösung erklären lassen kannst – sortiert nach Step. Unter
+    „Erwartung“ steht, was eine gute Erklärung enthalten sollte. Keine Bewertung vorgesehen.</p>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Warm-up</div>
+        <div class="task-form" style="color:#0369A1;">Step 1</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Warum ist die falsche Farbe bei Laras Online-Kauf keine Leistungsstörung – und was kann sie trotzdem tun?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Das Tablet entspricht dem Vertrag; es fehlt an jeder Pflichtverletzung. Weil online gekauft (Fernabsatz), kann Lara aber <strong>widerrufen</strong> – ohne Grund, binnen 14 Tagen ab Erhalt (§§&nbsp;312g I, 355, 356 II Nr.&nbsp;1 a).
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Warm-up</div>
+        <div class="task-form" style="color:#0369A1;">Step 1</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Warum ist das gestohlene Einzelstück ein Fall der Unmöglichkeit, ein „nur gerade ausverkauftes“ Modell aber nicht unbedingt?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Beim <strong>Einzelstück</strong> (Stückschuld) kann niemand mehr leisten (§&nbsp;275 I). Bei einem Serienmodell (Gattungsschuld) kann der Verkäufer sich meist ein anderes Exemplar beschaffen – er trägt das Beschaffungsrisiko.
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Gutachten</div>
+        <div class="task-form" style="color:#0369A1;">Step 2 · Obersatz</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Lies deinen Obersatz vor. Warum steht er im Konjunktiv – und welche vier Bestandteile hat er?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Konjunktiv, weil das Ergebnis erst am Ende feststeht. Bestandteile: Anspruchsteller (Moritz), Anspruchsgegner (Frau Hahn), Ziel (1.400&nbsp;€ Mietkosten), Anspruchsgrundlage (§§&nbsp;280 I, II, 286).
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Gutachten</div>
+        <div class="task-form" style="color:#0369A1;">Step 2 · Pflichtverletzung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Woraus ergibt sich, dass die Leistung am 01.08. fällig war – und warum spielt § 475 I hier keine Rolle?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Aus der <strong>Vereinbarung</strong> (§&nbsp;271 I). §&nbsp;475 I gilt nur beim Verbrauchsgüterkauf; Frau Hahn verkauft <strong>privat</strong>.
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Gutachten</div>
+        <div class="task-form" style="color:#0369A1;">Step 2 · Mahnung</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Moritz hat Frau Hahn nie gemahnt. Warum ist sie trotzdem im Verzug? Wie wäre es bei „Abholung Anfang August“?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+§&nbsp;286 II Nr.&nbsp;1: Leistungszeit nach dem Kalender bestimmt (01.08.). Bei „Anfang August“ fehlt ein bestimmtes Datum → Mahnung nötig (allenfalls nach dem letzten Tag von „Anfang“).
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Gutachten</div>
+        <div class="task-form" style="color:#0369A1;">Step 2 · Vertretenmüssen</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Frau Hahn sagt: „Ich konnte doch nichts dafür, dass abgeschleppt wurde!“ Erkläre, warum das nicht reicht.</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Vertretenmüssen wird <strong>vermutet</strong> (§§&nbsp;280 I S.&nbsp;2, 286 IV) – sie müsste sich entlasten. Parken in der Feuerwehrzufahrt ist <strong>fahrlässig</strong>: Abschleppen war vorhersehbar und vermeidbar (§&nbsp;276 II).
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Gutachten</div>
+        <div class="task-form" style="color:#0369A1;">Step 2 · Schaden</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Was bedeutet „Differenzhypothese“ – und warum muss sich Moritz etwas anrechnen lassen?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Vergleich: Lage mit Verzug vs. Lage bei rechtzeitiger Leistung (§&nbsp;249 I). <strong>Vorteilsanrechnung</strong>: Er hat sich die Abnutzung des eigenen Gespanns erspart; er soll nicht besser stehen als ohne den Verzug.
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Fall A</div>
+        <div class="task-form" style="color:#0369A1;">Step 3 · Emily</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> In welcher Reihenfolge kann Emily ihre Rechte geltend machen – und warum gerade so?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Erst <strong>Nacherfüllung</strong> (Wahlrecht, §&nbsp;439), dann nachrangig Rücktritt/Minderung/SE statt der Leistung. Grund: pacta sunt servanda, zweite Chance für den Verkäufer; beim VGK genügt Mitteilung + Fristablauf bzw. ein gescheiterter Versuch (§&nbsp;475d).
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Fall A</div>
+        <div class="task-form" style="color:#0369A1;">Step 3 · Emily</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Erkläre den Unterschied zwischen Gewährleistung und Garantie in zwei Sätzen.</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Gewährleistung: gesetzliche Rechte gegen den <strong>Verkäufer</strong>, unabdingbar beim VGK. Garantie: <strong>freiwilliges</strong> Zusatzversprechen (meist Hersteller), Inhalt nach Garantiebedingungen – zusätzlich, nicht statt.
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Fall B</div>
+        <div class="task-form" style="color:#0369A1;">Step 3 · Noah</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Warum ist die „Gratiszugabe“ rechtlich geschuldet – Noah hat doch nichts dafür bezahlt?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Sie war Teil des <strong>Angebots</strong> und damit des Kaufvertrags; der Preis von 449&nbsp;€ deckt Konsole und Zugabe. Der Händler schuldet beides (§&nbsp;433 I).
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Fall B</div>
+        <div class="task-form" style="color:#0369A1;">Step 3 · Noah</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Warum schreibt ihr eine Frist in den Brief – und was passiert, wenn sie abläuft?</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Für SE statt der Leistung (§&nbsp;281 I) und Rücktritt (§&nbsp;323 I) ist eine erfolglose Frist nötig; §&nbsp;475d gilt nur bei Mängeln. Nach Ablauf: Controller selbst kaufen und Kosten verlangen (Vertretenmüssen vermutet) oder zurücktreten.
+      </div>
+    </div>
+  </div>
+  <div class="task" style="border-color:#FBBF24;">
+    <div class="task-head" style="background:#FFFBEB;">
+      <div class="task-icon" style="border-color:#0369A1;">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="none">
+          <circle cx="19" cy="19" r="15" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+          <text x="19" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#0369A1" font-family="Nunito,sans-serif">K</text>
+        </svg>
+      </div>
+      <div>
+        <div class="task-title">Wohnmobil</div>
+        <div class="task-form" style="color:#0369A1;">Step 5 · Zusatz</div>
+      </div>
+    </div>
+    <div class="task-body">
+      <p><strong>Frage:</strong> Erkläre an den drei Schäden des Wohnmobil-Falls die Abgrenzungsfrage „neben oder statt der Leistung?“.</p>
+      <button class="btn-solution" onclick="toggleSol(this)">Erwartung</button>
+      <div class="solution">
+Wäre der Schaden durch ordnungsgemäße Nacherfüllung weg? Reparaturkosten: ja → <strong>statt</strong>. Fahrrad: nein → <strong>neben</strong> (Mangelfolgeschaden). Mietkosten: Verspätung → <strong>neben</strong> (Verzögerungsschaden, Verzug).
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="nav-btns">
+  <button class="btn btn-secondary" onclick="goStep(5)">← Zurück</button>
+</nav>
+
+</section><!-- /step-6 -->
+
+
+</main>
+
+
+
+<!-- ═══════════════ PIN MODAL ═══════════════ -->
+<div class="pin-modal" id="pinModal">
+  <div class="pin-card">
+    <div class="pin-title">Lehrkraft-Modus</div>
+    <div class="pin-sub">8-stelliger PIN zum Freischalten</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+      <div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinIn(1)">1</button>
+      <button class="pin-key" onclick="pinIn(2)">2</button>
+      <button class="pin-key" onclick="pinIn(3)">3</button>
+      <button class="pin-key" onclick="pinIn(4)">4</button>
+      <button class="pin-key" onclick="pinIn(5)">5</button>
+      <button class="pin-key" onclick="pinIn(6)">6</button>
+      <button class="pin-key" onclick="pinIn(7)">7</button>
+      <button class="pin-key" onclick="pinIn(8)">8</button>
+      <button class="pin-key" onclick="pinIn(9)">9</button>
+      <button class="pin-key" style="visibility:hidden;"></button>
+      <button class="pin-key" onclick="pinIn(0)">0</button>
+      <button class="pin-key" onclick="pinDel()" style="font-size:14px;">⌫</button>
+    </div>
+    <div class="pin-actions">
+      <button onclick="closePin()">Abbrechen</button>
+      <button onclick="pinReset()">Zurücksetzen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════ Step-Navigation ═══════════════
+function goStep(n){
+  const target = document.getElementById('step-'+n);
+  if(!target) return;
+  if(target.classList.contains('teacher-only') && !document.body.classList.contains('version-b')) return;
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.step-chip').forEach(p=>{
+    p.classList.toggle('active', p.dataset.step == n);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══════════════ TEACHER PIN (8-stellig) ═══════════════
+// PIN liegt nur als PBKDF2-Hash vor (kein Klartext im Quelltext)
+const PIN_SALT = '43066a513f33aca360c23f2c6d07493f';
+const PIN_ITER = 150000;
+const PIN_HASH = '28cdac74bf228153f7f8df4b70e9e3edb564d3ec76e05237f2f0e7516f42bb37';
+async function verifyPin(pin){
+  try{
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc.encode(PIN_SALT), iterations:PIN_ITER}, key, 256);
+    const hex = Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    return hex === PIN_HASH;
+  }catch(e){ return false; }
+}
+let pinBuffer = '';
+function toggleTeacher(){
+  if(document.body.classList.contains('version-b')){
+    document.body.classList.remove('version-b');
+    document.getElementById('teacherBtn').classList.remove('active');
+    document.getElementById('teacherBtn').textContent = 'Lehrkraft';
+    refreshGates();
+  } else {
+    document.getElementById('pinModal').classList.add('show');
+    pinReset();
+  }
+}
+function closePin(){
+  document.getElementById('pinModal').classList.remove('show');
+  pinReset();
+}
+function pinIn(d){
+  if(pinBuffer.length >= 8) return;
+  pinBuffer += d;
+  renderDots();
+  if(pinBuffer.length === 8) setTimeout(checkPin, 120);
+}
+function pinDel(){ pinBuffer = pinBuffer.slice(0,-1); renderDots(); }
+function pinReset(){
+  pinBuffer = '';
+  renderDots();
+  document.getElementById('pinModal').classList.remove('error');
+}
+function renderDots(){
+  document.querySelectorAll('#pinDots .pin-dot').forEach((d,i)=>{
+    d.classList.toggle('filled', i < pinBuffer.length);
+  });
+}
+async function checkPin(){
+  if(await verifyPin(pinBuffer)){
+    document.body.classList.add('version-b');
+    document.getElementById('teacherBtn').classList.add('active');
+    document.getElementById('teacherBtn').textContent = '✓ Lehrkraft';
+    document.getElementById('pinModal').classList.remove('show');
+    pinReset();
+    refreshGates();
+  } else {
+    const m = document.getElementById('pinModal');
+    m.classList.add('error');
+    setTimeout(()=>{ m.classList.remove('error'); pinReset(); }, 500);
+  }
+}
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('pinModal').classList.contains('show')) return;
+  if(e.key >= '0' && e.key <= '9') pinIn(parseInt(e.key));
+  else if(e.key === 'Backspace') pinDel();
+  else if(e.key === 'Escape') closePin();
+  else if(e.key === 'Enter' && pinBuffer.length === 8) checkPin();
+});
+
+// ═══════════════ Musterlösung Toggle ═══════════════
+function toggleSol(btn){
+  if(btn.classList.contains('locked')) return;
+  const gate = btn.closest('.sol-gate');
+  const sol = gate ? gate.nextElementSibling : btn.nextElementSibling;
+  if(!sol || !sol.classList.contains('solution')) return;
+  const open = sol.classList.toggle('visible');
+  if(open && !btn.dataset.openText){
+    btn.dataset.closedHTML = btn.innerHTML;
+    // gated Buttons (mit Schloss-Icon) → generisches Label; sonst Button-Text + " verbergen"
+    btn.textContent = btn.querySelector('.lock-ico')
+      ? 'Musterlösung verbergen'
+      : (btn.textContent.trim() + ' verbergen');
+    btn.dataset.openText = '1';
+  } else if(!open && btn.dataset.openText){
+    btn.innerHTML = btn.dataset.closedHTML;
+    delete btn.dataset.openText;
+  }
+}
+
+// ═══════════════ Keyword-Gate für Musterlösungen ═══════════════
+function levenshtein(a,b){
+  const m=a.length,n=b.length;
+  if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,i)=>i), curr=new Array(n+1);
+  for(let i=1;i<=m;i++){
+    curr[0]=i;
+    for(let j=1;j<=n;j++){
+      const cost=a[i-1]===b[j-1]?0:1;
+      curr[j]=Math.min(prev[j]+1, curr[j-1]+1, prev[j-1]+cost);
+    }
+    [prev,curr]=[curr,prev];
+  }
+  return prev[n];
+}
+function tol(len){ if(len<=4) return 0; if(len<=7) return 1; return 2; }
+function normalize(s){
+  return s.toLowerCase()
+    .replace(/[.,;:!?()"„“”»«\-\/§€]/g,' ')
+    .replace(/ß/g,'ss')
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function countWords(s){
+  const t=normalize(s);
+  return t ? t.split(' ').length : 0;
+}
+function keywordHit(keyword, tokens){
+  const kw=normalize(keyword);
+  const parts=kw.split(' ');
+  if(parts.length===1){
+    return tokens.some(tk=>{
+      // Komposita/Flexion: Token enthält das Keyword (z. B. „fahrlässigkeit“ ⊃ „fahrlässig“)
+      if(kw.length >= 4 && tk.includes(kw)) return true;
+      if(Math.abs(tk.length-kw.length)>2) return false;
+      if(kw.includes(tk) && tk.length >= 3) return true;
+      return levenshtein(tk,kw) <= tol(kw.length);
+    });
+  }
+  return parts.every(p => tokens.some(tk => tk.includes(p) || levenshtein(tk,p) <= tol(p.length)));
+}
+function evalGate(ta){
+  const minWords = parseInt(ta.dataset.minWords||'20',10);
+  const keywords = (ta.dataset.keywords||'').split(',').map(k=>k.trim()).filter(Boolean);
+  const required = parseInt(ta.dataset.required||'0',10);
+  const text = ta.value;
+  const words = countWords(text);
+  const tokens = normalize(text).split(' ').filter(Boolean);
+  let hits=0;
+  keywords.forEach(kw=>{ if(keywordHit(kw,tokens)) hits++; });
+  const wordsOk = words >= minWords;
+  const kwOk = hits >= required;
+  const teacher = document.body.classList.contains('version-b');
+  const ready = teacher || (wordsOk && kwOk);
+  const container = ta.closest('.task-body') || ta.closest('.gstep-body');
+  const gate = container ? container.querySelector('.sol-gate') : null;
+  if(!gate) return;
+  const btn = gate.querySelector('.btn-solution');
+  const status = gate.querySelector('.gate-status');
+  const label = gate.querySelector('.gate-label');
+  const bar = gate.querySelector('.bar > span');
+  const wordsLeft = Math.max(0, minWords - words);
+  const wordPart = wordsOk
+    ? '✓ Länge ausreichend'
+    : ('○ noch ' + wordsLeft + ' ' + (wordsLeft===1?'Wort':'Wörter'));
+  const kwPart = kwOk
+    ? ('✓ ' + hits + ' von ' + required + ' Kernbegriffen')
+    : ('○ ' + hits + ' von ' + required + ' Kernbegriffen');
+  label.textContent = teacher
+    ? 'Lehrkraft-Modus · Musterlösung freigeschaltet'
+    : (wordPart + '  ·  ' + kwPart);
+  const wProg = Math.min(1, words/minWords);
+  const kProg = required>0 ? Math.min(1, hits/required) : 1;
+  bar.style.width = teacher ? '100%' : (Math.round((wProg*0.5 + kProg*0.5)*100) + '%');
+  if(ready){
+    btn.classList.remove('locked');
+    btn.disabled = false;
+    status.classList.add('ready');
+    if(!btn.dataset.openText){
+      btn.querySelector('.lock-ico').innerHTML =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3h2V6a3 3 0 0 1 6 0v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5z"/></svg>';
+    }
+  } else {
+    const sol = gate.nextElementSibling;
+    if(!(sol && sol.classList.contains('visible'))){
+      btn.classList.add('locked');
+      btn.disabled = true;
+      status.classList.remove('ready');
+    }
+  }
+}
+document.querySelectorAll('.gate-input').forEach(ta=>{
+  ta.addEventListener('input', ()=>evalGate(ta));
+  evalGate(ta);
+});
+// Alle Gates neu bewerten (z. B. beim Wechsel des Lehrkraft-Modus)
+function refreshGates(){ document.querySelectorAll('.gate-input').forEach(ta=>evalGate(ta)); }
+
+// ═══════════════ Zuordnungs-Widget (Klick-Matching) ═══════════════
+document.querySelectorAll('.assign').forEach(box=>{
+  let active = box.querySelector('.assign-cat.active').dataset.cat;
+  const catLabel = {};
+  box.querySelectorAll('.assign-cat').forEach(c=>{ catLabel[c.dataset.cat]=c.textContent; });
+  box.querySelectorAll('.assign-cat').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      box.querySelectorAll('.assign-cat').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      active = c.dataset.cat;
+    });
+  });
+  box.querySelectorAll('.assign-item').forEach(it=>{
+    it.addEventListener('click', ()=>{
+      const chosen = it.querySelector('.ai-chosen');
+      it.classList.remove('correct','wrong');
+      if(it.dataset.chosen === active){
+        // gleiche Kategorie nochmal → aufheben
+        delete it.dataset.chosen;
+        it.classList.remove('has-choice');
+        chosen.textContent = '—';
+      } else {
+        it.dataset.chosen = active;
+        it.classList.add('has-choice');
+        chosen.textContent = catLabel[active];
+      }
+      const score = box.querySelector('.assign-score');
+      if(score) score.textContent = '';
+    });
+  });
+});
+function checkAssign(btn){
+  const box = btn.closest('.assign');
+  const items = box.querySelectorAll('.assign-item');
+  let correct=0, total=items.length;
+  items.forEach(it=>{
+    it.classList.remove('correct','wrong');
+    if(it.dataset.chosen === it.dataset.correct){
+      it.classList.add('correct'); correct++;
+    } else {
+      it.classList.add('wrong');
+    }
+  });
+  const score = box.querySelector('.assign-score');
+  score.textContent = correct + ' von ' + total + ' richtig';
+  score.classList.toggle('done', correct===total);
+}
+function resetAssign(btn){
+  const box = btn.closest('.assign');
+  box.querySelectorAll('.assign-item').forEach(it=>{
+    delete it.dataset.chosen;
+    it.classList.remove('has-choice','correct','wrong');
+    it.querySelector('.ai-chosen').textContent = '—';
+  });
+  const score = box.querySelector('.assign-score');
+  score.textContent = ''; score.classList.remove('done');
+}
+
+// ═══════════════ Normtext-Marker-Zuordnung (§-Passagen → TBM) ═══════════════
+document.querySelectorAll('.nmark').forEach(box=>{
+  const catBtns = box.querySelectorAll('.nmark-cat');
+  let active = catBtns.length ? catBtns[0].dataset.cat : null;
+  const catLabel = {};
+  catBtns.forEach(c=>{ catLabel[c.dataset.cat] = c.dataset.short || c.textContent.trim(); });
+  catBtns.forEach(c=>{
+    c.addEventListener('click', ()=>{
+      catBtns.forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      active = c.dataset.cat;
+    });
+  });
+  box.querySelectorAll('.npass').forEach(p=>{
+    const tag = p.querySelector('.npass-tag');
+    p.addEventListener('click', ()=>{
+      p.classList.remove('correct','wrong');
+      if(p.dataset.chosen === active){
+        delete p.dataset.chosen; p.classList.remove('has-choice'); tag.textContent='';
+      } else {
+        p.dataset.chosen = active; p.classList.add('has-choice'); tag.textContent = catLabel[active];
+      }
+      const score = box.querySelector('.nmark-score');
+      if(score){ score.textContent=''; score.classList.remove('done'); }
+    });
+  });
+});
+function checkNmark(btn){
+  const box = btn.closest('.nmark');
+  const passes = box.querySelectorAll('.npass');
+  let correct=0, total=passes.length;
+  passes.forEach(p=>{
+    p.classList.remove('correct','wrong');
+    if(p.dataset.chosen === p.dataset.correct){ p.classList.add('correct'); correct++; }
+    else { p.classList.add('wrong'); }
+  });
+  const score = box.querySelector('.nmark-score');
+  score.textContent = correct + ' von ' + total + ' Passagen richtig';
+  score.classList.toggle('done', correct===total);
+}
+function resetNmark(btn){
+  const box = btn.closest('.nmark');
+  box.querySelectorAll('.npass').forEach(p=>{
+    delete p.dataset.chosen;
+    p.classList.remove('has-choice','correct','wrong');
+    const tag=p.querySelector('.npass-tag'); if(tag) tag.textContent='';
+  });
+  const score = box.querySelector('.nmark-score');
+  score.textContent=''; score.classList.remove('done');
+}
+
+// ═══════════════ Quiz (Sofort-Rückmeldung) ═══════════════
+document.querySelectorAll('.quiz-q').forEach(q=>{
+  const opts = q.querySelectorAll('.quiz-opt');
+  const fb = q.querySelector('.quiz-feedback');
+  const retry = q.querySelector('.btn-retry');
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(opt.disabled) return;
+      opts.forEach(o=>o.disabled = true);
+      fb.classList.remove('ok','no');
+      if(opt.dataset.correct === '1'){
+        opt.classList.add('correct');
+        fb.textContent = '✓ Richtig.'; fb.classList.add('show','ok');
+      } else {
+        opt.classList.add('wrong');
+        fb.textContent = '✗ Leider falsch. Versuch es noch einmal.'; fb.classList.add('show','no');
+        if(retry) retry.style.display = 'inline-block';
+      }
+    });
+  });
+});
+function retryQuiz(btn){
+  const q = btn.closest('.quiz-q');
+  q.querySelectorAll('.quiz-opt').forEach(o=>{ o.disabled=false; o.classList.remove('correct','wrong'); });
+  const fb = q.querySelector('.quiz-feedback'); fb.classList.remove('show','ok','no'); fb.textContent='';
+  const ex = q.querySelector('.quiz-explain'); if(ex) ex.classList.remove('show');
+  btn.style.display = 'none';
+}
+
+// ═══════════════ 1.1.7: Quiz-Erklärung ═══════════════
+document.querySelectorAll('.quiz-q').forEach(q=>{
+  q.querySelectorAll('.quiz-opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      const ex = q.querySelector('.quiz-explain');
+      if(ex && opt.dataset.correct === '1') ex.classList.add('show');
+    });
+  });
+});
+
+
+// ═══════════════ 1.1.7: Druckfassung (Drucken / PDF + Word) ═══════════════
+// Eine Quelle: Beide Ausgaben werden immer frisch aus dem aktuellen <main> erzeugt.
+const LESSON_LABEL = 'WR Q13 · Kompetenzcheck LB 1.1: Leistungsstörungen beim Kauf prüfen und beraten';
+const BLANK = '<span class="p-blank">____________________</span>';
+function escHTML(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function buildPrintDoc(withSol){
+  const root = document.querySelector('main').cloneNode(true);
+  const rm = sel => root.querySelectorAll(sel).forEach(e=>e.remove());
+
+  // 1) Was in der Druckfassung nie vorkommt
+  rm('.step.teacher-only'); rm('.print-bar'); rm('.teacher-note'); rm('.nav-btns');
+
+  // 2) Hero → schlichter Kopf
+  const hero = root.querySelector('.hero');
+  if(hero){
+    let h = '<div class="p-hero">';
+    const badge = hero.querySelector('.hero-badge'); if(badge) h += '<p class="p-badge">'+badge.innerHTML+'</p>';
+    h += '<h1>'+hero.querySelector('h1').innerHTML+'</h1>';
+    const sub = hero.querySelector('.hero-sub'); if(sub) h += '<p><em>'+sub.innerHTML+'</em></p>';
+    hero.querySelectorAll('.hero-box').forEach(b=>{
+      h += '<p><strong>'+b.querySelector('.hero-box-title').textContent.trim()+':</strong> '+b.querySelector('.hero-box-text').innerHTML.trim()+'</p>';
+    });
+    h += '</div>';
+    hero.outerHTML = h;
+  }
+
+  // 2b) Doppelstunde: Teil-Banner → Zwischenüberschrift, Pausenkarte entfällt
+  root.querySelectorAll('.part-banner').forEach(pb=>{
+    const tag = pb.querySelector('.part-tag'), t = pb.querySelector('.part-title');
+    pb.outerHTML = '<p class="p-part">'+(tag?tag.textContent.trim()+' · ':'')+(t?t.innerHTML:'')+'</p>';
+  });
+  rm('.pause-card');
+
+  // 2c) Hörszene → Transkript (einmal), Audio und Bild entfallen (aus 1.1.12 übernommen)
+  rm('.transcript.repeat'); rm('audio'); rm('.audio-img'); rm('.case-img');
+  root.querySelectorAll('details').forEach(d=>{
+    const sm = d.querySelector('summary'); const t = sm ? sm.textContent.trim() : '';
+    if(sm) sm.remove();
+    const div = document.createElement('div'); div.className = 'p-transcript';
+    div.innerHTML = (t ? '<p><strong>'+t+'</strong></p>' : '') + d.innerHTML;
+    d.replaceWith(div);
+  });
+
+  // 3) Kopfzeilen von Sections, Aufgaben, Prüfschritten → Überschriften
+  root.querySelectorAll('.section-head').forEach(sh=>{
+    const num = sh.querySelector('.section-num'), t = sh.querySelector('.section-title'), m = sh.querySelector('.section-meta');
+    sh.outerHTML = '<h2 class="p-h2">'+(num?num.textContent.trim()+' · ':'')+t.innerHTML+'</h2>'+(m?'<p class="p-meta">'+m.innerHTML+'</p>':'');
+  });
+  root.querySelectorAll('.task-head').forEach(th=>{
+    const t = th.querySelector('.task-title'), f = th.querySelector('.task-form');
+    th.outerHTML = '<h3 class="p-h3">'+t.innerHTML+'</h3>'+(f?'<p class="p-meta">'+f.innerHTML+'</p>':'');
+  });
+  root.querySelectorAll('.gstep-head').forEach(gh=>{
+    const n = gh.querySelector('.gstep-num'), t = gh.querySelector('.gstep-title');
+    const norm = t.querySelector('.gnorm'); const normTxt = norm ? norm.innerHTML : ''; if(norm) norm.remove();
+    gh.outerHTML = '<h4 class="p-h4">'+(n?n.textContent.trim()+'. ':'')+t.innerHTML.trim()+(normTxt?' <span class="p-meta">('+normTxt+')</span>':'')+'</h4>';
+  });
+
+  // 4) Antwortfelder → linierte Schreibflächen
+  root.querySelectorAll('textarea').forEach(ta=>{
+    const n = Math.max(3, (parseInt(ta.getAttribute('rows'),10)||3) + 1);
+    const d = document.createElement('div'); d.className = 'p-lines';
+    d.innerHTML = '<p class="p-line">&nbsp;</p>'.repeat(n);
+    ta.replaceWith(d);
+  });
+
+  // 5) Klick-Zuordnung → Liste mit „→ ______“
+  root.querySelectorAll('.assign').forEach(box=>{
+    const cats = {}, names = [];
+    box.querySelectorAll('.assign-cat').forEach(c=>{ const s=c.textContent.trim(); cats[c.dataset.cat]=s; names.push(s); });
+    let h = '<p class="p-cats"><strong>Ordne zu – Kategorien:</strong> '+names.join(' · ')+'</p>';
+    box.querySelectorAll('.assign-item').forEach(it=>{
+      const key = it.querySelector('.ai-key').textContent.trim();
+      const fill = withSol ? '<span class="p-fill">'+cats[it.dataset.correct]+'</span>' : BLANK;
+      h += '<p class="p-item"><strong>'+key+')</strong> '+it.querySelector('.ai-text').innerHTML+' → '+fill+'</p>';
+    });
+    const d = document.createElement('div'); d.className = 'p-assign'; d.innerHTML = h;
+    box.replaceWith(d);
+  });
+
+  // 6) Normtext-Marker → nummerierte, unterstrichene Passagen + Zuordnungszeilen
+  root.querySelectorAll('.nmark').forEach(box=>{
+    const cats = {}, names = [];
+    box.querySelectorAll('.nmark-cat').forEach(c=>{ const s=c.dataset.short||c.textContent.trim(); cats[c.dataset.cat]=s; names.push(s); });
+    const law = box.querySelector('.nmark-law');
+    const items = [];
+    law.querySelectorAll('.npass').forEach((p,i)=>{
+      const tag = p.querySelector('.npass-tag'); if(tag) tag.remove();
+      const t = p.textContent.replace(/\s+/g,' ').trim();
+      items.push({n:i+1, t:t, c:p.dataset.correct});
+      const s = document.createElement('span');
+      s.innerHTML = '<u>'+escHTML(t)+'</u><sup>('+(i+1)+')</sup>';
+      p.replaceWith(s);
+    });
+    law.className = 'p-norm';
+    let h = '<p class="p-cats"><strong>Ordne den nummerierten Passagen ein Merkmal zu:</strong> '+names.join(' · ')+'</p>'+law.outerHTML;
+    items.forEach(it=>{
+      h += '<p class="p-item">('+it.n+') „'+escHTML(it.t)+'“ → '+(withSol ? '<span class="p-fill">'+cats[it.c]+'</span>' : BLANK)+'</p>';
+    });
+    const d = document.createElement('div'); d.className = 'p-nmark'; d.innerHTML = h;
+    box.replaceWith(d);
+  });
+
+  // 7) Quiz → Ankreuzoptionen
+  root.querySelectorAll('.quiz-q').forEach(q=>{
+    q.querySelectorAll('.quiz-opt').forEach(o=>{
+      const ok = o.dataset.correct === '1';
+      const p = document.createElement('p'); p.className = 'p-opt';
+      p.innerHTML = (withSol && ok) ? '☒ <strong>'+o.innerHTML+'</strong>' : '☐ '+o.innerHTML;
+      o.replaceWith(p);
+    });
+    const ex = q.querySelector('.quiz-explain');
+    if(ex){ if(withSol) ex.className = 'p-explain'; else ex.remove(); }
+  });
+
+  // 8) Musterlösungen: weg oder sichtbar mit Etikett
+  root.querySelectorAll('.solution').forEach(s=>{
+    if(withSol){ s.className = 'p-sol'; s.insertAdjacentHTML('afterbegin','<span class="p-sol-tag">Musterlösung</span>'); }
+    else s.remove();
+  });
+
+  // 9) Closing-Box → schlichter Kasten
+  const cl = root.querySelector('.closing');
+  if(cl){ cl.outerHTML = '<div class="p-closing"><h3>Das nimmst du mit</h3><ul>'+cl.querySelector('ul').innerHTML+'</ul></div>'; }
+
+  // 10) Interaktive Reste entfernen, Steps aufklappen
+  rm('.sol-gate'); rm('.btn-retry'); rm('.quiz-feedback'); rm('.assign-actions'); rm('.assign-hint'); rm('.nmark-hint'); rm('button');
+  root.querySelectorAll('.step').forEach(s=>{ s.className = 'p-step'; });
+  root.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  root.querySelectorAll('[onclick]').forEach(e=>e.removeAttribute('onclick'));
+
+  return '<div class="p-doc">'+root.innerHTML+
+    '<p class="p-foot">'+LESSON_LABEL+' · Druckfassung'+(withSol?' mit Musterlösungen':'')+'</p></div>';
+}
+
+function printLesson(){
+  const withSol = document.getElementById('printWithSol').checked;
+  let pr = document.getElementById('printRoot'); if(pr) pr.remove();
+  pr = document.createElement('div'); pr.id = 'printRoot';
+  pr.innerHTML = buildPrintDoc(withSol);
+  document.body.appendChild(pr);
+  document.body.classList.add('printing');
+  window.print();
+}
+window.addEventListener('afterprint', ()=>{
+  document.body.classList.remove('printing');
+  const pr = document.getElementById('printRoot'); if(pr) pr.remove();
+});
+
+const WORD_CSS =
+  'body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.4;color:#000;}'+
+  'h1{font-size:17pt;color:#075985;margin:4pt 0;}'+
+  'h2.p-h2{font-size:14pt;color:#075985;border-bottom:1.5pt solid #0369A1;margin:16pt 0 2pt;}'+
+  'h3.p-h3{font-size:12pt;margin:10pt 0 0;}'+
+  'h4.p-h4{font-size:11pt;margin:8pt 0 2pt;color:#075985;}'+
+  '.p-meta{font-size:9pt;color:#666;margin:0 0 4pt;}'+
+  '.p-badge{font-size:9pt;color:#666;text-transform:uppercase;margin:0;}'+
+  '.p-hero,.p-closing{border:1.5pt solid #0369A1;padding:6pt 10pt;margin:6pt 0;}'+
+  '.p-line{border-bottom:1pt solid #888;margin:0;line-height:22pt;}'+
+  '.p-sol{border:1pt solid #16A34A;border-left:4pt solid #16A34A;padding:4pt 8pt;background:#F0FDF4;margin:4pt 0;}'+
+  '.p-sol-tag{font-weight:bold;color:#166534;font-size:9pt;text-transform:uppercase;}'+
+  '.p-fill{font-weight:bold;color:#166534;}'+
+  '.p-norm{border:1pt solid #333;padding:6pt 10pt;margin:6pt 0;}'+
+  '.nlaw-title{font-weight:bold;color:#0369A1;font-size:9.5pt;text-transform:uppercase;}'+
+  '.info-box,.gframe,.reflect,.book-ref,.fall-card,.schema,.gstep,.norm-box,.diff-chart{border:1pt solid #999;padding:4pt 8pt;margin:6pt 0;}'+
+  '.info-box,.gframe,.norm-box{border-left:4pt solid #0369A1;}'+
+  '.norm-title,.diff-title,.dc-label{font-weight:bold;}'+
+  '.dc-bar{display:inline-block;border:1pt solid #0369A1;padding:1pt 6pt;margin:1pt 2pt;}'+
+  '.reflect-title,.book-ref-title,.schema-title,.gframe-tag,.glabel,.fall-card-tag{font-weight:bold;}'+
+  '.reflect-badge{font-weight:normal;color:#666;font-size:9pt;}'+
+  '.p-part{font-size:15pt;font-weight:bold;color:#075985;border:1.5pt solid #0369A1;padding:4pt 8pt;margin:14pt 0 4pt;}'+
+  '.vgk-box,.neu-box,.zusatz-card,.bgb-mark,.sysgrid,.sys-col,.sys-row{border:1pt solid #999;padding:4pt 8pt;margin:6pt 0;}'+
+  '.p-transcript{border-left:4pt solid #0369A1;padding:2pt 6pt;}.neu-box{border:1.5pt dotted #0369A1;}.zusatz-card{border:1.5pt dashed #666;}.bgb-mark{border-left:4pt solid #334155;}'+
+  '.vgk-tag{font-weight:bold;border:1pt solid #000;padding:0 3pt;font-size:8pt;text-transform:uppercase;}'+
+  '.sys-top,.sys-h,.neu-head,.zusatz-head,.bm-head,.bm-norm{font-weight:bold;}'+
+  '.bm-text u{text-decoration:underline;}'+
+  '.chat-card{border:1pt solid #999;border-left:4pt solid #0369A1;padding:4pt 8pt;margin:6pt 0;}.chat-top,.chat-who{font-weight:bold;}.chat-msg{display:block;margin:2pt 0;}'+
+  '.sa-task{border:1pt solid #0369A1;padding:4pt 8pt;margin:6pt 0;font-weight:bold;}.be-table{border-collapse:collapse;width:100%;}.be-table td,.be-table th{border:1pt solid #999;padding:2pt 4pt;font-size:9.5pt;vertical-align:top;}.be-title{font-weight:bold;}'+
+  '.p-foot{font-size:8pt;color:#666;border-top:1pt solid #ccc;margin-top:14pt;}';
+
+function downloadWord(){
+  const withSol = document.getElementById('printWithSol').checked;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = buildPrintDoc(withSol);
+  tmp.querySelectorAll('svg, .task-icon, .reflect-icon').forEach(e=>e.remove());
+  const html =
+    '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+    '<head><meta charset="utf-8"><title>'+LESSON_LABEL+'</title>'+
+    '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'+
+    '<style>'+WORD_CSS+'</style></head><body>'+tmp.innerHTML+'</body></html>';
+  const blob = new Blob(['﻿', html], {type:'application/msword'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wr_q13_1-1-kc_druckfassung'+(withSol?'_mit_loesungen':'')+'.doc';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+</script>
+
+</body>
+</html>
